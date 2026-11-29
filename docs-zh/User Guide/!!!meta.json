@@ -9874,7 +9874,7 @@
                 {
                   "type": "label",
                   "name": "iconClass",
-                  "value": "bx bx-pen",
+                  "value": "bx bx-chalkboard",
                   "isInheritable": false,
                   "position": 10
                 },
@@ -9916,6 +9916,55 @@
             },
             {
               "isClone": false,
+              "noteId": "_zh_wXSsPrl9",
+              "notePath": [
+                "pOsGYCXsbNQG",
+                "KSZ04uQ2D1St",
+                "BJCquOdYNvni"
+              ],
+              "title": "手写",
+              "notePosition": 180,
+              "prefix": null,
+              "isExpanded": false,
+              "type": "text",
+              "mime": "text/html",
+              "attributes": [
+                {
+                  "type": "label",
+                  "name": "shareAlias",
+                  "value": "handwriting",
+                  "isInheritable": false,
+                  "position": 10
+                },
+                {
+                  "type": "label",
+                  "name": "iconClass",
+                  "value": "bx bx-pencil",
+                  "isInheritable": false,
+                  "position": 20
+                },
+                {
+                  "type": "label",
+                  "name": "originalHelpNoteId",
+                  "value": "_help_BJCquOdYNvni",
+                  "isInheritable": false,
+                  "position": 30
+                },
+                {
+                  "type": "label",
+                  "name": "helpDoc",
+                  "value": "zh",
+                  "isInheritable": false,
+                  "position": 40
+                }
+              ],
+              "format": "markdown",
+              "dataFileName": "Handwriting.md",
+              "attachments": [],
+              "children": []
+            },
+            {
+              "isClone": false,
               "noteId": "_zh_QIqIrThG",
               "notePath": [
                 "pOsGYCXsbNQG",
@@ -9923,7 +9972,7 @@
                 "1vHRoWCEjj0L"
               ],
               "title": "网页视图",
-              "notePosition": 180,
+              "notePosition": 190,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -9972,7 +10021,7 @@
                 "gBbsAeiuUxI5"
               ],
               "title": "思维导图",
-              "notePosition": 190,
+              "notePosition": 200,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -10030,7 +10079,7 @@
                 "W8vYD3Q1zjCR"
               ],
               "title": "文件",
-              "notePosition": 210,
+              "notePosition": 220,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -10307,7 +10356,7 @@
                 "GWHEkY4I4OE3"
               ],
               "title": "电子表格",
-              "notePosition": 220,
+              "notePosition": 230,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -10365,7 +10414,7 @@
                 "6RM1Q7ppFVoj"
               ],
               "title": "Markdown",
-              "notePosition": 230,
+              "notePosition": 240,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -10423,7 +10472,7 @@
                 "jludwdW7N4hg"
               ],
               "title": "笔记类型转换",
-              "notePosition": 240,
+              "notePosition": 250,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
