@@ -5818,22 +5818,6 @@
                       "dataFileName": "Markdown_markdown-file-import.gif"
                     },
                     {
-                      "attachmentId": "lHeoBedkdNGi",
-                      "title": "markdown-export-subtree.gif",
-                      "role": "image",
-                      "mime": "image/gif",
-                      "position": 10,
-                      "dataFileName": "Markdown_markdown-export-subtree.gif"
-                    },
-                    {
-                      "attachmentId": "p8I5seD7NUiV",
-                      "title": "markdown-export-note.gif",
-                      "role": "image",
-                      "mime": "image/gif",
-                      "position": 10,
-                      "dataFileName": "Markdown_markdown-export-note.gif"
-                    },
-                    {
                       "attachmentId": "tWIrcy00loZK",
                       "title": "markdown-inline-import.gif",
                       "role": "image",
@@ -6357,6 +6341,57 @@
                       ],
                       "format": "markdown",
                       "dataFileName": "Obsidian.md",
+                      "attachments": [],
+                      "children": []
+                    },
+                    {
+                      "isClone": false,
+                      "noteId": "_zh_qefcxjpY",
+                      "notePath": [
+                        "pOsGYCXsbNQG",
+                        "gh7bpGYxajRS",
+                        "mHbBMPDPkVV5",
+                        "ckZ2uNWQmVeX",
+                        "jQp07WiqIC8E"
+                      ],
+                      "title": "Samsung Notes",
+                      "notePosition": 70,
+                      "prefix": null,
+                      "isExpanded": false,
+                      "type": "text",
+                      "mime": "text/html",
+                      "attributes": [
+                        {
+                          "type": "label",
+                          "name": "shareAlias",
+                          "value": "samsung-notes",
+                          "isInheritable": false,
+                          "position": 10
+                        },
+                        {
+                          "type": "label",
+                          "name": "iconClass",
+                          "value": "tn-brand tn-brand-samsung-notes",
+                          "isInheritable": false,
+                          "position": 20
+                        },
+                        {
+                          "type": "label",
+                          "name": "originalHelpNoteId",
+                          "value": "_help_jQp07WiqIC8E",
+                          "isInheritable": false,
+                          "position": 30
+                        },
+                        {
+                          "type": "label",
+                          "name": "helpDoc",
+                          "value": "zh",
+                          "isInheritable": false,
+                          "position": 40
+                        }
+                      ],
+                      "format": "markdown",
+                      "dataFileName": "Samsung Notes.md",
                       "attachments": [],
                       "children": []
                     }
@@ -14494,6 +14529,55 @@
               ],
               "format": "markdown",
               "dataFileName": "Safe mode.md",
+              "attachments": [],
+              "children": []
+            },
+            {
+              "isClone": false,
+              "noteId": "_zh_iiR1BCnH",
+              "notePath": [
+                "pOsGYCXsbNQG",
+                "tC7s2alapj8V",
+                "L62QA7B2XPUT"
+              ],
+              "title": "插件",
+              "notePosition": 300,
+              "prefix": null,
+              "isExpanded": false,
+              "type": "text",
+              "mime": "text/html",
+              "attributes": [
+                {
+                  "type": "label",
+                  "name": "shareAlias",
+                  "value": "plugins",
+                  "isInheritable": false,
+                  "position": 10
+                },
+                {
+                  "type": "label",
+                  "name": "iconClass",
+                  "value": "bx bx-plug",
+                  "isInheritable": false,
+                  "position": 20
+                },
+                {
+                  "type": "label",
+                  "name": "originalHelpNoteId",
+                  "value": "_help_L62QA7B2XPUT",
+                  "isInheritable": false,
+                  "position": 30
+                },
+                {
+                  "type": "label",
+                  "name": "helpDoc",
+                  "value": "zh",
+                  "isInheritable": false,
+                  "position": 40
+                }
+              ],
+              "format": "markdown",
+              "dataFileName": "Plugins.md",
               "attachments": [],
               "children": []
             },

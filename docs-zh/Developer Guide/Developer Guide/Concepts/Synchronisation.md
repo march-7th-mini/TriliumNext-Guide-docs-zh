@@ -1,23 +1,25 @@
 # 同步
 
-Trilium 实现了一个**双向同步系统**，允许用户在多台设备（桌面客户端和服务器实例）之间同步其笔记数据库。同步协议旨在处理：
+Trilium 实现了一套**双向同步系统**，允许用户在多个设备（桌面客户端和服务器实例）之间同步笔记数据库。该同步协议旨在处理：
 
 *   跨设备的并发修改
-*   简单的冲突解决（无需“合并冲突”提示）。
-*   部分同步（仅同步更改的实体）
+*   简单的冲突解决（不显示“合并冲突”提示）
+*   部分同步（仅同步变更的实体）
 *   受保护笔记的同步
-*   高效的带宽使用
+*   高效的带宽利用
+
+如需查看同步实际发出的请求，请通过<a class="reference-link" href="Synchronisation/Tracing%20a%20sync.md">追踪同步</a>来记录一次同步过程。
 
 ## 同步架构
 
 ```
 graph TB
-    Desktop1[桌面 1<br/>客户端]
-    Desktop2[桌面 2<br/>客户端]
+    Desktop1[Desktop 1<br/>Client]
+    Desktop2[Desktop 2<br/>Client]
     
-    subgraph SyncServer["同步服务器"]
-        SyncService[同步服务<br/>- 实体变更管理<br/>- 冲突解决<br/>- 版本跟踪]
-        SyncDB[(数据库<br/>entity_changes)]
+    subgraph SyncServer["Sync Server"]
+        SyncService[Sync Service<br/>- Entity Change Management<br/>- Conflict Resolution<br/>- Version Tracking]
+        SyncDB[(Database<br/>entity_changes)]
     end
     
     Desktop1 <-->|WebSocket/HTTP| SyncService
@@ -29,36 +31,36 @@ graph TB
 
 ### 实体变更
 
-对任何实体（笔记、分支、属性等）的每次修改都会创建一个**实体变更**记录：
+对任何实体（笔记、分支、属性等）的每次修改都会创建一条**实体变更**记录：
 
 ```
 entity_changes (
-    id,                    -- 自增 ID
-    entityName,            -- 'notes', 'branches', 'attributes' 等
-    entityId,              -- 变更实体的 ID
-    hash,                  -- 用于完整性校验的内容哈希
-    isErased,              -- 实体是否已被擦除（永久删除）
-    changeId,              -- 唯一变更标识符
-    componentId,           -- 唯一组件/小组件标识符
-    instanceId,            -- 进程实例标识符
-    isSynced,              -- 是否已同步到服务器
-    utcDateChanged         -- 变更发生时间
+    id,                    -- Auto-increment ID
+    entityName,            -- 'notes', 'branches', 'attributes', etc.
+    entityId,              -- ID of the changed entity
+    hash,                  -- Content hash for integrity
+    isErased,              -- If entity was erased (deleted permanently)
+    changeId,              -- Unique change identifier
+    componentId,           -- Unique component/widget identifier
+    instanceId,            -- Process instance identifier
+    isSynced,              -- Whether synced to server
+    utcDateChanged         -- When change occurred
 )
 ```
 
 **关键属性：**
 
-*   **changeId**：变更的全局唯一标识符 (UUID)
-*   **componentId**：生成变更的组件/小组件的唯一标识符（可用于避免刷新正在编辑的小组件）。
-*   **instanceId**：每个进程唯一（重启时更改）
-*   **hash**：用于完整性验证的实体数据 SHA-256 哈希
+*   **changeId**：变更的全局唯一标识符（UUID）
+*   **componentId**：生成该变更的组件/小组件的唯一标识符（可用于避免刷新正在编辑的小组件）
+*   **instanceId**：每个进程唯一（重启后变化）
+*   **hash**：实体数据的 SHA-256 哈希值，用于完整性校验
 
 ### 同步版本
 
 每个 Trilium 安装都会跟踪：
 
-*   **本地同步版本**：本地看到的最新变更 ID
-*   **服务器同步版本**：服务器上的最新变更 ID
+*   **本地同步版本**：本地所见的最大变更 ID
+*   **服务器同步版本**：服务器上的最大变更 ID
 *   **实体版本**：每种实体类型的最后同步版本
 
 ### 变更跟踪
@@ -88,7 +90,7 @@ function addEntityChange(entityName, entityId, entity) {
 
 *   笔记内容更新
 *   笔记元数据变更
-*   分支创建/删除/重新排序
+*   分支创建/删除/重排序
 *   属性添加/移除
 *   选项修改
 
@@ -99,7 +101,7 @@ function addEntityChange(entityName, entityId, entity) {
 **步骤 1：客户端发起同步**
 
 ```typescript
-// 客户端发送当前同步版本
+// Client sends current sync version
 POST /api/sync/check
 {
     "sourceId": "client-component-id",
@@ -110,12 +112,12 @@ POST /api/sync/check
 **步骤 2：服务器响应状态**
 
 ```typescript
-// 服务器检查变更
-响应:
+// Server checks for changes
+Response:
 {
-    "entityChanges": 567,        // 服务器上的变更
-    "maxChangeId": 12890,        // 服务器的最大变更 ID
-    "outstandingPushCount": 23   // 尚未同步的客户端变更
+    "entityChanges": 567,        // Changes on server
+    "maxChangeId": 12890,        // Server's max change ID
+    "outstandingPushCount": 23   // Client changes not yet synced
 }
 ```
 
@@ -123,7 +125,7 @@ POST /api/sync/check
 
 *   如果 `entityChanges > 0`：从服务器拉取变更
 *   如果 `outstandingPushCount > 0`：向服务器推送变更
-*   两者可以按顺序进行
+*   两者可以按顺序发生
 
 ### 拉取同步（服务器 → 客户端）
 
@@ -140,10 +142,10 @@ POST /api/sync/pull
 **服务器响应：**
 
 ```typescript
-响应:
+Response:
 {
     "notes": [
-        { noteId: "abc", title: "新笔记", ... }
+        { noteId: "abc", title: "New Note", ... }
     ],
     "branches": [...],
     "attributes": [...],
@@ -175,7 +177,7 @@ POST /api/sync/push
         {
             "entity": {
                 "noteId": "xyz",
-                "title": "已修改的笔记",
+                "title": "Modified Note",
                 ...
             },
             "entityChange": {
@@ -200,12 +202,12 @@ POST /api/sync/push
 **冲突检测：**
 
 ```typescript
-// 检查自客户端上次同步以来实体是否在服务器上被修改
+// Check if entity was modified on server since client's last sync
 const serverEntity = becca.getNote(noteId)
 const serverLastModified = serverEntity.utcDateModified
 
 if (serverLastModified > clientSyncVersion) {
-    // 冲突！
+    // CONFLICT!
     resolveConflict(serverEntity, clientEntity)
 }
 ```
@@ -214,38 +216,38 @@ if (serverLastModified > clientSyncVersion) {
 
 ### 冲突类型
 
-**1\. 内容冲突**
+**1. 内容冲突**
 
-*   客户端和服务器都修改了同一笔记内容
-*   **解决方式**：基于 `utcDateModified` 的最后写入者胜出
+*   客户端和服务器同时修改了同一笔记内容
+*   **解决方式**：基于 `utcDateModified` 的最后写入优先
 
-**2\. 结构冲突**
+**2. 结构冲突**
 
-*   分支在一侧被移动/删除，在另一侧被修改
-*   **解决方式**：墓碑记录，对账
+*   分支在一端被移动/删除，在另一端被修改
+*   **解决方式**：墓碑记录、协调处理
 
-**3\. 属性冲突**
+**3. 属性冲突**
 
-*   同一属性被不同地修改
-*   **解决方式**：最后写入者胜出
+*   同一属性被不同方式修改
+*   **解决方式**：最后写入优先
 
 ### 冲突解决策略
 
-**最后写入者胜出：**
+**最后写入优先：**
 
 ```typescript
 if (clientEntity.utcDateModified > serverEntity.utcDateModified) {
-    // 客户端胜出，应用客户端更改
+    // Client wins, apply client changes
     applyClientChange(clientEntity)
 } else {
-    // 服务器胜出，拒绝客户端更改
-    // 客户端将在下次同步时拉取服务器版本
+    // Server wins, reject client change
+    // Client will pull server version on next sync
 }
 ```
 
 **墓碑记录：**
 
-*   已删除的实体在 `entity_changes` 中留下墓碑
+*   已删除的实体在 `entity_changes` 中留下墓碑记录
 *   防止已删除项目被重新同步
 *   永久删除时 `isErased = 1`
 
@@ -256,7 +258,7 @@ if (clientEntity.utcDateModified > serverEntity.utcDateModified) {
 **解决方案：**
 
 1.  **加密同步**：内容以加密形式同步
-2.  **哈希验证**：无需解密即可检查完整性
+2.  **哈希校验**：无需解密即可校验完整性
 3.  **延迟解密**：仅在访问时解密
 
 ## 同步状态
@@ -265,16 +267,16 @@ if (clientEntity.utcDateModified > serverEntity.utcDateModified) {
 
 *   **已连接**：WebSocket 连接处于活动状态
 *   **已断开**：未连接到同步服务器
-*   **同步中**：正在积极传输数据
+*   **同步中**：正在主动传输数据
 *   **冲突**：因冲突而暂停同步
 
 ### 实体同步状态
 
 每个实体可以处于以下状态：
 
-*   **已同步**：与服务器同步
-*   **待处理**：本地更改尚未推送
-*   **冲突**：检测到冲突的更改
+*   **已同步**：与服务器保持同步
+*   **待处理**：本地变更尚未推送
+*   **冲突**：检测到冲突变更
 
 ### UI 指示器
 
@@ -297,7 +299,7 @@ class SyncStatusWidget {
 
 ### 增量同步
 
-仅传输自上次同步以来更改的实体：
+仅传输自上次同步以来发生变更的实体：
 
 ```
 SELECT * FROM entity_changes 
@@ -306,9 +308,9 @@ ORDER BY id ASC
 LIMIT 1000
 ```
 
-### 批量处理
+### 批处理
 
-更改分批发送以减少往返次数：
+变更分批发送以减少往返次数：
 
 ```typescript
 const BATCH_SIZE = 1000
@@ -319,7 +321,7 @@ await syncBatch(changes)
 ### 基于哈希的变更检测
 
 ```typescript
-// 仅在哈希不同时同步
+// Only sync if hash differs
 const localHash = calculateHash(localEntity)
 const serverHash = getServerHash(entityId)
 
@@ -333,7 +335,7 @@ if (localHash !== serverHash) {
 大型负载在传输前进行压缩：
 
 ```typescript
-// 服务器发送压缩响应
+// Server sends compressed response
 res.setHeader('Content-Encoding', 'gzip')
 res.send(gzip(syncData))
 ```
@@ -342,19 +344,19 @@ res.send(gzip(syncData))
 
 ### 网络错误
 
-报告给用户，同步将在间隔时间过后重试。
+向用户报告，同步将在间隔时间过后重试。
 
 ### 同步完整性检查
 
-**哈希验证：**
+**哈希校验：**
 
 ```typescript
-// 验证实体哈希是否匹配
+// Verify entity hash matches
 const calculatedHash = calculateHash(entity)
 const receivedHash = entityChange.hash
 
 if (calculatedHash !== receivedHash) {
-    throw new Error('哈希不匹配 - 检测到数据损坏')
+    throw new Error('Hash mismatch - data corruption detected')
 }
 ```
 
@@ -375,7 +377,7 @@ if (calculatedHash !== receivedHash) {
 {
     "syncServerHost": "https://sync.example.com",
     "syncServerTimeout": 60000,
-    "syncProxy": ""  // 可选 HTTP 代理
+    "syncProxy": ""  // Optional HTTP proxy
 }
 ```
 
@@ -393,34 +395,34 @@ if (calculatedHash !== receivedHash) {
 通过 WebSocket 进行实时同步：
 
 ```typescript
-// 服务器向所有已连接的客户端广播更改
+// Server broadcasts change to all connected clients
 ws.broadcast('frontend-update', {
     lastSyncedPush,
     entityChanges
 })
 
-// 客户端接收并处理信息。
+// Client receives and processed the information.
 ```
 
 ## 同步调度
 
 ### 自动同步
 
-**桌面：**
+**桌面端：**
 
 *   启动时同步
 *   定期同步（可配置间隔，默认：60 秒）
 
-**服务器：**
+**服务器端：**
 
 *   实体修改时同步
-*   通过 WebSocket 推送给已连接的客户端
+*   通过 WebSocket 推送到已连接的客户端
 
 ### 手动同步
 
 用户可以触发：
 
-*   完全同步
+*   完整同步
 *   立即同步
 *   同步特定子树
 
@@ -431,7 +433,7 @@ ws.broadcast('frontend-update', {
 **同步卡住：**
 
 ```
--- 重置同步状态
+-- Reset sync state
 UPDATE entity_changes SET isSynced = 0;
 DELETE FROM options WHERE name LIKE 'sync%';
 ```
@@ -449,19 +451,19 @@ DELETE FROM options WHERE name LIKE 'sync%';
 *   选择胜出版本
 *   重新同步
 
-## 安全考虑
+## 安全注意事项
 
 ### 加密同步
 
 *   受保护笔记以加密形式同步
-*   网络上无明文传输
+*   网络上不传输明文
 *   服务器无法读取受保护内容
 
 ### 身份验证
 
-*   用户名/密码仅通过 HTTPS
-*   用于基于令牌认证的同步令牌
-*   带有 CSRF 保护的会话 Cookie
+*   仅通过 HTTPS 传输用户名/密码
+*   基于令牌的身份验证使用同步令牌
+*   带 CSRF 保护的会话 Cookie
 
 ### 授权
 
@@ -473,9 +475,9 @@ DELETE FROM options WHERE name LIKE 'sync%';
 
 **典型同步性能：**
 
-*   1000 个更改：约 2-5 秒
-*   10000 个更改：约 20-50 秒
-*   初始完全同步（10 万条笔记）：约 5-10 分钟
+*   1000 条变更：约 2-5 秒
+*   10000 条变更：约 20-50 秒
+*   初始完整同步（10 万条笔记）：约 5-10 分钟
 
 **影响因素：**
 

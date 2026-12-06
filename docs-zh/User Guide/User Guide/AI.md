@@ -1,33 +1,34 @@
 # AI
 <figure class="image image-style-align-center image_resized" style="width:50%;"><img style="aspect-ratio:720/1000;" src="AI_demo.webp" width="720" height="1000"></figure>
 
-Trilium 可以连接到大语言模型，并将其作为直接在你的笔记上工作的助手：就你正在阅读的笔记提问，让它起草或重构内容，或者让它为你编写脚本和小组件。
+Trilium 可以连接到大语言模型，并将其作为直接在你的笔记上工作的助手：针对你正在阅读的笔记提问、让它起草或重构内容，或者让它为你编写脚本和小组件。
 
-该集成默认关闭，在你启用并配置提供商之前不会执行任何操作；Trilium 本身不附带任何模型。你选择的提供商决定了你的笔记如何传输：按使用量计费的云 API、你已付费的订阅，或运行在你自有硬件上的模型（在这种情况下，任何数据都不会离开本机）。有关每种方式的具体内容，请参阅 <a class="reference-link" href="AI/Providers.md">提供商</a>；有关确切发送哪些数据，请参阅 <a class="reference-link" href="AI/Privacy.md">隐私</a>。
+该集成默认关闭，在你启用并配置提供商之前不会执行任何操作；Trilium 本身不附带任何模型。你选择的提供商决定了你的笔记如何传输：按使用量计费的云 API、你已付费的订阅，或运行在你自己硬件上的模型（在这种情况下，任何数据都不会离开本机）。关于每种方式的具体内容，请参阅 <a class="reference-link" href="AI/Providers.md">提供商</a>；关于确切发送哪些数据，请参阅 <a class="reference-link" href="AI/Privacy.md">隐私</a>。
 
 启用后，该助手可通过以下方式使用：
 
 *   作为一种专用笔记类型，它可以通过工具读取和修改笔记；如果你希望它只看到你输入的内容，可以按对话关闭此功能。
-*   右侧边栏中的一个面板，其行为与专用笔记类型类似，但它还可以选择访问当前笔记。
+*   右侧边栏中的一个面板，其行为与专用笔记类型类似，但它还可以选择性地访问当前笔记。
 *   一个<a class="reference-link" href="Note%20Types/Text/In-editor%20AI%20assistant.md">编辑器内 AI 助手</a>，它附带对选中文本进行操作的内置操作（如校对、摘要），以及<a class="reference-link" href="Note%20Types/Text/In-editor%20AI%20assistant/Custom%20AI%20quick%20actions.md">自定义 AI 快捷操作</a>。
 
 ## 功能亮点
 
 *   基于对话的界面，消息实时流式显示。
-*   向 AI 提供当前正在查看的笔记作为上下文。
+*   为 AI 提供当前正在查看的笔记作为上下文。
 *   用于修改笔记内容、创建新笔记等的工具。
-*   关于上下文窗口使用情况和每条消息价格的统计信息。
+*   关于上下文窗口使用情况和每条消息费用的统计信息。
 *   用于多模态对话的附件（图片、文本文件、PDF）。
 *   可选的 MCP，允许外部对话工具（例如 Claude Code）操作 Trilium 中的笔记。
 
 ## 示例用例
 
 *   创建任意类型的<a class="reference-link" href="Scripting/Frontend%20Basics/Custom%20Widgets.md">自定义小组件</a>。
-*   轻松创建<a class="reference-link" href="Note%20Types/Render%20Note.md">渲染笔记</a>，例如 _为我创建一个渲染笔记，让我可以玩井字棋。请确保使用 Preact 而不是旧版 jQuery。_
+*   轻松创建<a class="reference-link" href="Note%20Types/Render%20Note.md">渲染笔记</a>，例如 _为我创建一个渲染笔记，让我可以玩井字棋。请确保使用 Preact 而不是旧版的 jQuery。_
 *   为<a class="reference-link" href="Collections/Dashboard.md">仪表板</a>创建小组件，例如计算器、秒表、番茄钟。
+*   将笔记转换为<a class="reference-link" href="Collections/Presentation.md">演示文稿</a>，例如 _根据我关于迁移的笔记制作一个 10 页的演示文稿，并附上新架构的示意图。_
 
 > [!NOTE]
-> 众所周知，Claude Sonnet 在几乎没有指导的情况下就能生成非常出色的前端或后端脚本，因为该 AI 已被指示如何生成它们。
+> 众所周知，Claude Sonnet 在几乎没有指导的情况下就能生成非常好的前端或后端脚本，因为 AI 已被教导如何生成它们。
 
 ## 大语言模型提供商
 
@@ -59,14 +60,14 @@ Trilium 支持四种不同类型的提供商：
 
 === "<span class="tn-icon bx bx-code-curly"></span> 自定义端点"
 
-    适用于 Trilium 不直接支持的其他提供商，无论是本地还是托管（例如 Groq、Mistral、Together）。
+    用于 Trilium 不直接支持的其他提供商，无论是本地还是托管的（例如 Groq、Mistral、Together）。
 
 > [!TIP]
-> 有关每个提供商的更多信息，请参阅<a class="reference-link" href="AI/Providers.md">提供商</a>。请参阅专门的<a class="reference-link" href="AI/Privacy.md">隐私</a>页面，以更好地了解发送给提供商的数据。
+> 关于每个提供商的更多信息，请参阅<a class="reference-link" href="AI/Providers.md">提供商</a>。请参阅专门的<a class="reference-link" href="AI/Privacy.md">隐私</a>页面，以更好地了解哪些数据会发送给提供商。
 
 ## 启用 AI 集成
 
-要启用 AI 集成，只需转到<a class="reference-link" href="Basic%20Concepts%20and%20Features/UI%20Elements/Options.md">选项</a> → _AI / LLM_，按下对话框右上角的开关并配置提供商。
+要启用 AI 集成，只需转到<a class="reference-link" href="Basic%20Concepts%20and%20Features/UI%20Elements/Options.md">选项</a> → _AI / LLM_，然后按下对话框右上角的开关并配置一个提供商。
 
 ## 创建新对话
 
@@ -83,9 +84,11 @@ Trilium 支持四种不同类型的提供商：
 
 与侧边栏不同，AI 不会感知到它所在的当前笔记。
 
+要将对话笔记保存为文件，请在<a class="reference-link" href="Basic%20Concepts%20and%20Features/UI%20Elements/Note%20menu.md">笔记菜单</a>或<a class="reference-link" href="Basic%20Concepts%20and%20Features/UI%20Elements/Note%20Tree.md">笔记树</a>的上下文菜单中选择 _下载_。它会被保存为 `.triliumchat` 文件，导入后会作为带有完整对话的对话笔记恢复。在桌面端，该文件位于 _导出_ 下，紧挨着 _PDF…_。
+
 ### 模板
 
-对话笔记可以设置为<a class="reference-link" href="Advanced%20Usage/Templates.md">模板</a>，以便轻松复用。整个对话历史都会被保留，从而允许对 LLM 进行一种基本的专门化，现有对话就像系统提示一样起作用。
+对话笔记可以设置为<a class="reference-link" href="Advanced%20Usage/Templates.md">模板</a>，以便轻松复用。整个对话历史都会被保留，从而允许对 LLM 进行一种基本的专门化，让现有对话充当系统提示。
 
 ### 模型选择
 
@@ -93,7 +96,7 @@ Trilium 支持四种不同类型的提供商：
 
 模型仅在模型选择列表可见时从提供商动态获取。要更改模型列表，只需按下模型选择框中的编辑按钮。
 
-如果无法获取模型，列表会显示原因（例如连接被拒绝或 API 密钥错误）。在修复原因（例如启动本地服务器）后重试，请按 _重试_。
+如果无法获取模型，列表会显示原因（例如连接被拒绝或 API 密钥错误）。在修复原因（例如启动本地服务器）后要重试，请按 _重试_。
 
 已知模型会显示定价信息。定价信息（每百万 token 的价格）内嵌在应用程序中（使用 LiteLLM 数据的子集），并随 Trilium 的新版本更新。本地提供商被视为免费，而自定义端点提供商不提供任何定价信息。
 
@@ -103,13 +106,13 @@ Trilium 支持四种不同类型的提供商：
 
 AI 可以选择性地搜索网络，以查找有关特定主题的更多信息。
 
-搜索来源在对话底部模型选择器旁的 <span class="tn-icon bx bx-shield-quarter"></span>_工具_ 菜单的 _网络搜索_ 子菜单中选择，其所在行会显示正在使用的来源：
+搜索来源在对话底部模型选择器旁边的 <span class="tn-icon bx bx-shield-quarter"></span>_工具_ 菜单的 _网络搜索_ 子菜单中选择，其所在行会显示正在使用的来源：
 
-*   _禁用_ 为此对话关闭网络搜索。
-*   _使用模型的内置搜索_（默认）让模型使用其提供商自有的搜索。Anthropic、OpenAI、Google Gemini 和 DeepSeek 模型都有内置搜索，Claude Code、Google Antigravity 和 OpenAI Codex 也是如此。OpenRouter、Ollama、LM Studio 和自定义端点没有，因此对其模型禁用此选项。DeepSeek 的搜索按搜索次数在你的 DeepSeek 账户上计费，并且仅适用于 DeepSeek 自己的端点，不适用于自定义基础 URL。
-*   搜索提供商（Brave Search、Tavily、Exa、Serper、Perplexity 或 SearXNG）则通过该服务进行搜索，无论哪个模型在回答。搜索提供商在 AI 设置的 _搜索提供商_ 部分添加，子菜单底部的 _管理搜索提供商_ 会打开该部分。浏览器版本无法使用 Brave Search、Exa 或 Perplexity，因为它们的服务拒绝来自网页的请求，因此在那里显示为禁用。
+*   _禁用_ 会为此对话关闭网络搜索。
+*   _使用模型的内置搜索_（默认）让模型使用其提供商自有的搜索进行搜索。Anthropic、OpenAI、Google Gemini 和 DeepSeek 模型都有内置搜索，Claude Code、Google Antigravity 和 OpenAI Codex 也有。OpenRouter、Ollama、LM Studio 和自定义端点没有，因此对于它们的模型，此选项被禁用。DeepSeek 的搜索按搜索次数在你的 DeepSeek 账户上计费，且仅适用于 DeepSeek 自己的端点，不适用于自定义基础 URL。
+*   搜索提供商（Brave Search、Tavily、Exa、Serper、Perplexity 或 SearXNG）则通过该服务进行搜索，无论由哪个模型回答。搜索提供商在 AI 设置的 _搜索提供商_ 部分添加，该部分可通过子菜单底部的 _管理搜索提供商_ 打开。浏览器版本无法使用 Brave Search、Exa 或 Perplexity，因为它们的服务会拒绝来自网页的请求，因此在那里它们显示为禁用。
 
-在填写连接详情后，添加搜索提供商会运行一次测试搜索并显示其首批结果，或显示失败原因（例如连接被拒绝或 API 密钥错误）。_重试_ 会再次运行测试；_仍然添加_ 会在失败的情况下仍添加该提供商，这在其服务尚未运行时很有帮助。编辑搜索提供商仅在其 API 密钥或地址发生变化时才会再次运行测试。
+在连接详情之后，添加搜索提供商会运行一次测试搜索并显示其首批结果，或显示失败原因（例如连接被拒绝或 API 密钥错误）。_重试_ 会再次运行测试；_仍然添加_ 会在失败的情况下仍添加该提供商，这在其服务尚未运行时很有帮助。编辑搜索提供商时，仅当其 API 密钥或地址发生变化时才会再次运行测试。
 
 要使用 SearXNG，请通过将 `json` 添加到实例的 `settings.yml` 中的搜索格式来启用其 JSON 输出。SearXNG 默认关闭 JSON，没有它每次搜索都会失败。
 
@@ -120,31 +123,31 @@ search:
     - json
 ```
 
-SearXNG 不使用 API 密钥，因此请将 API 密钥留空。仅当你的实例位于需要令牌的代理之后时才填写它；Trilium 会将其作为 bearer token 在 `Authorization` 头中发送。
+SearXNG 不使用 API 密钥，因此请将 API 密钥留空。仅当你的实例位于需要令牌的代理之后时才填写它；Trilium 会将其作为 bearer token 在 `Authorization` 标头中发送。
 
-网络搜索是否开启按对话保存；搜索来源由所有对话共享。当前模型无法使用的选择会保留在菜单中，但处于禁用状态；将鼠标悬停在其旁边的 <span class="tn-icon bx bx-info-circle"></span> 图标上可查看原因。Claude Code、GitHub Copilot、Google Antigravity 和 OpenAI Codex 运行自己的工具，因此它们无法使用搜索提供商。
+网络搜索是否开启按对话保留；搜索来源由所有对话共享。当前模型无法使用的选择会保留在菜单中，但处于禁用状态；将鼠标悬停在其旁边的 <span class="tn-icon bx bx-info-circle"></span> 图标上可查看原因。Claude Code、GitHub Copilot、Google Antigravity 和 OpenAI Codex 运行自己的工具，因此它们无法使用搜索提供商。
 
-在对话中，通过搜索提供商进行的搜索会在其行首显示该提供商的徽标，而不是 <span class="tn-icon bx bx-search"></span> 放大镜；将鼠标悬停在徽标上可查看提供商名称。
+在对话中，通过搜索提供商运行的搜索会在其行首显示该提供商的徽标，而不是 <span class="tn-icon bx bx-search"></span> 放大镜；将鼠标悬停在徽标上可查看提供商名称。
 
-使用搜索提供商时，模型还可以将其找到的页面或你提供给它的链接作为文本读取：Trilium 会自行获取页面，并将最多前 20,000 个字符交给模型。你本机或本地网络上的地址会被拒绝。在浏览器版本中，大多数网站不允许以这种方式被读取，因此在那里读取页面通常会失败。
+使用搜索提供商时，模型还可以将其找到的页面或你提供给它的链接作为文本读取：Trilium 会自行获取页面，并将最多前 20,000 个字符交给模型。你自己机器或网络上的地址会被拒绝。在浏览器版本中，大多数网站不允许以这种方式被读取，因此在那里读取页面通常会失败。
 
 ### 思考
 
-某些模型在回答前会进行推理。当模型思考时，其推理过程会在一个加载指示器下完整显示；完成后，它会折叠成回复上方一条可折叠的 _思考过程_ 行。
+某些模型在回答之前会进行推理。当模型正在思考时，其推理过程会在一个加载指示器下完整显示；完成后，它会折叠成回复上方一行可折叠的 _思考过程_。
 
-模型的思考量按对话设置，具体取决于模型，有两种方式：
+模型思考的程度按对话设置，具体方式取决于模型，有两种：
 
 *   大多数模型有一个 <span class="tn-icon bx bx-brain"></span>_扩展思考_ 按钮，位于 <span class="tn-icon bx bx-shield-quarter"></span>_工具_ 按钮旁边。
-*   提供多个推理级别的模型（DeepSeek V4、会推理的 OpenRouter 模型、OpenAI Codex、Antigravity）则在模型选择器旁有一个 <span class="tn-icon bx bx-brain"></span> 推理强度下拉菜单。_无_（在提供时）会关闭思考；更高的级别对困难问题给出更好的答案，但耗时更长、成本更高。
+*   提供多个推理级别的模型（DeepSeek V4、会推理的 OpenRouter 模型、OpenAI Codex、Antigravity）则在模型选择器旁边有一个 <span class="tn-icon bx bx-brain"></span> 推理强度下拉菜单。在提供的情况下，_无_ 会关闭思考；更高的级别对困难问题给出更好的答案，但耗时更长且费用更高。
 
 > [!NOTE]
-> 强度下拉菜单仅在 Trilium 知道模型的级别后才会出现。对于使用早期版本 Trilium 设置的 DeepSeek 提供商，请在模型选择框中编辑该提供商并按下 _保存_ 一次。
+> 推理强度下拉菜单仅在 Trilium 知道模型的级别后才会出现。对于使用早期版本 Trilium 设置的 DeepSeek 提供商，请在模型选择框中编辑该提供商并按一次 _保存_。
 
 ### 笔记访问（工具）
 
 工具允许智能体 AI 直接在你的 Trilium 实例中理解和操作笔记。
 
-此功能默认开启。要关闭它，请按对话底部模型选择器旁的 <span class="tn-icon bx bx-shield-quarter"></span>_工具_ 按钮，并关闭 _笔记访问_。当笔记访问或网络搜索开启时，_工具_ 按钮会高亮显示。
+此功能默认开启。要关闭它，请按对话底部模型选择器旁边的 <span class="tn-icon bx bx-shield-quarter"></span>_工具_ 按钮，并关闭 _笔记访问_。当笔记访问或网络搜索开启时，_工具_ 按钮会高亮显示。
 
 以下是 Trilium 为 LLM 提供的一些工具：
 
@@ -154,27 +157,27 @@ SearXNG 不使用 API 密钥，因此请将 API 密钥留空。仅当你的实�
     *   编辑笔记
         *   LLM 有多种编辑笔记的机制：完全重写、查找/替换文本序列或追加。
         *   重写笔记时，LLM 还可以更改其类型（例如从文本笔记更改为代码笔记）或代码笔记的语言，并重写内容以匹配。
-        *   每当 AI 进行更改时，都会保存一个[修订版本](Basic%20Concepts%20and%20Features/Notes/Note%20Revisions.md)，以便能够还原任何不需要的更改。
+        *   每当 AI 做出更改时，都会保存一个[修订](Basic%20Concepts%20and%20Features/Notes/Note%20Revisions.md)，以便能够还原任何不需要的更改。
     *   创建新笔记
-        *   当被要求绘图时，LLM 可以创建 SVG 图像笔记，或将现有笔记转换为 SVG 图像笔记。它只能编写 SVG 图像，不能编写 PNG 等其他格式。
+        *   当被要求绘制图形时，LLM 可以创建 SVG 图像笔记，或将现有笔记转换为 SVG 图像笔记。它只能编写 SVG 图像，不能编写 PNG 等其他格式。
     *   重命名或删除笔记。
 *   在属性级别：
-    *   获取完整属性列表或特定属性。
+    *   获取完整的属性列表，或特定属性。
     *   设置属性的值，或在现有值旁边添加另一个值（例如第二个 `#tag`）。当设置值替换现有值时，AI 会被告知它替换了哪个值。
-        *   运行代码的属性（如 `#run`、`#widget` 或 `~renderNote`）会以 `disabled:` 前缀保存（例如 `#disabled:widget`），与安全导入禁用它的方式相同（请参阅<a class="reference-link" href="Basic%20Concepts%20and%20Features/Active%20content.md">活动内容</a>）。如果笔记已启用该属性，而 AI 是设置而非添加值，则 AI 会移除已启用的那个，因此在启用新值之前不会运行任何内容。AI 会告诉你它位于哪个笔记上；检查代码，然后使用笔记标题旁活动内容徽标旁边的开关启用它，或者对于<a class="reference-link" href="Note%20Types/Render%20Note.md">渲染笔记</a>，使用笔记中的 _启用渲染笔记_ 按钮。
+        *   运行代码的属性（例如 `#run`、`#widget` 或 `~renderNote`）会以 `disabled:` 前缀保存（例如 `#disabled:widget`），与安全导入禁用它的方式相同（请参阅<a class="reference-link" href="Basic%20Concepts%20and%20Features/Active%20content.md">活动内容</a>）。如果笔记已经启用了该属性，而 AI 是设置而不是添加值，则 AI 会移除已启用的那个，因此在启用新值之前不会运行任何内容。AI 会告诉你它在哪个笔记上；检查代码，然后使用笔记标题旁边的活动内容徽章旁的开关启用它，或者对于<a class="reference-link" href="Note%20Types/Render%20Note.md">渲染笔记</a>，使用笔记中的 _启用渲染笔记_ 按钮。
     *   删除属性。
 *   在树级别：
     *   获取笔记的直接子项。
     *   获取笔记的整个子树。
-    *   将笔记移动或克隆到其他位置。
+    *   将笔记移动或克隆到其他地方。
 *   对于<a class="reference-link" href="Basic%20Concepts%20and%20Features/Notes/Attachments.md">附件</a>：
     *   获取附件的元数据。
     *   获取附件的内容。
 *   技能（请参阅专门章节）。
 
-AI 使用的每个工具都会在对话中显示为一行，标明工具名称及其操作的笔记或查询；重命名的笔记会显示其先前标题并带删除线，删除的笔记会显示其标题并带删除线，移动的笔记会显示其从何处移动到何处，AI 读取、设置、添加或删除的属性会显示为药丸标签（删除后带删除线），附件会显示其标题、笔记和大小，AI 读取的网页会显示为链接。仅当有可内联阅读的内容时，行才会展开：搜索找到的笔记、网络搜索找到的页面、图标搜索找到的图标、AI 读取的笔记的类型、属性或内容开头、笔记的所有属性、附件或网页的文本、AI 查阅的用户指南页面或其目录（两者都在帮助面板中打开）、笔记的子项或整个子树、AI 写入其创建、重写或添加的笔记的内容、编辑的更改，或工具失败的原因。搜索会在其行上标明它所限制的树的部分（如果有），并显示它找到了多少笔记以及 AI 请求的匹配项中有多少；它列出的每个笔记点击即可打开。要确切查看 AI 发送给工具的内容以及它返回的内容，请将鼠标悬停在该行上并按下其旁边的 <span class="tn-icon bx bx-code-alt"></span> 按钮；在触摸屏上该按钮始终显示。
+AI 使用的每个工具都会在对话中显示为一行，指明该工具及其操作的笔记或查询；重命名的笔记会显示其先前的标题并带删除线，删除的笔记其标题带删除线，移动的笔记显示其从何处移动到何处，AI 读取、设置、添加或删除的属性显示为药丸（删除后带删除线），附件显示其标题、笔记和大小，AI 读取的网页显示为链接。仅当有可内联阅读的内容时，该行才会展开：搜索找到的笔记、网络搜索找到的页面、图标搜索找到的图标、AI 读取的笔记的类型、属性或内容开头、笔记的所有属性、附件或网页的文本、AI 查阅的用户指南页面或其目录（两者都在帮助面板中打开）、笔记的子项或整个子树、AI 写入其创建、重写或添加的笔记的内容、编辑的更改，或工具失败的原因。搜索会在其行上指明它所限制的树的部分（如果有），并显示它找到了多少笔记以及 AI 请求的匹配项中有多少；它列出的每个笔记点击即可打开。要确切查看 AI 发送给工具的内容以及它返回的内容，请将鼠标悬停在该行上并按旁边的 <span class="tn-icon bx bx-code-alt"></span> 按钮；在触摸屏上该按钮始终显示。
 
-当 AI 仍在工作时（例如在读取工具返回的内容时），如果回复停止移动几秒钟，其下方会出现一行 _仍在工作…_，直到回复的下一部分到达。
+当 AI 仍在工作时回复停止移动几秒钟（例如在它读取工具返回的内容时），其下方会出现一行 _仍在工作…_，直到回复的下一部分到达。
 
 #### 批准工具调用
 
@@ -185,7 +188,7 @@ AI 使用的每个工具都会在对话中显示为一行，标明工具名称�
 *   要拒绝它，请按 _拒绝_。AI 会被告知你拒绝了，其回复会在没有该调用的情况下继续，该调用会标记为 _已拒绝_。
 *   停止回复会拒绝所有仍在等待的调用。
 
-要让对话再次询问某个工具，请打开对话底部的 <span class="tn-icon bx bx-shield-quarter"></span>_工具_ 菜单，并在 _此对话中已允许_ 下按下该工具。该子菜单在对话允许某个工具后才会显示。
+要让对话再次询问某个工具，请打开对话底部的 <span class="tn-icon bx bx-shield-quarter"></span>_工具_ 菜单，并在 _在此对话中允许_ 下按该工具。对话允许某个工具后，该子菜单才会显示。
 
 哪些调用会询问取决于对话的权限模式，在 <span class="tn-icon bx bx-shield-quarter"></span>_工具_ 菜单的 _权限_ 下选择：
 
@@ -195,30 +198,30 @@ AI 使用的每个工具都会在对话中显示为一行，标明工具名称�
 
 新对话会以你上次在任何对话中选择的模式开始，或者在你选择之前以 _更改前询问_ 开始。因此，选择 _不询问_ 也会延续到下一个对话。
 
-为此对话允许的工具在任何模式下都无需询问即可运行。在 Trilium 自带内容（其用户指南、教导 AI Trilium 搜索语法和笔记类型的技能表以及图标）中查找内容也是如此，因为它不读取你的任何笔记。搜索网络和读取网页也从不询问：在 _工具_ 菜单中开启网络搜索就是允许它们的方式，无论模型是自行搜索还是通过搜索提供商搜索。
+为对话允许的工具在每种模式下都无需询问即可运行。在 Trilium 自带的内容（其用户指南、教导 AI Trilium 搜索语法和笔记类型的技能表，以及图标）中查找内容也是如此，因为它不读取你的任何笔记。搜索网络和读取网页也从不询问：在 _工具_ 菜单中开启网络搜索就是允许它们的方式，无论模型是自行搜索还是通过搜索提供商搜索。
 
 > [!NOTE]
 > <a class="reference-link" href="AI/Providers/Subscription-based%20providers.md">基于订阅的提供商</a>（Claude Code、GitHub Copilot、Google Antigravity 和 OpenAI Codex）与其他任何提供商一样会询问。
 
 > [!NOTE]
-> 你允许的大多数更改都可以撤销：删除的笔记可以恢复，编辑可以从其修订版本还原。设置属性更难撤销，因为属性没有历史记录。
+> 你允许的大多数更改都可以撤销：删除的笔记可以恢复，编辑可以从其修订还原。设置属性更难撤销，因为属性没有历史记录。
 
 > [!NOTE]
-> Gemini 在笔记访问开启时无法使用其内置搜索。在开启时，_工具_ 菜单中的内置搜索选项会被禁用并说明原因；搜索提供商在笔记访问开启时可以正常工作。
+> 在笔记访问开启时，Gemini 无法使用其内置搜索。在开启时，_工具_ 菜单中的内置搜索选项会被禁用并说明原因；搜索提供商在笔记访问开启时可以正常工作。
 
 ### 附件
 
 自 Trilium v0.140.0 起，<a class="reference-link" href="Basic%20Concepts%20and%20Features/Notes/Attachments.md">附件</a>支持多模态对话：
 
 *   光栅图像（作为视觉输入发送，SVG 除外），支持以下格式：PNG、JPEG、GIF、WebP。
-*   PDF，原生发送给提供商（由 Anthropic、OpenAI 和 Google 支持）。
+*   PDF，原生发送给提供商（Anthropic、OpenAI 和 Google 支持）。
 *   SVG 图像（作为原始 HTML 发送）。
 *   文本文件。
 
 并非每个模型都能读取每种附件：DeepSeek 不读取 PDF，且仅在其视觉模型中读取图像；OpenAI Codex、GitHub Copilot 和 Google Antigravity 读取图像但不读取 PDF。对于此类模型：
 
-*   附加按钮仅提供该模型可读取的类型，粘贴或拖放的它无法读取的文件不会被附加。
-*   切换到此类模型后，它无法读取的附件会标记一个 <span class="tn-icon bx bx-error"></span> 警告，在移除该附件或选择其他模型之前无法发送消息。
+*   附加按钮仅提供模型可读取的类型，粘贴或拖放的它无法读取的文件不会被附加。
+*   切换到此类模型后，它无法读取的附件会标记一个 <span class="tn-icon bx bx-error"></span> 警告，并且在移除该附件或选择其他模型之前无法发送消息。
 *   在较早消息中发送的附件仅以名称形式到达模型，例如 `[attached file: report.pdf]`，因此它可以告诉你它看不到内容。
 
 要上传附件：
@@ -229,9 +232,9 @@ AI 使用的每个工具都会在对话中显示为一行，标明工具名称�
 上传一个或多个附件后，它们会直接显示在文本框上方：
 
 *   图像有一个小缩略图，便于识别。
-*   每个附件都可以通过按下其对应的 X 按钮删除。
+*   每个附件都可以通过按相应的 X 按钮删除。
 
-点击图像或 PDF（无论是文本框上方的标签，还是已发送消息中显示的位置），都会在查看器中打开它：图像可以在其中缩放和平移，PDF 可以逐页阅读。查看器关闭按钮旁的按钮会在新的浏览器标签页中打开原始文件。<kbd>Ctrl</kbd> 加点击则会在新的浏览器标签页中打开图像，并将 PDF 作为附件在新的 Trilium 标签页中打开。
+点击图像或 PDF（无论是文本框上方的标签，还是已发送消息中出现的位置），都会在查看器中打开它：图像可以在其中缩放和平移，PDF 可以逐页阅读。查看器关闭按钮旁边的按钮会在新的浏览器标签页中打开原始文件。<kbd>Ctrl</kbd> 单击则会在新的浏览器标签页中打开图像，并将 PDF 作为附件在新的 Trilium 标签页中打开。
 
 当存在附件时，LLM 会被指示优先考虑该附件，即使它可以访问当前笔记。
 
@@ -242,11 +245,11 @@ AI 使用的每个工具都会在对话中显示为一行，标明工具名称�
 
 提及是一种插入对当前笔记以外笔记的引用的方式，使用与<a class="reference-link" href="Note%20Types/Text/Links/Internal%20(reference)%20links.md">内部（引用）链接</a>相同的机制。要引用另一个笔记，只需输入 @ 后跟要引用的笔记名称。
 
-此功能在启用笔记工具时最有用，否则 LLM 将无法访问给定的笔记。
+此功能在启用笔记工具时最有帮助，否则 LLM 将无法访问给定的笔记。
 
 ### 技能
 
-Trilium 中的技能是专门的指令集，通过理解 Trilium 的工作方式帮助 AI 更高效。
+Trilium 中的技能是专门的指令集，通过理解 Trilium 来帮助 AI 更高效地工作。
 
 这些技能默认不加载，以避免增加 token 消耗，但如果启用了 _笔记工具_，AI 可以按需加载它们。
 
@@ -256,15 +259,16 @@ Trilium 中的技能是专门的指令集，通过理解 Trilium 的工作方式
 *   后端脚本：能够编写正确的<a class="reference-link" href="Scripting/Backend%20scripts.md">后端脚本</a>。
 *   前端脚本：能够编写正确的[前端脚本](Scripting/Frontend%20Basics.md)（基本脚本、小组件、<a class="reference-link" href="Note%20Types/Render%20Note.md">渲染笔记</a>）。
 *   仪表板：构建<a class="reference-link" href="Collections/Dashboard.md">仪表板</a>及其小组件，包括使用<a class="reference-link" href="Note%20Types/Render%20Note.md">渲染笔记</a>制作的交互式小组件。
+*   演示文稿：构建<a class="reference-link" href="Collections/Presentation.md">演示文稿</a>，每张幻灯片一个笔记，支持垂直幻灯片、示意图、主题和幻灯片背景。
 
-当启用 _笔记工具_ 时，技能会自动提供给 AI，因此无需用户交互。
+启用 _笔记工具_ 后，技能会自动提供给 AI，因此无需用户交互。
 
 > [!NOTE]
 > 目前不支持自定义技能，但已计划支持。
 
 ### MCP
 
-Trilium 附带一个内置 MCP 服务器，允许你使用外部智能体（如 Claude Code）访问你的数据库。有关更多详细信息，请参阅专门的 <a class="reference-link" href="AI/MCP.md">MCP</a> 页面。
+Trilium 附带一个内置的 MCP 服务器，允许你使用外部智能体（如 Claude Code）访问你的数据库。更多详情请参阅专门的 <a class="reference-link" href="AI/MCP.md">MCP</a> 页面。
 
 ## 历史
 
@@ -274,7 +278,7 @@ Trilium 附带一个内置 MCP 服务器，允许你使用外部智能体（如 
 
 尽管在开发此功能上投入了大量精力，但长期维护和支持它被证明是不可持续的。
 
-升级到 v0.102.0 时，你的对话笔记将被保留，但它们将不再是专用对话窗口，而是变为普通的<a class="reference-link" href="Note%20Types/Code.md">代码</a>笔记，显示对话底层的 JSON。
+升级到 v0.102.0 时，你的对话笔记将被保留，但它们将不再是专用对话窗口，而是变为普通的<a class="reference-link" href="Note%20Types/Code.md">代码</a>笔记，显示对话的底层 JSON。
 
 ### 在 v0.103.0 中重新引入
 

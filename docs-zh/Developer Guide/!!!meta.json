@@ -3676,6 +3676,49 @@
                   "dataFileName": "Entity change tombstones.md",
                   "attachments": [],
                   "children": []
+                },
+                {
+                  "isClone": false,
+                  "noteId": "_zh_TwuFaxpJ",
+                  "notePath": [
+                    "jdjRLhLV3TtI",
+                    "yeqU0zo0ZQ83",
+                    "n9wYW9nUTynV",
+                    "XyTBCcVgBTuT"
+                  ],
+                  "title": "跟踪同步",
+                  "notePosition": 30,
+                  "prefix": null,
+                  "isExpanded": false,
+                  "type": "text",
+                  "mime": "text/html",
+                  "attributes": [
+                    {
+                      "type": "label",
+                      "name": "shareAlias",
+                      "value": "tracing-a-sync",
+                      "isInheritable": false,
+                      "position": 10
+                    },
+                    {
+                      "type": "label",
+                      "name": "originalHelpNoteId",
+                      "value": "_help_XyTBCcVgBTuT",
+                      "isInheritable": false,
+                      "position": 20
+                    },
+                    {
+                      "type": "label",
+                      "name": "helpDoc",
+                      "value": "zh",
+                      "isInheritable": false,
+                      "position": 30
+                    }
+                  ],
+                  "format": "markdown",
+                  "dataFileName": "Tracing a sync.md",
+                  "attachments": [],
+                  "children": []
                 }
               ]
             },
