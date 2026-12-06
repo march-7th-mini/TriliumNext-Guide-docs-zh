@@ -1,4 +1,5 @@
 # 使用 Docker
+
 官方 Docker 镜像已发布在 Docker Hub 上，支持 **AMD64**、**ARMv7** 和 **ARM64/v8**：[https://hub.docker.com/r/triliumnext/trilium/](https://hub.docker.com/r/triliumnext/trilium/)
 
 ## 前提条件
@@ -22,11 +23,16 @@ wget https://raw.githubusercontent.com/TriliumNext/Trilium/master/docker-compose
 
 可选地，在启动之前编辑 `docker-compose.yml` 文件以配置容器设置。除非另有配置，数据目录将是 `docker-compose.yml` 旁边的 `trilium-data`，容器可通过端口 8080 访问。
 
-要将数据保存在其他位置，请编辑 `docker-compose.yml` 中的 `volumes` 条目，并更改冒号前的主机路径（例如 `- /srv/trilium-data:/home/node/trilium-data`）。冒号后的路径保持不变。
+要将数据保存在其他地方，请编辑 `docker-compose.yml` 中的 `volumes` 条目，并更改冒号前的主机路径（例如 `- /srv/trilium-data:/home/node/trilium-data`）。冒号后的路径保持不变，并且挂载目录而不是单独挂载 `document.db`，因为 SQLite 会在其旁边保留 `document.db-wal`。如果那里没有卷，或者使用 `tmpfs` 挂载，笔记将存储在容器内部并随容器一起丢失，例如在拉取新镜像时，因此 Trilium 在每次启动时都会在容器日志中打印警告，直到在 `/home/node/trilium-data` 挂载卷为止。
+
+> [!WARNING]
+> 直到 v0.105 的镜像还会查找挂载在 `/home/node/.local/share/trilium-data` 的卷。较新的镜像仅使用 `/home/node/trilium-data`。当该目录没有文档，但挂载在其他位置（旧路径或任何其他位置）的卷中有一个文档时，Trilium 会在启动时停止并指出这两个路径，而不是创建一个新的空文档。将冒号后的路径更改为 `/home/node/trilium-data`，或设置 `TRILIUM_DATA_DIR=/home/node/.local/share/trilium-data`。
+> 
+> v0.106 到 v0.108 的镜像在这种情况下不会停止：它们将新笔记存储在容器内部，重新创建容器会删除它们。如果你将其中某个镜像与旧路径一起使用，请在拉取新镜像之前将这些笔记复制出来：停止容器但不删除它，然后复制其整个数据目录，以便 `document.db` 和 `document.db-wal` 保持在一起，使用 `docker stop <container>` 后跟 `docker cp <container>:/home/node/trilium-data ./trilium-data-recent`。
 
 ### 启动容器：
 
-运行以下命令以在后台启动容器：
+运行以下命令在后台启动容器：
 
 ```
 docker compose up -d
@@ -42,11 +48,11 @@ docker compose up -d
 docker pull triliumnext/trilium:v0.91.6
 ```
 
-**警告：** 避免使用 "latest" 标签，因为它可能会自动将你的实例升级到新的次要版本，从而可能破坏同步设置或导致其他问题。
+**警告：** 避免使用 "latest" 标签，因为它可能会自动将你的实例升级到新的次要版本，可能破坏同步设置或导致其他问题。
 
 ### 准备数据目录
 
-Trilium 需要主机系统上的一个目录来存储其数据。该目录必须以写权限挂载到 Docker 容器中。
+Trilium 需要主机系统上的一个目录来存储其数据。此目录必须以写权限挂载到 Docker 容器中。
 
 ### 运行 Docker 容器
 
@@ -77,13 +83,13 @@ Trilium 需要主机系统上的一个目录来存储其数据。该目录必须
     docker run --net=mynet -d -p 127.0.0.1:8080:8080 -v ~/trilium-data:/home/node/trilium-data triliumnext/trilium:-latest
     ```
 
-    要为保存的数据设置不同的用户 ID（UID）和组 ID（GID），请使用 `USER_UID` 和 `USER_GID` 环境变量：
+    要为保存的数据设置不同的用户 ID (UID) 和组 ID (GID)，请使用 `USER_UID` 和 `USER_GID` 环境变量：
 
     ```sh
     docker run --net=mynet -d -p 127.0.0.1:8080:8080 -e "USER_UID=1001" -e "USER_GID=1001" -v ~/trilium-data:/home/node/trilium-data triliumnext/trilium:-latest
     ```
 
-    使用 `docker inspect [container_name]` 查找本地 IP 地址，并从本地网络上的设备访问该服务。
+    使用 `docker inspect [container_name]` 查找本地 IP 地址，并从本地网络上的设备访问服务。
 
     ```sh
     docker ps
@@ -110,7 +116,7 @@ Trilium 需要主机系统上的一个目录来存储其数据。该目录必须
 -v ~/YourOwnDirectory:/home/node/trilium-data triliumnext/trilium:[VERSION]
 ```
 
-如果你想以非默认方式运行实例，请按如下方式使用卷开关：`-v ~/YourOwnDirectory:/home/node/trilium-data triliumnext/trilium:<VERSION>`。重要的是要了解 Docker 如何处理卷，第一个路径是你自己的路径，第二个是要虚拟绑定的路径。[https://docs.docker.com/storage/volumes/](https://docs.docker.com/storage/volumes/) 冒号前的路径是主机目录，冒号后的路径是容器的路径。更多详情可在 [Docker 卷文档](https://docs.docker.com/storage/volumes/) 中找到。
+如果你想以非默认方式运行实例，请按如下方式使用卷开关：`-v ~/YourOwnDirectory:/home/node/trilium-data triliumnext/trilium:<VERSION>`。重要的是要了解 Docker 如何处理卷，第一个路径是你自己的路径，第二个是要虚拟绑定的路径。[https://docs.docker.com/storage/volumes/](https://docs.docker.com/storage/volumes/) 冒号前的路径是主机目录，冒号后的路径是容器的路径。更多详细信息可在 [Docker 卷文档](https://docs.docker.com/storage/volumes/) 中找到。
 
 ## 反向代理
 
@@ -119,17 +125,17 @@ Trilium 需要主机系统上的一个目录来存储其数据。该目录必须
 
 ### 关于时区的说明
 
-默认情况下，容器以 UTC 运行。提供的 `docker-compose.yml` 挂载了主机的 `/etc/localtime`，以便容器使用主机的时区。如果主机没有 `/etc/localtime`，或者你没有使用 docker-compose，请使用你本地时区的 [TZ 标识符](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) 设置 `TZ` 环境变量（例如 `TZ=America/New_York`）。
+默认情况下，容器以 UTC 运行。提供的 `docker-compose.yml` 挂载主机的 `/etc/localtime`，以便容器使用主机的时区。如果主机没有 `/etc/localtime`，或者你没有使用 docker-compose，请设置 `TZ` 环境变量，值为你本地时区的 [TZ 标识符](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)（例如 `TZ=America/New_York`）。
 
 ### 其他环境变量
 
-有关 Trilium 读取的完整环境变量列表（网络设置、身份验证、同步等），请参阅 <a class="reference-link" href="../../../Advanced%20Usage/Configuration%20(config.ini%20or%20environment%20variables).md">配置（config.ini 或环境变量）</a>。
+有关 Trilium 读取的环境变量的完整列表（网络设置、身份验证、同步等），请参阅 <a class="reference-link" href="../../../Advanced%20Usage/Configuration%20(config.ini%20or%20environment%20variables).md">配置（config.ini 或环境变量）</a>。
 
 ## 以非 root 用户运行
 
 默认情况下，容器以 root 身份启动，将数据目录交给 `node` 用户（UID 和 GID 为 `1000`，或 `USER_UID` 和 `USER_GID` 的值），然后以该用户身份运行 Trilium。某些环境完全不允许容器以 root 身份启动，例如无根 Docker 或 Podman，或使用 `runAsNonRoot` 的 Kubernetes。从 v0.107.0 开始，同一镜像可以完全以非 root 用户身份运行。
 
-要以非 root 用户身份运行 Trilium，请使用 Docker 的 `--user` 标志设置用户：
+要以非 root 用户运行 Trilium，请使用 Docker 的 `--user` 标志设置用户：
 
 ```sh
 docker run -d -p 8080:8080 --user 1000:1000 -v /srv/trilium-data:/home/node/trilium-data triliumnext/trilium:[VERSION]
@@ -156,7 +162,7 @@ services:
 *   使用命名卷而不是主机目录仅适用于 UID `1000`：Docker 会将新卷的所有者设为镜像数据目录的所有者，即 `node` 用户。
 *   `USER_UID` 和 `USER_GID` 会被忽略。用户仅来自 `--user` 或 `user:`。
 
-如果 Trilium 无法使用其数据目录，它会在启动时停止，并打印出它无法使用的目录或文件、其所有者以及修复命令。
+如果 Trilium 无法使用其数据目录，它会在启动时停止，并打印它无法使用的目录或文件、其所有者以及修复命令。
 
 > [!NOTE]
-> 以 root 身份运行的安装会将其文件的所有者保留为 UID `1000`，如果设置了 `USER_UID` 则为该值。要将其切换为 `--user`，要么使用相同的 UID，要么先将数据目录交给新用户，例如使用 `sudo chown -R 1001:1001 /srv/trilium-data`。
+> 以 root 身份运行的安装会将其文件的所有者保留为 UID `1000`，或者如果设置了 `USER_UID` 则为该值。要将其切换为 `--user`，要么使用相同的 UID，要么先将数据目录交给新用户，例如使用 `sudo chown -R 1001:1001 /srv/trilium-data`。
