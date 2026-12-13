@@ -1,9 +1,9 @@
 # Samsung Notes
 Trilium 可以从 Samsung Notes 导入笔记，并保留其文本和格式。
 
-## 导入流程
+## 导入过程
 
-Samsung Notes 会将每条笔记保存为单独的文件，即 _Samsung Notes 文件_（`.sdocx`）。
+Samsung Notes 将每条笔记保存为单独的文件，即 _Samsung Notes 文件_（`.sdocx`）。
 
 第一步是从 Samsung Notes 导出笔记：
 
@@ -17,13 +17,13 @@ Samsung Notes 会将每条笔记保存为单独的文件，即 _Samsung Notes �
 
 然后在 Trilium 中：
 
-1.  在<a class="reference-link" href="../../UI%20Elements/Note%20Tree.md">笔记树</a>中右键单击，然后选择 _导入到笔记_。
-2.  在 _导入自_ 部分，选择 <span class="tn-icon tn-brand tn-brand-samsung-notes"></span> _Samsung Notes_。
+1.  在<a class="reference-link" href="../../UI%20Elements/Note%20Tree.md">笔记树</a>中右键单击，然后选择 _导入到笔记中_。
+2.  在 _导入来源_ 部分，选择 <span class="tn-icon tn-brand tn-brand-samsung-notes"></span> _Samsung Notes_。
 3.  选择一个或多个 `.sdocx` 文件。每个文件都会作为单独的笔记导入。
 
-`.sdocx` 文件也可以像其他任何文件一样导入，通过 _文件和其他格式_ 或将其拖放到<a class="reference-link" href="../../UI%20Elements/Note%20Tree.md">笔记树</a>上。
+`.sdocx` 文件也可以像任何其他文件一样导入，通过 _文件和其他格式_ 或将其拖放到<a class="reference-link" href="../../UI%20Elements/Note%20Tree.md">笔记树</a>上。
 
-许多 `.sdocx` 文件也可以放在 `.zip` 中（例如在 Google Drive 中选择多个文件时下载的那个）：通过 _文件和其他格式_ 导入该 `.zip`，或将其拖放到笔记树上，并开启 _读取 `.zip`、`.enex` 和 `.opml` 归档的内容_。每个 `.sdocx` 文件都会成为一条笔记，而 `.zip` 中的文件夹则会成为包含它们的笔记。
+许多 `.sdocx` 文件也可以放在一个 `.zip` 中（例如 Google Drive 在选中多个文件时下载的那个）：通过 _文件和其他格式_ 导入该 `.zip`，或将其拖放到笔记树上，并开启 _读取 `.zip`、`.enex` 和 `.opml` 归档的内容_。每个 `.sdocx` 文件都会成为一条笔记，而 `.zip` 中的文件夹会成为包含它们的笔记。
 
 ## 支持的功能
 
@@ -32,12 +32,12 @@ Samsung Notes 中笔记包含的大部分内容都会被导入，首先是其文
 *   笔记的标题。无标题的笔记以其文件名命名。
 *   标题、对齐方式和缩进。
 *   粗体、斜体、下划线和删除线。
-*   字体颜色、高亮颜色和字体大小。大小会舍入为文本编辑器提供的某个大小。
+*   字体颜色、高亮颜色和字体大小。大小会舍入为文本编辑器提供的某一字号。
 *   项目符号列表、编号列表和清单，包括嵌套的列表。
 *   链接。
 *   表格，包括其标题行或标题列、合并单元格和单元格颜色。
 *   [代码块](../../../Note%20Types/Text/Developer-specific%20formatting/Code%20blocks.md)，会保留其语言。如果 Trilium 不认识该语言，它会从代码中检测一种语言。
-*   笔记的背景颜色，它会成为其[笔记颜色](../../Notes/Note%20Icons%20%26%20Colors.md)。
+*   笔记的背景颜色，它会成为笔记的[笔记颜色](../../Notes/Note%20Icons%20%26%20Colors.md)。
 *   创建日期和修改日期。
 
 ### 图片、录音和绘图
@@ -52,19 +52,19 @@ Samsung Notes 中笔记包含的大部分内容都会被导入，首先是其文
 
 文本框和便签在 Samsung Notes 中浮动在文本旁边。在 Trilium 中，两者都会成为[旁注](../../../Note%20Types/Text/Aside%20blocks.md)：
 
-*   文本框会放置在页面中与 Samsung Notes 相同的一侧。其位置是估算的，因为 Samsung Notes 不存储笔记各行的位置：文本框最终可能会偏离其原位置一到两段，而原本位于列表旁边的文本框会被放置在列表之后。
+*   文本框会放置在页面与 Samsung Notes 中相同的一侧。其位置是估算的，因为 Samsung Notes 不存储笔记各行的位置：文本框最终可能偏离其原位置一两个段落，而原本位于列表旁边的文本框会被放置在列表之后。
 *   便签会保留其颜色，并放置在原本有其图标的段落旁边。
 
 ## 带手写的笔记
 
-带有手写或绘图的笔记，或其中包含 PDF 文件的笔记，会作为<a class="reference-link" href="../../../Note%20Types/Handwriting.md">手写</a>笔记导入，而不是文本笔记。
+带有手写或绘图，或包含 PDF 文件的笔记会作为<a class="reference-link" href="../../../Note%20Types/Handwriting.md">手写</a>笔记导入，而不是文本笔记。
 
-### 笔画
+### 笔迹
 
 *   笔迹会保留其颜色和宽度。
 *   在 Samsung Notes 中为半透明的马克笔笔迹会变为荧光笔笔迹。
-*   每个笔画都具有均匀的宽度。在 Samsung Notes 中，钢笔笔迹会根据方向变粗或变细，而 Trilium 不会重现这一点。
-*   Samsung Notes 从绘图拉直的形状仍然由笔迹组成，因此它会像其他任何笔迹一样导入。
+*   每条笔迹的宽度都是均匀的。在 Samsung Notes 中，钢笔笔迹会根据方向变粗或变细，而 Trilium 不会重现这一点。
+*   Samsung Notes 从绘图拉直的形状仍然由笔迹组成，因此会像任何其他笔迹一样导入。
 
 ### 文本和录音
 
@@ -76,7 +76,7 @@ Samsung Notes 中笔记包含的大部分内容都会被导入，首先是其文
 
 ### 页面和纸张
 
-*   各页面会合并为单个无限画布。
+*   页面会合并为单个无限画布。
 *   页面的模板决定笔记的纸张：_横线_ 和 _牛津_ 会变为横线纸，_网格_ 会变为网格纸，_点阵_ 会变为点阵纸。模板的窄版和宽版会给出相同的纸张，采用 Trilium 的间距。任何其他模板都会给出空白纸。
 
 ### 写在 PDF 文件上的笔记
@@ -85,14 +85,14 @@ Samsung Notes 中笔记包含的大部分内容都会被导入，首先是其文
 
 这也适用于尚未在其上书写过的 PDF。
 
-与 Samsung Notes 中一样，此类笔记在深色主题下会保持浅色，因为工具栏菜单中的 _始终浅色_ 已开启。
+与 Samsung Notes 中一样，此类笔记在深色主题下保持浅色：它会以 `#alwaysLight` 标签导入，工具栏菜单中的 _始终浅色_ 会开启和关闭该标签。
 
 ## 限制
 
 目前以下内容不会被导入：
 
 *   作为对象插入而非绘制的形状和线条。
-*   除横线、网格和点阵之外的模板，例如 _清单_ 或 _每周计划_。
+*   横线、网格和点阵以外的模板，例如 _清单_ 或 _周计划_。
 *   放置在带手写笔记页面上的图片。
 
 ## 报告问题
@@ -102,4 +102,4 @@ Samsung Notes 中笔记包含的大部分内容都会被导入，首先是其文
 报告此类问题时，请务必提供以下信息：
 
 *   有问题笔记的 `.sdocx` 文件（如果其中不包含任何隐私内容）。
-*   该笔记在 Samsung Notes 中的外观以及导入后外观的截图。
+*   笔记在 Samsung Notes 中的外观截图，以及导入后的外观截图。

@@ -7,13 +7,15 @@ Trilium 支持创建 <a class="reference-link" href="Note%20Types/Code.md">代�
 为了进一步说明，我必须解释 Trilium 的基本架构——本质上它是一个经典的 Web 应用程序——它有两个主要组件：
 
 *   运行在浏览器中的前端（使用 HTML、CSS、JavaScript）——主要用于与用户交互、显示笔记等。
-*   运行在 node.js 运行时中的后端 JavaScript 代码——负责例如存储笔记、加密笔记等。
+*   在 node.js 运行时中运行 JavaScript 代码的后端——负责例如存储笔记、加密笔记等。
 
-所以我们有前端和后端，各自有各自的职责，但它们的共同特征是都运行 JavaScript 代码。再加上我们能够创建 JavaScript <a class="reference-link" href="Note%20Types/Code.md">代码</a> 笔记，这就很有意思了。
+所以我们有前端和后端，各自有各自的职责，但它们的共同特征是都运行 JavaScript 代码。再加上我们能够创建 JavaScript <a class="reference-link" href="Note%20Types/Code.md">代码</a> 笔记这一事实，就大有可为了。
 
 ## 使用场景
 
 *   <a class="reference-link" href="Scripting/Frontend%20Basics/Examples/New%20Task%20launcher%20button.md">"新建任务"启动器按钮</a>
+*   <a class="reference-link" href="Scripting/Notifications%20in%20scripts.md">脚本中的通知</a>
+*   <a class="reference-link" href="Scripting/Secrets%20in%20scripts.md">脚本中的密钥</a>
 
 ## 操作处理器
 
@@ -21,11 +23,11 @@ Trilium 支持创建 <a class="reference-link" href="Note%20Types/Code.md">代�
 
 ## 脚本执行
 
-现在我们有了一个将按钮添加到工具栏的脚本。但如何执行它呢？一种可能是点击 <span class="tn-icon bx bx-play"></span> _执行脚本_ 按钮。这样做的问题在于，这个 UI 变更受 Trilium 运行时的时间限制，所以当我们重启 Trilium 时，按钮就不在了。
+现在我们有了一个将按钮添加到工具栏的脚本。但如何执行它呢？一种可能是点击 <span class="tn-icon bx bx-play"></span> _执行脚本_ 按钮。这样做的问题在于，这个 UI 变更受 Trilium 运行时的时间限制，因此当我们重启 Trilium 时，按钮就不在了。
 
-我们需要在每次 Trilium 启动时执行它，但可能不想在每次启动时都手动点击播放按钮。
+我们需要在每次 Trilium 启动时执行它，但可能不希望每次启动时都手动点击播放按钮。
 
-解决方案是给笔记添加 [标签](Advanced%20Usage/Attributes.md) `#run=frontendStartup`——这是 Trilium 理解的"系统"标签之一。如你所料，这会导致所有带有此标签的脚本笔记在 Trilium 前端启动时被执行一次。
+解决方案是给笔记添加 [标签](Advanced%20Usage/Attributes.md) `#run=frontendStartup`——这是 Trilium 能够识别的"系统"标签之一。如你所料，这将导致所有带有此标签的脚本笔记在 Trilium 前端启动时被执行一次。
 
 （`#run=frontendStartup` 对 [移动端前端](Installation%20%26%20Setup/Mobile%20Frontend.md) 不起作用——如果你希望脚本在那里运行，请给脚本添加 `#run=mobileStartup` 标签）。
 
@@ -36,7 +38,7 @@ Trilium 支持创建 <a class="reference-link" href="Note%20Types/Code.md">代�
 为此，请应用以下 [标签](Advanced%20Usage/Attributes/Labels.md)：
 
 *   一个 `#executeButton`，其标签值将作为按钮的标签显示。
-*   一个可选的 `#executeDescription`，用于在其旁边添加说明性文本。
+*   一个可选的 `#executeDescription`，用于在其旁边添加说明文字。
 
 ## 自动补全与代码检查
 

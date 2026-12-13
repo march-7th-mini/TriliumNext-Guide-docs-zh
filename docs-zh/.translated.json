@@ -553,15 +553,16 @@
     "title": "同步",
     "title_hash": "5487c85105a6a83a2036887e905081a61c3d7edc07b1b5ed224008509c2daeb1",
     "status": "done",
-    "hash": "4cfc18d2400a3ca627b920354644883ac8a47a31f2feecc12a42fcb16d7eb54a",
-    "output_hash": "4c3d61619bc1e32803c29968555140391ddeadde56de6405ca15662eb628517c"
+    "hash": "4618eada655887e98fe8f2ef1bf9ddb6834912e91d511676ed3aed9d8c0844e7",
+    "output_hash": "e3e6484fe7fbb3014d16671d6626d8b7c266a26e8c549e86ea453ea05f40fa11"
   },
   "Developer Guide/Developer Guide/Concepts/Synchronisation/Content hashing.md": {
     "id": "_zh_1RtgvQVH",
     "title": "内容哈希",
     "title_hash": "31e23fc1bab0a148b2bdab149a057bb065a71a388844b309f833d45a2629cdc5",
     "status": "done",
-    "hash": "75c916428f81b1afcea8864a852c0ceba7da70826990510cf479ca1be7468906"
+    "hash": "e553c87e7280fff6943c0c5d107a90ae905ac7e2e757d594a9ff3d0d1758493d",
+    "output_hash": "1be07a6d0364ee120cba3bf5b7f37463dcabadcfbf4d2d2577f3b5444a6bac98"
   },
   "Developer Guide/Developer Guide/Concepts/Syntax highlighting.md": {
     "id": "_zh_HrDUJQeZ",
@@ -1167,23 +1168,24 @@
     "title": "身份验证",
     "title_hash": "66880d2d8216260d201917a72eb245440ef18ba9b54c070ee39aa4c343ae126f",
     "status": "done",
-    "hash": "b4dc5b175bbe4e35cae83687475f1b27b9e7720332345960c55eeb056e56a1d8",
-    "output_hash": "d70ccfa3af1f46bfb77ad056ce6f1a1d281d82f80ff73a434a3c93c7444240ec"
+    "hash": "d0e3f0c2cb4a424a781b0fb6030e7133bf61e5d90c8daa0b90b51a7c67debaa0",
+    "output_hash": "26c63814e30594880f1bf5aa69dc608bed133ed12d9f44889ad64db82d0250d0"
   },
   "User Guide/User Guide/Installation & Setup/Server Installation/Authentication/Resetting your password.md": {
     "id": "_zh_yRKd4r1n",
     "title": "重置密码",
     "title_hash": "1be0a920143c60cd0e103c0294b135a1513b3eca570f1128b08a6d0f8561c889",
     "status": "done",
-    "hash": "670291e4d06f48e3e5451503ecde8ecb7f9bcc9f67d3ee27a7ad43e38c23c378"
+    "hash": "e0c9286fa1df2f3e5c3fd14aec7667bd1fe99067de1d45c3234b811f1938c814",
+    "output_hash": "32542b7463f039654b1fa3419da09519369ceb0fe041b88ae4f4bc43a2767ca9"
   },
   "User Guide/User Guide/Installation & Setup/Server Installation/Multi-factor authentication with TOTP.md": {
     "id": "_zh_0Yv9Yd1e",
     "title": "使用 TOTP 的多因素身份验证",
     "title_hash": "bbd7d2549feefe885c6d1d30a62fb403e21ad07e8db2b431f39b4e6173902d55",
     "status": "done",
-    "hash": "87f4ed27d81a0909c1a9f9ee9598cf910ed4ebeacac3ef90b0050e482ce29814",
-    "output_hash": "47f118ae5bffefcf1c2263ac639fc70a648c024e150eaba6316e230be7c2c3db"
+    "hash": "5d465afeb411429657923e0394c3dbd55e740351248eeb73160c1efdb7fe6a7b",
+    "output_hash": "8675c15dc5f513533a85f8e2adcbb81e2c508e6a44dc14fc62acaa92d155e73c"
   },
   "User Guide/User Guide/Installation & Setup/Server Installation/Nix flake.clone.md": {
     "id": "_zh_BKFgW4dL",
@@ -1219,16 +1221,16 @@
     "title": "同步",
     "title_hash": "733736e784bf6c3b073020aa6ba0aaf24c60b8daf16b42b7e85673593ba9c172",
     "status": "done",
-    "hash": "d6de7e99843f62a7e9bc313bf7048745d0d3084e1065c062bafccf1c8c099154",
-    "output_hash": "7b563c62322ce56843f57884a50ced96e8b824a3ee96745aded78b4e6cf21420"
+    "hash": "f4b22b2e29d0b16f26c0676353d35a4fd8c21ee2a9a6159b6c0b66fdfe576021",
+    "output_hash": "6fcfd742814c1088990f70272cd0dc4f915635349dbe76cba1afd9c2fa77706e"
   },
   "User Guide/User Guide/Installation & Setup/Mobile Frontend.md": {
     "id": "_zh_HZFGMh1b",
     "title": "移动端前端",
     "title_hash": "abef9473aa82d921892243392543eee88d5f2ef9e5dfdea9e156e4b36c1477de",
     "status": "done",
-    "hash": "44eab2c8f0b5596e4d55c0eca59aabe9f203f26d40bb4c6e64e88271d2c3ec5d",
-    "output_hash": "008b2ab3fe2a8ab320856c68e5a85a0a94a536e7629989b80dddd3174807a16d"
+    "hash": "31b3a0105ee79eff655a7bd38f35a5c3cd4ba65784fb605611cdf36faf417323",
+    "output_hash": "319b86b21d46a32b422de1ffd6f839cf5e450371001d8589df620537ec1c2ca3"
   },
   "User Guide/User Guide/Installation & Setup/Web Clipper.md": {
     "id": "_zh_XBmAl6yX",
@@ -1250,16 +1252,16 @@
     "title": "备份",
     "title_hash": "838557924a5cdfb2f10f233635223e79be8443aef62f9d176cfe18787a2e8b03",
     "status": "done",
-    "hash": "5938bac129e46d28abc705314eb5623314416ec5f55987ab3e3751f797c4e642",
-    "output_hash": "e0a93c61efb81320c6b7847237f25eaa1e8e764ed1a623d18be22fd52125cad0"
+    "hash": "9bfbfa24636543271ce1d57be086f255cc96f9ac83487a96bdcb19d9ac133df9",
+    "output_hash": "95aceb04143a0782ece167625bbb05c4ad539ea5e7925f326348ad5b50a37c40"
   },
   "User Guide/User Guide/Installation & Setup/Data directory.md": {
     "id": "_zh_QdANDHLK",
     "title": "数据目录",
     "title_hash": "5e6050c24c42be856e48e5212f39f88ef71aa7ab18c9d5906cac32827a6be77c",
     "status": "done",
-    "hash": "1eaf4582f51cb7cc7d96468dd2c5c47e116758b25744d67dfbafaedef008f18b",
-    "output_hash": "8f314e19722405cdfe0ecaf13b4fee9a3d54c671bbf8169720119b306c8a64fa"
+    "hash": "0d6dfe84fd7ba992988f1fc17bf600814e7225c696c3a1cf2a1bdc60b90e78cc",
+    "output_hash": "296adf5fa5b6ea02e3d33115bb12dde1d71f9a3f2aa7cf477554a2ad8232557e"
   },
   "User Guide/User Guide/Basic Concepts and Features/UI Elements/Vertical and horizontal layout.md": {
     "id": "_zh_YQsQgPyX",
@@ -1478,8 +1480,8 @@
     "title": "受保护的笔记",
     "title_hash": "4bbdb8e76f77167410e120ddcb8b51de00ea5721adc3ff7033b8db4f6a704835",
     "status": "done",
-    "hash": "4e5dbfcc1dd152a01e9221ab9ea1b471bba886ecfb3558e0049f37af9fee8f8c",
-    "output_hash": "3da9d517afbe49886115ff69b64c087e2b5aad8c9815186424ad8d8185790dcb"
+    "hash": "576fb6dde9a7faa902d3e7b67671351569f414202b0a8f128ad9fd03c84f7f6b",
+    "output_hash": "121caea4c201f92ba513b20ab9d90a195982059ab9fea8f600f9d83a8c947d53"
   },
   "User Guide/User Guide/Basic Concepts and Features/Notes/Archived Notes.md": {
     "id": "_zh_mkZjWbXP",
@@ -1580,8 +1582,8 @@
     "title": "搜索",
     "title_hash": "49c266baaaa70981ea188fa714d5c40cf13830d786a861c9943ae0d26a7f3fe9",
     "status": "done",
-    "hash": "dd11337de70137bb69e88800e8fd110706813c067323d68cd52c0d644bc4c83b",
-    "output_hash": "23bdd159acea4c41b0fc870cf71d8a88f63e0f9b6d6c3360d874a07e656bb3c4"
+    "hash": "197d52094917cbb61f466a56d03d6054c9db95d0703c0fde9141ccd7ddfceeb0",
+    "output_hash": "edc530e0e0def6d04ae05426ba81a49b92202341bd6c3ea218cee241739abc15"
   },
   "User Guide/User Guide/Basic Concepts and Features/Navigation/Bookmarks.md": {
     "id": "_zh_Nb0L8xPz",
@@ -1628,8 +1630,8 @@
     "title": "在笔记中搜索",
     "title_hash": "af172f2dcde490caf6231c4f34fad728b2dc1f0296cb3c4ee5cb16185282595b",
     "status": "done",
-    "hash": "8c50e3eba2ade090068613a365a46388db0ff58d686932c25c6e77a0c1f8f93c",
-    "output_hash": "a2686222ca47862e4f48e59504e34dc83659fda2f8052a202bd14a09ec74ddad"
+    "hash": "e9a8e1ac4cc6bdb222e5e8424374ff3819c7a1357ed3f7562b665db1f31b043c",
+    "output_hash": "790bd79da2224a524da7d58e497296a2d56c7442257eb212882e91a332f71140"
   },
   "User Guide/User Guide/Basic Concepts and Features/Keyboard Shortcuts.md": {
     "id": "_zh_B0pqvxta",
@@ -1644,8 +1646,8 @@
     "title": "主题",
     "title_hash": "43ae3265b99f2f34e9079ca3e2241ca8729718d749b3eaa2a616628dc2d2f751",
     "status": "done",
-    "hash": "e7a15f9ce3d29f2817da35cfc4b1c20d1a141d43f4b11c44254c86827dd8be04",
-    "output_hash": "9fbaf990462b5a6f939af21c3b5ecf6de33de153dc52b8ae202fa854240c02a8"
+    "hash": "8c7a2f047ff00f6596df2997a6627d23b42511c35bb780dea7f79fa014350ffa",
+    "output_hash": "dec0bb5837a9fcd25a3e4eb25b50f2b1e26c12f0665c59ceaf2c6bfa3a3befa0"
   },
   "User Guide/User Guide/Basic Concepts and Features/Themes/Theme Gallery.md": {
     "id": "_zh_lNGUxaMf",
@@ -1896,8 +1898,8 @@
     "title": "包含笔记",
     "title_hash": "4b4eb14a6abd99d3a60f2d6e196fc22f8f0d5ecadd31047a3eb19cf1a0e966eb",
     "status": "done",
-    "hash": "07f36775d6c82a27cde2e548dbb03b513bb693995883bd17c3ca6c7ad3bf56da",
-    "output_hash": "a366e3a29be107d86d3acfcb958204a3ef46d0baa4327a34e759ed93f3fa4f9e"
+    "hash": "36252f3be8ed390dc09f0f2944572b915a43c494fbcf3f2168b447f8e1df3f8c",
+    "output_hash": "0c4257a0b22b692967ded92dd3a20ab53ff7c8710c66b0fb12ced4ab70e6c507"
   },
   "User Guide/User Guide/Note Types/Text/Insert buttons.md": {
     "id": "_zh_0kjZrUAy",
@@ -2092,8 +2094,8 @@
     "title": "画布",
     "title_hash": "3824a9f4dafe92c6f1b80b40656a59784c03a824c27d58125d7d0ace753e2df2",
     "status": "done",
-    "hash": "04ec0df58595ad349071176968ea12eb64253b5c61fe503f2cde65a9bf6e2665",
-    "output_hash": "087dce4a4bea6568e09042d4217b41ca0014f7d8c87edcf375d2080e354564f3"
+    "hash": "11317a629b364dae6462c8472bb7b5e93e558041a15558031494d65a914102c2",
+    "output_hash": "111f7654d6559c9afc814bcd4946921cc5e555cbe4fa0966ed5ab39854e218e8"
   },
   "User Guide/User Guide/Note Types/Web View.md": {
     "id": "_zh_QIqIrThG",
@@ -2147,8 +2149,8 @@
     "title": "电子表格",
     "title_hash": "fdae6602c2bebdcc277f82edeb2c3d448d5695dc2fc6650fe58dcabc3f179ad9",
     "status": "done",
-    "hash": "39090f5af7ea935e837570d02a5dbb92857cdd5936104d32cd4a5b433e4b6e74",
-    "output_hash": "40ef8eeccb1894f208fc536ae2b88086984b2c2766f5dadad93ba0141064b858"
+    "hash": "374aca2643ad9c6f68f0feaf0ffc3b954470a2f892709ff91468bb2fda88c777",
+    "output_hash": "b8bcf7c3f86f9159ecca64612a3e2de4177e88f40463cd8038870505eecd7afd"
   },
   "User Guide/User Guide/Note Types/Markdown.md": {
     "id": "_zh_sNsLyUPy",
@@ -2499,8 +2501,8 @@
     "title": "ETAPI (REST API)",
     "title_hash": "25a0fb5be71767b7f25ecb9f5e85d54e3af491f60173bbbd394a886e4a9d540d",
     "status": "done",
-    "hash": "2353d49476c81d6924a91d511c4fa87b21af771c6775e89c5fbfa84a1bafb21b",
-    "output_hash": "9546a4eca4a1005bcdab5488669f8d5ddaab34ea1975e35716b063a6a9f54a04"
+    "hash": "5a42435c3141c2a8ee8da80eac4c6a18a8f42016386a72b7da353dc07c18f248",
+    "output_hash": "eca43f057e3fb26cdba1d906a78dcac4aa5a854a0d9efbfd4cceb57b764b4291"
   },
   "User Guide/User Guide/Advanced Usage/Default Note Title.md": {
     "id": "_zh_yMvt0uay",
@@ -2662,16 +2664,16 @@
     "title": "MCP",
     "title_hash": "53f13ae99ed53bd346eb8e1c8cefb7ef8260683b50401caf101360967ea052aa",
     "status": "done",
-    "hash": "4c3f0774114ed11b9bcfdcc9910d0dd035b23825fbe5c58cef1067b64d8f2cd4",
-    "output_hash": "fdb6f6a37c84e1dd05b9a9a2915710da102285dab38bd886ef95833a6b248ff0"
+    "hash": "9a79cfdaf4942786238022bad99e56f9fa539b59e483f852daa8171fbb13d8da",
+    "output_hash": "9f9e72921b0239847416c3757e6eacb2c1adeef8e49a6e7e03aac4eec72caabc"
   },
   "User Guide/User Guide/Scripting.md": {
     "id": "_zh_BcAJ6X7g",
     "title": "脚本",
     "title_hash": "01846401bd51c6304510b9e2350e45b81678afd5c1b9e937e2f976b0e7127e69",
     "status": "done",
-    "hash": "16b31ed987708cbc02023418091c1b5a5172f1638800c68278600faada93f03f",
-    "output_hash": "fe2a8f93dff931716094e84a5157ad0d871719d4cf70ef79495b65005fa8045e"
+    "hash": "3e4496ed098230a1fef66ab15dfec50f8a2353e6531546a4a29398c0b81e08d5",
+    "output_hash": "7bdd319e1c03ee1a73fbc15aa756ea28aaedfac128322e70b66a0d6628a76641"
   },
   "User Guide/User Guide/Scripting/Frontend Basics.md": {
     "id": "_zh_HuntoxzM",
@@ -2783,7 +2785,8 @@
     "title": "组件库",
     "title_hash": "4a4f3e468c5b2cf54dcd5c86c690aa4782a23df13b6da2dc3e217fdbddd27cf4",
     "status": "done",
-    "hash": "ee007f3a4b6ae92f66a31aa93da526cb45e4a70489023b9756c21f5fe06080a1"
+    "hash": "c0e0c0e7349fd271a6f07fcc160eb69b450e7307ae16d182d3bbc4ebbd39a09e",
+    "output_hash": "a54db2568b0d9af829e538830ad984af47c4612de649792ebeef50958d6456ff"
   },
   "User Guide/User Guide/Scripting/Frontend Basics/Preact/Hooks.md": {
     "id": "_zh_wVp2fI7d",
@@ -2901,8 +2904,8 @@
     "title": "隐私政策",
     "title_hash": "506ff394621596dd88138642eddfc1e41833b3ae92d95e5c77c94327098abd9a",
     "status": "done",
-    "hash": "b538c6904af7794ed293406b00cbd3793f7deeef3fb6e886de80011695f8b78b",
-    "output_hash": "1924c5ecbd5da45e054531b756b0e6d4344ca6d4db506fddebc4f783460b05fa"
+    "hash": "337f21da5b2cfee11b65aa36e18081e4ca584e26c38fa4ff720469a632c25843",
+    "output_hash": "72deee725053951e27f32988df7b8880da1803c71edee76a66629d36ef461397"
   },
   "User Guide/User Guide/Miscellaneous/Patterns of personal knowledge.md": {
     "id": "_zh_vp65fKFm",
@@ -3014,8 +3017,8 @@
     "title": "使用 OpenID Connect 登录",
     "title_hash": "85eb5677b4f75923012d9bfb491fa0f4569fddbf3d800c34098d3ca99d1bec37",
     "status": "done",
-    "hash": "e7267096ddef5da5264cf88ba9508ad9ec28c4aed183c0b3cf57920e0797bcc0",
-    "output_hash": "92240cbbe6ec89b31ecfc8fd27b94840ca1cc9691e62ddbdd32651c023cda4d1"
+    "hash": "35e6d83143b59a6c4c408a07e0854c867e569c2011bbf6bfbda083fdf385ece3",
+    "output_hash": "24140be90eef71b192f96a7df88c9207f0a2e8091c01dcc87adf0d5cc95ba1a2"
   },
   "User Guide/User Guide/Basic Concepts and Features/UI Elements/Note Tree/Keyboard shortcuts.md": {
     "id": "_zh_QkaLzI7n",
@@ -3085,8 +3088,8 @@
     "title": "日历",
     "title_hash": "d5d0a30b517e3beab07609d7e54c378db5e15066f22280af453f587f7eec7474",
     "status": "done",
-    "hash": "9f1dd4eaab18fcfe8cee93d0c25db0b0a5b28974b507777a351f3d55b4a4aa3c",
-    "output_hash": "080b0bc30637d8e6e7a362ec400df86ff1354d4cbdd31152e298c25b98c92ed8"
+    "hash": "118242a5fc958f0b31b80b73f6e923fde1c352639f536cb7fa772402c443fc6e",
+    "output_hash": "4ecbd45aed8aeb163e717dbfa908ba25c4851c897a5e85e6f16c385abb6ae56a"
   },
   "User Guide/User Guide/Collections/Geo Map.md": {
     "id": "_zh_kN9EE1Rg",
@@ -3109,8 +3112,8 @@
     "title": "标签",
     "title_hash": "934b8899c3d918d4b40bbb3512aed9c4ecd639c4be8e2263106536922a423121",
     "status": "done",
-    "hash": "f115d5bc272dec352d1c8776aab6beb7864f32e1c471d6d4a5895356f9376943",
-    "output_hash": "9b001d1d79d9edb02b546db5c34559c7bb1372bdc0f788642fe81263af77fece"
+    "hash": "da3478e7e7eaf5686f4580a8561319acddd20e3121908309cd116e9a7cb2cc08",
+    "output_hash": "bc633b204e0d79302d27f2ff1a6c1815002849e5df784b906e312e848f2a31e1"
   },
   "User Guide/User Guide/Advanced Usage/Configuration (config.ini or environment variables).md": {
     "id": "_zh_ftYM1Y6n",
@@ -3125,16 +3128,16 @@
     "title": "AI",
     "title_hash": "11fb682be0a0233d5fb899721ecfc1827d20f0d2ff2e093310efa61efca8af1c",
     "status": "done",
-    "hash": "5ddf79abb75cda62e3a29121110c08430c090affce049273860d33b7da44ebc9",
-    "output_hash": "0464e65723e60a9ff003750174801b1b2f17fea1770bc4a4a0d22a47d9322960"
+    "hash": "9ee44b59c877ca8d5e447688f87eb159e0360c3f2703e358be0cd1608c23503f",
+    "output_hash": "e1ef725677dc9453dfd4bf4d4f552b4d4b2d07464fb218153af9a84a68c5e788"
   },
   "User Guide/User Guide/AI/Privacy.md": {
     "id": "_zh_25z8q6ca",
     "title": "隐私",
     "title_hash": "54a57c3147c49f33de5898b87084ad2b14c4ab308f762454bf92aca907478ad5",
     "status": "done",
-    "hash": "07e5f1760a11f08d200f195062dee27242647d7e76c040fcb685d1a2297f2654",
-    "output_hash": "4ce6240fc089d75af1120fdd786fea35b736c076ca32f08674fc63a6d6456752"
+    "hash": "0d02a7df09f45065c765fa75048f68e655af01ffe4e605ee02f43ba336b19a9d",
+    "output_hash": "e8bd4738785df2f2b39a83e99b1d5738ad77471f44cb6d965ab14127eeeb3ef4"
   },
   "User Guide/User Guide/Scripting/Frontend Basics/Custom Widgets/CSS.md": {
     "id": "_zh_eKhTOdwK",
@@ -3172,8 +3175,8 @@
     "title": "实体变更墓碑",
     "title_hash": "e1bcbd71e949e4a043ae7ab1c744cb2ad1759bcaa376563d5f34394bfd80a043",
     "status": "done",
-    "hash": "c246dd5e2df0c13d1f932ae0018f685394d6084e29647100d341e932f0c86478",
-    "output_hash": "9db250778ea7d02908bd79db69ed2f0145f1eb43489f099ce654dca94dff821b"
+    "hash": "23ca1e0c1cb085bd9f21d1da0be13a054883961a84a0899f05e180f28df63ad6",
+    "output_hash": "391055bbd7537ba778947be74fe12fb29d16c2fee3dc6cff7108f1809d30f6bd"
   },
   "Developer Guide/Developer Guide/Troubleshooting/A note is listed in Recent Changes but missing from the tree.md": {
     "id": "_zh_Dg2LhPHY",
@@ -3276,8 +3279,8 @@
     "title": "基于订阅的服务提供商",
     "title_hash": "351ac2d46a65fddae93026ab72425cf0397289d89bfaaaf9a798161338291d0f",
     "status": "done",
-    "hash": "5daad2b032ec5c9ddeace3cd464f563022857e09a86e360b709c1d1add413693",
-    "output_hash": "7abe63a092720b927d16547452748d61f58a4ff0dcad4ac7e646b10268d9a6f1"
+    "hash": "8ee82a00f3ee7495a03de93ab44e19440432893c2d2ae71dab5a62703565942f",
+    "output_hash": "57bd1796fe21829a7eb264deb0fc6a5ede5bc1a0cc8760935b84215de40df486"
   },
   "Developer Guide/Developer Guide/Building/Docker Hub maintenance.md": {
     "id": "_zh_0o1GdikF",
@@ -3300,8 +3303,8 @@
     "title": "笔记菜单",
     "title_hash": "b2c86196438173600874c4f90276e4e3812fb1b9e6363c4859457df1e474149c",
     "status": "done",
-    "hash": "e6671ab48de44e209523c99c80c12482345c15072c522357b5e3ae6fd9fc7ec8",
-    "output_hash": "799d51381f16319a14f84b84895ab80873fc039db3b601df0e3172842c46095e"
+    "hash": "1cbb3698538e73f76f5711588923eff47b5624bef837cfd217709871fe029b24",
+    "output_hash": "3dfbabd21d3cc5ca0bdf5c237cb4ecf059aca2afd0301da747c86d0039aa8005"
   },
   "User Guide/User Guide/Basic Concepts and Features/UI Elements/Status bar.md": {
     "id": "_zh_xu370SvI",
@@ -3412,8 +3415,8 @@
     "title": "API 参考",
     "title_hash": "0b40234a6136f15dedcace3b83580ce8c12f511d2344edcc03075f2dc1852e3d",
     "status": "done",
-    "hash": "fcd149e423996759efcac1fa4836d6a91dfb8d714be73eb3e27599a9742caa8c",
-    "output_hash": "fcd149e423996759efcac1fa4836d6a91dfb8d714be73eb3e27599a9742caa8c"
+    "hash": "f35336236f4181e9cdcc2df534fecad514a8025d9dba2dc104798c812df41ef6",
+    "output_hash": "f35336236f4181e9cdcc2df534fecad514a8025d9dba2dc104798c812df41ef6"
   },
   "User Guide/User Guide/Advanced Usage/Internal API/API Reference.md": {
     "id": "_zh_ItgfAUT5",
@@ -3428,24 +3431,24 @@
     "title": "前端 API",
     "title_hash": "5870fd8194ffc282d059cd2e8fa4620ce484f3b7c2e29ab1d3b5f2c59380c77c",
     "status": "done",
-    "hash": "b5008ca50ec750542f585b03cb712ff9aab72d135b0dcf84811cdfb48a988bbe",
-    "output_hash": "b5008ca50ec750542f585b03cb712ff9aab72d135b0dcf84811cdfb48a988bbe"
+    "hash": "b182e47c5fe9ec832ed55d1c4e0fe24050fd6723c716b739730912cdc2f6b1d4",
+    "output_hash": "b182e47c5fe9ec832ed55d1c4e0fe24050fd6723c716b739730912cdc2f6b1d4"
   },
   "User Guide/User Guide/Scripting/Script API/Backend API.md": {
     "id": "_zh_F2u961Rj",
     "title": "后端 API",
     "title_hash": "0dad3abb65db02fbe38ae0a464e53b082625cbed48390f808b420a951120897f",
     "status": "done",
-    "hash": "96d09f08bff9f12d9945482da63092b089b11080b0b75778fefeba592eeb1524",
-    "output_hash": "96d09f08bff9f12d9945482da63092b089b11080b0b75778fefeba592eeb1524"
+    "hash": "eeea9f5d7a4b4d8a68c247332cca0f13e2f2a2841a3b230a52cda8b8362017c8",
+    "output_hash": "eeea9f5d7a4b4d8a68c247332cca0f13e2f2a2841a3b230a52cda8b8362017c8"
   },
   "User Guide/User Guide/Scripting/Script API/Electron API.md": {
     "id": "_zh_rqtggcwv",
     "title": "Electron API",
     "title_hash": "182c627aa37e5780adad5c5ec2ed38e25af9d6f6b3087435e88d84e4a3e0f72e",
     "status": "done",
-    "hash": "08850e751c23841cebd3a9b35a7deac442193e344eb8117547cb5c7a7c26e8c3",
-    "output_hash": "08850e751c23841cebd3a9b35a7deac442193e344eb8117547cb5c7a7c26e8c3"
+    "hash": "1975a47c9bb3c942ebd447c188c824bc09db012a76460e0c9fe9aad6f2b2eef5",
+    "output_hash": "1975a47c9bb3c942ebd447c188c824bc09db012a76460e0c9fe9aad6f2b2eef5"
   },
   "User Guide/User Guide/Note Types/Text/Sorting.md": {
     "id": "_zh_RvnAuxvl",
@@ -3524,8 +3527,8 @@
     "title": "手写",
     "title_hash": "95a98bc81d9a8368232f9b0a38d05cac36f30e8f76f2aa92205435cf78c9b686",
     "status": "done",
-    "hash": "b7576df1ef0276218eab82241c3d8d3b66e57cc5454e4394016c009e176c21f4",
-    "output_hash": "0d951ffec7dfc19600a6a9a59e2c9780deec9fb28b657918f66cf7ae8dfb4e0c"
+    "hash": "79b05b9360dda90d0a5cec55cd8dfc20b86fcb0983e6308760db32b7a362f9ce",
+    "output_hash": "00777b58104b827fc7c3e859797fd2c5c13023832d2be29eea0aea6949444895"
   },
   "Developer Guide/Developer Guide/Concepts/Synchronisation/Tracing a sync.md": {
     "id": "_zh_TwuFaxpJ",
@@ -3540,15 +3543,167 @@
     "title": "Samsung Notes",
     "title_hash": "6cef8cf372ce74a85fc67b1ed0777008f9deac2b0dc4bbd122e1bb0a80ed8c17",
     "status": "done",
-    "hash": "5b44650787fa88378896b88939373e21d47e95847bcdfdf212f7fdb831836610",
-    "output_hash": "ba9aaa49cc2f9237bfca8323c19928b9448f8be2e1ffe6e058bf2a5a28501782"
+    "hash": "13020b2d8b463433f6a1bf34e36c8b4f723d69cac736e064742365ab83127f5e",
+    "output_hash": "35081307ec421b4f844898bad2ca16c7b9f14f2e28070688be84fa9cbf5e465a"
   },
   "User Guide/User Guide/Advanced Usage/Plugins.md": {
     "id": "_zh_iiR1BCnH",
     "title": "插件",
     "title_hash": "9514b7ff4860ead73491768e45cce0ce20e6e3473a7b272e496c43c875d80ac5",
     "status": "done",
-    "hash": "08da077cf7a691d601d835d7aa23ca17861d8f62423ed0a63b30fbf9136331c7",
-    "output_hash": "f37f4cd0920c39b377341a8713d50e172c02ae760a0d27fa01d7db24a49db25e"
+    "hash": "f042cd27378b0f80ca17d2be8ab3730f8a880911a4ab7fb504c6dfb90de496d3",
+    "output_hash": "6c65f17af2b2f1414a40339ecf307d999c0112798b56840ab6e136bf46ac3155"
+  },
+  "Developer Guide/Developer Guide/Concepts/Core notification channels.md": {
+    "id": "_zh_Jrzt0HOn",
+    "title": "核心通知渠道",
+    "title_hash": "316df5fb3213f01d68fac6cd9ef36616d96a1b9cea562948a97f3b521da076e7",
+    "status": "done",
+    "hash": "ffec5523964c1d8a1dfd2be07fdf60f043a70413c21234411a12c5031fae8200",
+    "output_hash": "cbdc9c9ab67b6e4675231af8dcfc180edf2e56c1daf34aa045edc1834eac1d1d"
+  },
+  "Developer Guide/Developer Guide/Concepts/Synchronisation/Notifications in the sync protocol.md": {
+    "id": "_zh_WUjaRrbB",
+    "title": "同步协议中的通知",
+    "title_hash": "97064fe89249b83f092d7e3e67b94a9fa0dd4f080386d27626ae74b144e02ef0",
+    "status": "done",
+    "hash": "b49cf1b565e2719b664ed6568c763e2ce06b7356aa5a8b3e4acd2c7f5489b8c8",
+    "output_hash": "00fc23885bd7f738bad3f02355b1b2f013bf4bc56fcb38356d4bece96030beac"
+  },
+  "Developer Guide/Developer Guide/Concepts/Synchronisation/Reminders in the sync protocol.md": {
+    "id": "_zh_BTBLg4Cs",
+    "title": "同步协议中的提醒",
+    "title_hash": "e5b026833b198911c536171fcb0f167452e6512c9f05c61fd4d7de0608956be1",
+    "status": "done",
+    "hash": "e87bd5746e86c03aaf988daae86c846874d02d11c49effa4e205f70bf3792f0a",
+    "output_hash": "db4fda720ad0612f7ceb317f8e34db6ccea8923d3d8aef509d895cef58481ce7"
+  },
+  "Developer Guide/Developer Guide/Concepts/Synchronisation/Sync client code.md": {
+    "id": "_zh_FH3nqHc8",
+    "title": "同步客户端代码",
+    "title_hash": "9174f1f83e4095a08fa8b339406ee8d7853d609efe0020ef533b2622571f8385",
+    "status": "done",
+    "hash": "1b1ecc33f0aa101bcb88c8bf28ca040c5575a3a56ba2cfb306ffaa967f83703c",
+    "output_hash": "1b1ecc33f0aa101bcb88c8bf28ca040c5575a3a56ba2cfb306ffaa967f83703c"
+  },
+  "Developer Guide/Developer Guide/Concepts/Synchronisation/Sync client code/Computing and comparing hashes.md": {
+    "id": "_zh_x1BRetes",
+    "title": "计算与比较哈希",
+    "title_hash": "d44569328cfeb69880adae61351f95b177f704bd1471d438c1ec37309f72e49e",
+    "status": "done",
+    "hash": "c842a7c692581b211d5b758cd1fd4dfdb215329dfbcaf1c2a6943a4b6c3676e9",
+    "output_hash": "319d07bf853c2c2547defefff56dbd0b8967de4e888cc6179fb2f7d7fa4e194b"
+  },
+  "Developer Guide/Developer Guide/Concepts/Synchronisation/Sync client code/Logging in to a sync server.md": {
+    "id": "_zh_VTX1PAgM",
+    "title": "登录同步服务器",
+    "title_hash": "8bfe71de240c21e9db728ad1bb35597bde0dd242fff40355514c1f698b550026",
+    "status": "done",
+    "hash": "9701468aad7bab10632a4a86b3e0c248df4bba3e51cfabea836d02438879a297",
+    "output_hash": "31b64478a1dbfbe62fc394f580fd9a4537965195d13bc1ba06d798cc604ee6b6"
+  },
+  "Developer Guide/Developer Guide/Concepts/Synchronisation/Sync client code/Pulling changes from a sync server.md": {
+    "id": "_zh_vs5n4Spx",
+    "title": "从同步服务器拉取变更",
+    "title_hash": "41314c31601e109d0517a7a6e369e624da82e50d67746147c4058baf57bcf78b",
+    "status": "done",
+    "hash": "2126d67943c7e66455ecb05592065566f55cd91081e602ba1bd589ad5948fc59",
+    "output_hash": "65d4d325c2fbe75fe410fa86d1eeb2e6703716954dca4617414672360334c414"
+  },
+  "Developer Guide/Developer Guide/Concepts/Synchronisation/Sync client code/Pushing changes to a sync server.md": {
+    "id": "_zh_vzxknrCh",
+    "title": "向同步服务器推送变更",
+    "title_hash": "ed1ae7d53021cdb13b5c3d619be07a4f1da9bee029b45897f3870007e833757a",
+    "status": "done",
+    "hash": "13288c7ac3be9264175ecf32c40530b54241c7615dde101ee372695ead80295d",
+    "output_hash": "2f3277f1eb400b9b5108c95a58b5c397458cf76490f0618a916aa3ad86fea4b5"
+  },
+  "Developer Guide/Developer Guide/Interoperability/Interacting with notifications at the database level.md": {
+    "id": "_zh_8LMl5mss",
+    "title": "在数据库层面处理通知",
+    "title_hash": "2cfac64f5c7a1092e2881c301cfe2ae34aeff8640e979562b1b6ab36454076d8",
+    "status": "done",
+    "hash": "0e59a096db74a016eea8b4360b45709d9a612106cf1be2770180d939b34a8e71",
+    "output_hash": "0e59a096db74a016eea8b4360b45709d9a612106cf1be2770180d939b34a8e71"
+  },
+  "Developer Guide/Developer Guide/Interoperability/Interacting with reminders.md": {
+    "id": "_zh_OZt0dLkN",
+    "title": "处理提醒",
+    "title_hash": "ddfdd69d818e68bb1129f12f3e1141da0c693e24cfb8f096db47bb1cc6fcd6e6",
+    "status": "done",
+    "hash": "a629e37c1f1832536152e653c4af04cf6b7c7dee86358d6d1d17b74a4f7b4231",
+    "output_hash": "fb09dc23034880288a9898a90f2f6b8370fb803942c024c4d8c616232336840a"
+  },
+  "Release Notes/Release Notes/v0.108.1.md": {
+    "id": "_zh_kvVasMDv",
+    "title": "v0.108.1",
+    "title_hash": "31fae371ac9b8355293d93774e11470428de6933c0098e79a3637985dc94eca8",
+    "status": "done",
+    "hash": "84e786169d5a34c738e3e079812c47b7faec0f6de833ea37bbf3eb5347500ebf",
+    "output_hash": "8e645bbd1504f4753eb85b802b226fdfe5bdfff6e15a7ab869431541c47d45a3"
+  },
+  "User Guide/User Guide/Basic Concepts and Features/Notifications.md": {
+    "id": "_zh_ZwZF7I2X",
+    "title": "通知",
+    "title_hash": "788011833a5a0f22db90c91e8eb7bd8e9f5cd423354ff5ef8c338e7895f44ba9",
+    "status": "done",
+    "hash": "9a91803426a7de4ffc3b11ade740be1443dcf14bee697a49035303b2a68b5c92",
+    "output_hash": "5030e369f1f82a1065cf0d086267b3bb448ad857d1f1158fdc762d8f79b449df"
+  },
+  "User Guide/User Guide/Basic Concepts and Features/Notifications/Notification channels.md": {
+    "id": "_zh_7ptGPqUC",
+    "title": "通知渠道",
+    "title_hash": "497cca76c28c16ce14fdc92bc66864e3b6b5060129eb8cda2a01a32b2625ebdf",
+    "status": "done",
+    "hash": "809a208915777bbea1877397cc452a7a0c88e46ff3b38f14537d0ea9117d5b75",
+    "output_hash": "15cc6dd0dfc5601047a537f18416ae811e6345e5b7bd71e3973f16093fb8180a"
+  },
+  "User Guide/User Guide/Basic Concepts and Features/Notifications/Notification channels/Email channels.md": {
+    "id": "_zh_0ZzmhWu1",
+    "title": "邮件渠道",
+    "title_hash": "cbf0b60534aeaeffdf020c3720cbc8a76e78cf9e81ea160a497701254fb82ad3",
+    "status": "done",
+    "hash": "609f70221fa1114c02f1f92174ae6f2f297bb899c07cf6212c451a18edd0e674",
+    "output_hash": "3afc4c857547a5ce9b7a09ac928d89f499f47415e2ce1d8e7bd14dec8a6e7a94"
+  },
+  "User Guide/User Guide/Basic Concepts and Features/Notifications/Reminders.md": {
+    "id": "_zh_LpFkQfyU",
+    "title": "提醒",
+    "title_hash": "7971dd7526694c6ae3f2db570e44bfaa79cf30a63067a47f161b6e62c5426ef8",
+    "status": "done",
+    "hash": "4f56b51a612fb86d6b52e2098517e843e75ad8135511b427cb3ed32f1967fbbe",
+    "output_hash": "5f6e15d8e4d7185aec95a68f4211442c42bcc459f1d362c9a2f182ca1403dc43"
+  },
+  "User Guide/User Guide/Advanced Usage/ETAPI (REST API)/Notifications through ETAPI.md": {
+    "id": "_zh_eLlVBvXW",
+    "title": "通过 ETAPI 发送通知",
+    "title_hash": "ccdbcba28493989f56435da1231fee38490858b4d9f68f34a024f2fa9f5772e4",
+    "status": "done",
+    "hash": "9e0a726387cf94edc0b3c62b23eec1e1aceb703da63c7099ffda695caad9ee3f",
+    "output_hash": "bf49bbb0f4375da0f27135bfe84ccc3c4fd83050355d5bfb87ab0b2b723b5ede"
+  },
+  "User Guide/User Guide/Advanced Usage/Keyring.md": {
+    "id": "_zh_yaXVZsx9",
+    "title": "密钥环",
+    "title_hash": "4a8cbbf9b0b99d539209fc4324f2b1f6e7805e0a9996d0ac26613e164b654ab8",
+    "status": "done",
+    "hash": "b5053a501c81b8dc6610b7b272c6bb6d43db7f86625e74f8d746cea868f8dbed",
+    "output_hash": "35fc0266532cc7c5664fefcb1826a42bde76d00c01dcd3663359a4a6c4c6df62"
+  },
+  "User Guide/User Guide/Scripting/Notifications in scripts.md": {
+    "id": "_zh_bCaiLitY",
+    "title": "脚本中的通知",
+    "title_hash": "ead4ca92754bfca8644b4897338a1c0a90e70a756e596231ebb824600fa1ce5f",
+    "status": "done",
+    "hash": "15c330a4c580160ee8a923202cbe6abdabd2409ee0f3bccf963cd248d585cc7d",
+    "output_hash": "b3e7c8190e220de3ca998132c4bfb1a22c2b63f8fc7e5e2e152f081f772d54ef"
+  },
+  "User Guide/User Guide/Scripting/Secrets in scripts.md": {
+    "id": "_zh_aJg4zaGh",
+    "title": "脚本中的密钥",
+    "title_hash": "784e85c530fa9d81a1453345c0411fdaa3ffaac1e0a7c1436354ac20e58866b4",
+    "status": "done",
+    "hash": "94e7f648f19d4749dafa623f935f4b0790379ba4df5556691c928ae22969bb2d",
+    "output_hash": "02b637decd4863eb4782d4dc96ef430e75c11cfc134bb5beb502a5bdf3d43149"
   }
 }
