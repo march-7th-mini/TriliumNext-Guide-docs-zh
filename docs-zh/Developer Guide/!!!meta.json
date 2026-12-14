@@ -2310,6 +2310,55 @@
             },
             {
               "isClone": false,
+              "noteId": "_zh_Jrzt0HOn",
+              "notePath": [
+                "jdjRLhLV3TtI",
+                "yeqU0zo0ZQ83",
+                "L1JGq1uNEwKB"
+              ],
+              "title": "核心通知渠道",
+              "notePosition": 50,
+              "prefix": null,
+              "isExpanded": false,
+              "type": "text",
+              "mime": "text/html",
+              "attributes": [
+                {
+                  "type": "label",
+                  "name": "shareAlias",
+                  "value": "core-notification-channels",
+                  "isInheritable": false,
+                  "position": 10
+                },
+                {
+                  "type": "label",
+                  "name": "iconClass",
+                  "value": "bx bx-bell",
+                  "isInheritable": false,
+                  "position": 20
+                },
+                {
+                  "type": "label",
+                  "name": "originalHelpNoteId",
+                  "value": "_help_L1JGq1uNEwKB",
+                  "isInheritable": false,
+                  "position": 30
+                },
+                {
+                  "type": "label",
+                  "name": "helpDoc",
+                  "value": "zh",
+                  "isInheritable": false,
+                  "position": 40
+                }
+              ],
+              "format": "markdown",
+              "dataFileName": "Core notification channels.md",
+              "attachments": [],
+              "children": []
+            },
+            {
+              "isClone": false,
               "noteId": "_zh_DxUG77vc",
               "notePath": [
                 "jdjRLhLV3TtI",
@@ -2317,7 +2366,7 @@
                 "tM3rIZQzlum4"
               ],
               "title": "已删除的笔记",
-              "notePosition": 50,
+              "notePosition": 60,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -2366,7 +2415,7 @@
                 "oLhKpfi2kGON"
               ],
               "title": "演示文档",
-              "notePosition": 60,
+              "notePosition": 70,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -2415,7 +2464,7 @@
                 "TiUll0Osoaz6"
               ],
               "title": "实体",
-              "notePosition": 70,
+              "notePosition": 80,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -2464,7 +2513,7 @@
                 "UzRirf46Xi46"
               ],
               "title": "隐藏笔记",
-              "notePosition": 80,
+              "notePosition": 90,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -2513,7 +2562,7 @@
                 "m2W35hwSDUeh"
               ],
               "title": "图标",
-              "notePosition": 90,
+              "notePosition": 100,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -2555,7 +2604,7 @@
                 "TLXJwBDo8Rdv"
               ],
               "title": "国际化 / 翻译",
-              "notePosition": 100,
+              "notePosition": 110,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -2778,7 +2827,7 @@
                 "Usiyzn9C4WFv"
               ],
               "title": "启动器",
-              "notePosition": 110,
+              "notePosition": 120,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -2820,7 +2869,7 @@
                 "qjQNyaYXSNWu"
               ],
               "title": "笔记修订",
-              "notePosition": 120,
+              "notePosition": 130,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -2869,7 +2918,7 @@
                 "7RBJMqVz2EsJ"
               ],
               "title": "笔记类型",
-              "notePosition": 130,
+              "notePosition": 140,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -3310,7 +3359,7 @@
                 "6dC7ha5vjqqS"
               ],
               "title": "选项",
-              "notePosition": 140,
+              "notePosition": 150,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -3404,7 +3453,7 @@
                 "W0msUwLxm40d"
               ],
               "title": "打印和导出为 PDF",
-              "notePosition": 150,
+              "notePosition": 160,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -3453,7 +3502,7 @@
                 "UvXpeSqfYc6d"
               ],
               "title": "受保护实体",
-              "notePosition": 160,
+              "notePosition": 170,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -3502,7 +3551,7 @@
                 "vphziLmQeQHY"
               ],
               "title": "分享",
-              "notePosition": 170,
+              "notePosition": 180,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -3551,7 +3600,7 @@
                 "n9wYW9nUTynV"
               ],
               "title": "同步",
-              "notePosition": 180,
+              "notePosition": 190,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -3679,6 +3728,362 @@
                 },
                 {
                   "isClone": false,
+                  "noteId": "_zh_WUjaRrbB",
+                  "notePath": [
+                    "jdjRLhLV3TtI",
+                    "yeqU0zo0ZQ83",
+                    "n9wYW9nUTynV",
+                    "GIcJXgUu8cf7"
+                  ],
+                  "title": "同步协议中的通知",
+                  "notePosition": 30,
+                  "prefix": null,
+                  "isExpanded": false,
+                  "type": "text",
+                  "mime": "text/html",
+                  "attributes": [
+                    {
+                      "type": "label",
+                      "name": "shareAlias",
+                      "value": "notifications-in-the-sync-protocol",
+                      "isInheritable": false,
+                      "position": 10
+                    },
+                    {
+                      "type": "label",
+                      "name": "iconClass",
+                      "value": "bx bx-bell",
+                      "isInheritable": false,
+                      "position": 20
+                    },
+                    {
+                      "type": "label",
+                      "name": "originalHelpNoteId",
+                      "value": "_help_GIcJXgUu8cf7",
+                      "isInheritable": false,
+                      "position": 30
+                    },
+                    {
+                      "type": "label",
+                      "name": "helpDoc",
+                      "value": "zh",
+                      "isInheritable": false,
+                      "position": 40
+                    }
+                  ],
+                  "format": "markdown",
+                  "dataFileName": "Notifications in the sync protocol.md",
+                  "attachments": [],
+                  "children": []
+                },
+                {
+                  "isClone": false,
+                  "noteId": "_zh_BTBLg4Cs",
+                  "notePath": [
+                    "jdjRLhLV3TtI",
+                    "yeqU0zo0ZQ83",
+                    "n9wYW9nUTynV",
+                    "ww25ysFYOOsA"
+                  ],
+                  "title": "同步协议中的提醒",
+                  "notePosition": 40,
+                  "prefix": null,
+                  "isExpanded": false,
+                  "type": "text",
+                  "mime": "text/html",
+                  "attributes": [
+                    {
+                      "type": "label",
+                      "name": "shareAlias",
+                      "value": "reminders-in-the-sync-protocol",
+                      "isInheritable": false,
+                      "position": 10
+                    },
+                    {
+                      "type": "label",
+                      "name": "iconClass",
+                      "value": "bx bx-alarm",
+                      "isInheritable": false,
+                      "position": 20
+                    },
+                    {
+                      "type": "label",
+                      "name": "originalHelpNoteId",
+                      "value": "_help_ww25ysFYOOsA",
+                      "isInheritable": false,
+                      "position": 30
+                    },
+                    {
+                      "type": "label",
+                      "name": "helpDoc",
+                      "value": "zh",
+                      "isInheritable": false,
+                      "position": 40
+                    }
+                  ],
+                  "format": "markdown",
+                  "dataFileName": "Reminders in the sync protocol.md",
+                  "attachments": [],
+                  "children": []
+                },
+                {
+                  "isClone": false,
+                  "noteId": "_zh_FH3nqHc8",
+                  "notePath": [
+                    "jdjRLhLV3TtI",
+                    "yeqU0zo0ZQ83",
+                    "n9wYW9nUTynV",
+                    "MEC1pTXsDz0X"
+                  ],
+                  "title": "同步客户端代码",
+                  "notePosition": 50,
+                  "prefix": null,
+                  "isExpanded": false,
+                  "type": "text",
+                  "mime": "text/html",
+                  "attributes": [
+                    {
+                      "type": "label",
+                      "name": "shareAlias",
+                      "value": "sync-client-code",
+                      "isInheritable": false,
+                      "position": 10
+                    },
+                    {
+                      "type": "label",
+                      "name": "iconClass",
+                      "value": "bx bx-code-alt",
+                      "isInheritable": false,
+                      "position": 20
+                    },
+                    {
+                      "type": "label",
+                      "name": "originalHelpNoteId",
+                      "value": "_help_MEC1pTXsDz0X",
+                      "isInheritable": false,
+                      "position": 30
+                    },
+                    {
+                      "type": "label",
+                      "name": "helpDoc",
+                      "value": "zh",
+                      "isInheritable": false,
+                      "position": 40
+                    }
+                  ],
+                  "format": "markdown",
+                  "dataFileName": "Sync client code.md",
+                  "attachments": [],
+                  "dirFileName": "Sync client code",
+                  "children": [
+                    {
+                      "isClone": false,
+                      "noteId": "_zh_x1BRetes",
+                      "notePath": [
+                        "jdjRLhLV3TtI",
+                        "yeqU0zo0ZQ83",
+                        "n9wYW9nUTynV",
+                        "MEC1pTXsDz0X",
+                        "EoVp6xGFgj7C"
+                      ],
+                      "title": "计算与比较哈希",
+                      "notePosition": 10,
+                      "prefix": null,
+                      "isExpanded": false,
+                      "type": "text",
+                      "mime": "text/html",
+                      "attributes": [
+                        {
+                          "type": "label",
+                          "name": "shareAlias",
+                          "value": "computing-and-comparing-hashes",
+                          "isInheritable": false,
+                          "position": 10
+                        },
+                        {
+                          "type": "label",
+                          "name": "iconClass",
+                          "value": "bx bx-hash",
+                          "isInheritable": false,
+                          "position": 20
+                        },
+                        {
+                          "type": "label",
+                          "name": "originalHelpNoteId",
+                          "value": "_help_EoVp6xGFgj7C",
+                          "isInheritable": false,
+                          "position": 30
+                        },
+                        {
+                          "type": "label",
+                          "name": "helpDoc",
+                          "value": "zh",
+                          "isInheritable": false,
+                          "position": 40
+                        }
+                      ],
+                      "format": "markdown",
+                      "dataFileName": "Computing and comparing hashes.md",
+                      "attachments": [],
+                      "children": []
+                    },
+                    {
+                      "isClone": false,
+                      "noteId": "_zh_VTX1PAgM",
+                      "notePath": [
+                        "jdjRLhLV3TtI",
+                        "yeqU0zo0ZQ83",
+                        "n9wYW9nUTynV",
+                        "MEC1pTXsDz0X",
+                        "E2PkFe8t6LoT"
+                      ],
+                      "title": "登录同步服务器",
+                      "notePosition": 20,
+                      "prefix": null,
+                      "isExpanded": false,
+                      "type": "text",
+                      "mime": "text/html",
+                      "attributes": [
+                        {
+                          "type": "label",
+                          "name": "shareAlias",
+                          "value": "logging-in-to-a-sync-server",
+                          "isInheritable": false,
+                          "position": 10
+                        },
+                        {
+                          "type": "label",
+                          "name": "iconClass",
+                          "value": "bx bx-log-in",
+                          "isInheritable": false,
+                          "position": 20
+                        },
+                        {
+                          "type": "label",
+                          "name": "originalHelpNoteId",
+                          "value": "_help_E2PkFe8t6LoT",
+                          "isInheritable": false,
+                          "position": 30
+                        },
+                        {
+                          "type": "label",
+                          "name": "helpDoc",
+                          "value": "zh",
+                          "isInheritable": false,
+                          "position": 40
+                        }
+                      ],
+                      "format": "markdown",
+                      "dataFileName": "Logging in to a sync server.md",
+                      "attachments": [],
+                      "children": []
+                    },
+                    {
+                      "isClone": false,
+                      "noteId": "_zh_vs5n4Spx",
+                      "notePath": [
+                        "jdjRLhLV3TtI",
+                        "yeqU0zo0ZQ83",
+                        "n9wYW9nUTynV",
+                        "MEC1pTXsDz0X",
+                        "2zmEBEJvM3kh"
+                      ],
+                      "title": "从同步服务器拉取变更",
+                      "notePosition": 30,
+                      "prefix": null,
+                      "isExpanded": false,
+                      "type": "text",
+                      "mime": "text/html",
+                      "attributes": [
+                        {
+                          "type": "label",
+                          "name": "shareAlias",
+                          "value": "pulling-changes-from-a-sync-server",
+                          "isInheritable": false,
+                          "position": 10
+                        },
+                        {
+                          "type": "label",
+                          "name": "iconClass",
+                          "value": "bx bx-download",
+                          "isInheritable": false,
+                          "position": 20
+                        },
+                        {
+                          "type": "label",
+                          "name": "originalHelpNoteId",
+                          "value": "_help_2zmEBEJvM3kh",
+                          "isInheritable": false,
+                          "position": 30
+                        },
+                        {
+                          "type": "label",
+                          "name": "helpDoc",
+                          "value": "zh",
+                          "isInheritable": false,
+                          "position": 40
+                        }
+                      ],
+                      "format": "markdown",
+                      "dataFileName": "Pulling changes from a sync server.md",
+                      "attachments": [],
+                      "children": []
+                    },
+                    {
+                      "isClone": false,
+                      "noteId": "_zh_vzxknrCh",
+                      "notePath": [
+                        "jdjRLhLV3TtI",
+                        "yeqU0zo0ZQ83",
+                        "n9wYW9nUTynV",
+                        "MEC1pTXsDz0X",
+                        "0n73RH4jKaMq"
+                      ],
+                      "title": "向同步服务器推送变更",
+                      "notePosition": 40,
+                      "prefix": null,
+                      "isExpanded": false,
+                      "type": "text",
+                      "mime": "text/html",
+                      "attributes": [
+                        {
+                          "type": "label",
+                          "name": "shareAlias",
+                          "value": "pushing-changes-to-a-sync-server",
+                          "isInheritable": false,
+                          "position": 10
+                        },
+                        {
+                          "type": "label",
+                          "name": "iconClass",
+                          "value": "bx bx-upload",
+                          "isInheritable": false,
+                          "position": 20
+                        },
+                        {
+                          "type": "label",
+                          "name": "originalHelpNoteId",
+                          "value": "_help_0n73RH4jKaMq",
+                          "isInheritable": false,
+                          "position": 30
+                        },
+                        {
+                          "type": "label",
+                          "name": "helpDoc",
+                          "value": "zh",
+                          "isInheritable": false,
+                          "position": 40
+                        }
+                      ],
+                      "format": "markdown",
+                      "dataFileName": "Pushing changes to a sync server.md",
+                      "attachments": [],
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "isClone": false,
                   "noteId": "_zh_TwuFaxpJ",
                   "notePath": [
                     "jdjRLhLV3TtI",
@@ -3687,7 +4092,7 @@
                     "XyTBCcVgBTuT"
                   ],
                   "title": "跟踪同步",
-                  "notePosition": 30,
+                  "notePosition": 60,
                   "prefix": null,
                   "isExpanded": false,
                   "type": "text",
@@ -3731,7 +4136,7 @@
                 "k7RavjuXQt8z"
               ],
               "title": "语法高亮",
-              "notePosition": 190,
+              "notePosition": 200,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -3780,7 +4185,7 @@
                 "7BCukQTCm7fv"
               ],
               "title": "主题",
-              "notePosition": 200,
+              "notePosition": 210,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -3829,7 +4234,7 @@
                 "YTAxJMA3uWwn"
               ],
               "title": "网页剪藏器",
-              "notePosition": 210,
+              "notePosition": 220,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -4348,6 +4753,104 @@
             },
             {
               "isClone": false,
+              "noteId": "_zh_8LMl5mss",
+              "notePath": [
+                "jdjRLhLV3TtI",
+                "HMrVxa1lJBKv",
+                "mPUQat2qFGEh"
+              ],
+              "title": "在数据库层面处理通知",
+              "notePosition": 20,
+              "prefix": null,
+              "isExpanded": false,
+              "type": "text",
+              "mime": "text/html",
+              "attributes": [
+                {
+                  "type": "label",
+                  "name": "shareAlias",
+                  "value": "notifications-at-the-database-level",
+                  "isInheritable": false,
+                  "position": 10
+                },
+                {
+                  "type": "label",
+                  "name": "iconClass",
+                  "value": "bx bx-bell",
+                  "isInheritable": false,
+                  "position": 20
+                },
+                {
+                  "type": "label",
+                  "name": "originalHelpNoteId",
+                  "value": "_help_mPUQat2qFGEh",
+                  "isInheritable": false,
+                  "position": 30
+                },
+                {
+                  "type": "label",
+                  "name": "helpDoc",
+                  "value": "zh",
+                  "isInheritable": false,
+                  "position": 40
+                }
+              ],
+              "format": "markdown",
+              "dataFileName": "Interacting with notifications at the database level.md",
+              "attachments": [],
+              "children": []
+            },
+            {
+              "isClone": false,
+              "noteId": "_zh_OZt0dLkN",
+              "notePath": [
+                "jdjRLhLV3TtI",
+                "HMrVxa1lJBKv",
+                "EH0YrOt5ZB3w"
+              ],
+              "title": "处理提醒",
+              "notePosition": 30,
+              "prefix": null,
+              "isExpanded": false,
+              "type": "text",
+              "mime": "text/html",
+              "attributes": [
+                {
+                  "type": "label",
+                  "name": "shareAlias",
+                  "value": "interacting-with-reminders",
+                  "isInheritable": false,
+                  "position": 10
+                },
+                {
+                  "type": "label",
+                  "name": "iconClass",
+                  "value": "bx bx-alarm",
+                  "isInheritable": false,
+                  "position": 20
+                },
+                {
+                  "type": "label",
+                  "name": "originalHelpNoteId",
+                  "value": "_help_EH0YrOt5ZB3w",
+                  "isInheritable": false,
+                  "position": 30
+                },
+                {
+                  "type": "label",
+                  "name": "helpDoc",
+                  "value": "zh",
+                  "isInheritable": false,
+                  "position": 40
+                }
+              ],
+              "format": "markdown",
+              "dataFileName": "Interacting with reminders.md",
+              "attachments": [],
+              "children": []
+            },
+            {
+              "isClone": false,
               "noteId": "_zh_0wQDcWAD",
               "notePath": [
                 "jdjRLhLV3TtI",
@@ -4355,7 +4858,7 @@
                 "EkzGQJhQgZsP"
               ],
               "title": "Markdown 引用",
-              "notePosition": 20,
+              "notePosition": 40,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -4397,7 +4900,7 @@
                 "Gntibtjmzi7e"
               ],
               "title": "Trilium 备份容器 (.tnbackup) 文件格式",
-              "notePosition": 30,
+              "notePosition": 50,
               "prefix": null,
               "isExpanded": false,
               "type": "text",

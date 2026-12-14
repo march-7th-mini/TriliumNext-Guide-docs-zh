@@ -77,13 +77,54 @@
       "children": [
         {
           "isClone": false,
+          "noteId": "_zh_kvVasMDv",
+          "notePath": [
+            "hD3V4hiu2VW4",
+            "M1IY9wsIr7pV"
+          ],
+          "title": "v0.108.1",
+          "notePosition": 10,
+          "prefix": null,
+          "isExpanded": false,
+          "type": "text",
+          "mime": "text/html",
+          "attributes": [
+            {
+              "type": "relation",
+              "name": "template",
+              "value": "wyurrlcDl416",
+              "isInheritable": false,
+              "position": 60
+            },
+            {
+              "type": "label",
+              "name": "originalHelpNoteId",
+              "value": "_help_M1IY9wsIr7pV",
+              "isInheritable": false,
+              "position": 70
+            },
+            {
+              "type": "label",
+              "name": "helpDoc",
+              "value": "zh",
+              "isInheritable": false,
+              "position": 80
+            }
+          ],
+          "format": "markdown",
+          "dataFileName": "v0.108.1.md",
+          "attachments": [],
+          "children": []
+        },
+        {
+          "isClone": false,
           "noteId": "_zh_yyIQZkus",
           "notePath": [
             "hD3V4hiu2VW4",
             "adLvqBIDSavh"
           ],
           "title": "v0.108.0",
-          "notePosition": 10,
+          "notePosition": 20,
           "prefix": null,
           "isExpanded": false,
           "type": "text",
