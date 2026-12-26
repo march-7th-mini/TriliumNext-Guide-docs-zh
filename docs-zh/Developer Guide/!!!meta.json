@@ -2067,6 +2067,55 @@
           "children": [
             {
               "isClone": false,
+              "noteId": "_zh_GMCq4t98",
+              "notePath": [
+                "jdjRLhLV3TtI",
+                "yeqU0zo0ZQ83",
+                "LzI6NS8o0d9a"
+              ],
+              "title": "应用链接",
+              "notePosition": 10,
+              "prefix": null,
+              "isExpanded": false,
+              "type": "text",
+              "mime": "text/html",
+              "attributes": [
+                {
+                  "type": "label",
+                  "name": "shareAlias",
+                  "value": "app-links",
+                  "isInheritable": false,
+                  "position": 10
+                },
+                {
+                  "type": "label",
+                  "name": "iconClass",
+                  "value": "bx bx-link-external",
+                  "isInheritable": false,
+                  "position": 20
+                },
+                {
+                  "type": "label",
+                  "name": "originalHelpNoteId",
+                  "value": "_help_LzI6NS8o0d9a",
+                  "isInheritable": false,
+                  "position": 30
+                },
+                {
+                  "type": "label",
+                  "name": "helpDoc",
+                  "value": "zh",
+                  "isInheritable": false,
+                  "position": 40
+                }
+              ],
+              "format": "markdown",
+              "dataFileName": "App links.md",
+              "attachments": [],
+              "children": []
+            },
+            {
+              "isClone": false,
               "noteId": "_zh_LV9o5aix",
               "notePath": [
                 "jdjRLhLV3TtI",
@@ -2074,7 +2123,7 @@
                 "3mz4ZYhi9Cy8"
               ],
               "title": "反链",
-              "notePosition": 10,
+              "notePosition": 20,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -2123,7 +2172,7 @@
                 "h8AsuFjSD4fB"
               ],
               "title": "分支前缀",
-              "notePosition": 20,
+              "notePosition": 30,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -2165,7 +2214,7 @@
                 "6Yms5izbd0GF"
               ],
               "title": "缓存",
-              "notePosition": 30,
+              "notePosition": 40,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -2214,7 +2263,7 @@
                 "oqg9OpK8xfcm"
               ],
               "title": "CI",
-              "notePosition": 40,
+              "notePosition": 50,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -2317,7 +2366,7 @@
                 "L1JGq1uNEwKB"
               ],
               "title": "核心通知渠道",
-              "notePosition": 50,
+              "notePosition": 60,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -2366,7 +2415,7 @@
                 "tM3rIZQzlum4"
               ],
               "title": "已删除的笔记",
-              "notePosition": 60,
+              "notePosition": 70,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -2415,7 +2464,7 @@
                 "oLhKpfi2kGON"
               ],
               "title": "演示文档",
-              "notePosition": 70,
+              "notePosition": 80,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -2464,7 +2513,7 @@
                 "TiUll0Osoaz6"
               ],
               "title": "实体",
-              "notePosition": 80,
+              "notePosition": 90,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -2513,7 +2562,7 @@
                 "UzRirf46Xi46"
               ],
               "title": "隐藏笔记",
-              "notePosition": 90,
+              "notePosition": 100,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -2562,7 +2611,7 @@
                 "m2W35hwSDUeh"
               ],
               "title": "图标",
-              "notePosition": 100,
+              "notePosition": 110,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -2604,7 +2653,7 @@
                 "TLXJwBDo8Rdv"
               ],
               "title": "国际化 / 翻译",
-              "notePosition": 110,
+              "notePosition": 120,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -2827,7 +2876,7 @@
                 "Usiyzn9C4WFv"
               ],
               "title": "启动器",
-              "notePosition": 120,
+              "notePosition": 130,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -2869,7 +2918,7 @@
                 "qjQNyaYXSNWu"
               ],
               "title": "笔记修订",
-              "notePosition": 130,
+              "notePosition": 140,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -2918,7 +2967,7 @@
                 "7RBJMqVz2EsJ"
               ],
               "title": "笔记类型",
-              "notePosition": 140,
+              "notePosition": 150,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -3359,7 +3408,7 @@
                 "6dC7ha5vjqqS"
               ],
               "title": "选项",
-              "notePosition": 150,
+              "notePosition": 160,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -3453,7 +3502,7 @@
                 "W0msUwLxm40d"
               ],
               "title": "打印和导出为 PDF",
-              "notePosition": 160,
+              "notePosition": 170,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -3502,7 +3551,7 @@
                 "UvXpeSqfYc6d"
               ],
               "title": "受保护实体",
-              "notePosition": 170,
+              "notePosition": 180,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -3551,7 +3600,7 @@
                 "vphziLmQeQHY"
               ],
               "title": "分享",
-              "notePosition": 180,
+              "notePosition": 190,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -3600,7 +3649,7 @@
                 "n9wYW9nUTynV"
               ],
               "title": "同步",
-              "notePosition": 190,
+              "notePosition": 200,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -4136,7 +4185,7 @@
                 "k7RavjuXQt8z"
               ],
               "title": "语法高亮",
-              "notePosition": 200,
+              "notePosition": 210,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -4185,7 +4234,7 @@
                 "7BCukQTCm7fv"
               ],
               "title": "主题",
-              "notePosition": 210,
+              "notePosition": 220,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
@@ -4234,7 +4283,7 @@
                 "YTAxJMA3uWwn"
               ],
               "title": "网页剪藏器",
-              "notePosition": 220,
+              "notePosition": 230,
               "prefix": null,
               "isExpanded": false,
               "type": "text",
