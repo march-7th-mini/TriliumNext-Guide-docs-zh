@@ -1,39 +1,58 @@
-# 与提醒交互
+# Interacting with reminders
+A reminder is a notification that the labels of a note define, such as `#reminder="2026-12-09 21:40 | Call the dentist"`. The due date of a task becomes a reminder too, with the `#due` label. When the reminder is due, Trilium raises a notification with the _Snooze_ and _Dismiss_ buttons. Other programs can show these notifications, answer them, and search for the reminders of a range of dates before they are due. For how a user writes a reminder and what the user sees, see [Reminders](https://docs.triliumnotes.org/user-guide/concepts/notifications/reminders) in the User Guide.
 
-提醒是由笔记的标签定义的通知，例如 `#reminder="2026-12-09 21:40 | Call the dentist"`。当提醒到期时，Trilium 会发出一个带有*稍后提醒*和*忽略*按钮的通知。其他程序可以显示这些通知、应答它们，并在提醒到期之前搜索某个日期范围内的提醒。关于用户如何编写提醒以及用户看到什么，请参阅用户指南中的[提醒](https://docs.triliumnotes.org/user-guide/concepts/notifications/reminders)。
-
-没有单一设备负责发出提醒。服务器以及每个桌面应用或移动应用都会根据相同的同步标签自行发出提醒，因此提醒在离线状态下也能工作。当各设备应用相同的时区规则时，通知的各个副本是相同的，并会合并为一个。了解 Trilium 如何构建这些通知的程序可以识别它们、应答它们，并找到搜索结果所预测的那一个。
+No single device raises the reminders. The server and each desktop app or mobile app raise them by themselves, from the same synchronized labels, so reminders also work offline. When the devices apply the same rules of the time zone, the copies of a notification are identical, and they merge into one. A program that knows how Trilium builds these notifications can recognize them, answer them, and find the one that a search result predicts.
 
 > [!TIP]
-> 要从程序应答提醒，ETAPI 是最简单的方式。更多信息请参阅用户指南中的[通过 ETAPI 发送通知](https://docs.triliumnotes.org/user-guide/advanced-usage/etapi/notifications)。
+> To answer reminders from a program, ETAPI is the simplest way. For more information, see [Notifications through ETAPI](https://docs.triliumnotes.org/user-guide/advanced-usage/etapi/notifications) in the User Guide.
 
-## 长写法与简写法
+## Reminders and due dates
 
-笔记通过两种语法之一来定义提醒：
+Each reminder has a _class_, which determines the names of its labels:
 
-*   *长写法*是在日历事件（带有 `#startDate` 标签的笔记）上的一个不带值的 `#reminder` 标签。提醒从事件的标签中获取日期：`#startDate`、`#startTime`、`#endDate`、`#endTime` 和 `#recurrence`，并跳过其 `#recurrenceException` 标签所指定的日期（`YYYY-MM-DD`，每个日期一个）。被跳过的日期仍然计入 `COUNT`，且例外不属于键的一部分，因此跳过一个日期会保留其他发生实例的状态。它的选项是独立的标签，例如 `#reminder:notifyBeforeStart=1d`。笔记也可以继承这些标签，例如日历赋予其所有事件的 `#reminder`。
-*   *简写法*是带值的 `#reminder` 标签，例如 `#reminder="2027-03-16 14:30 | Call the dentist"`。该值包含提醒的日期和选项。只有拥有该标签的笔记才有此提醒。
+| Labels | Class `reminder` | Class `due` |
+| --- | --- | --- |
+| Used for | Calendar events, and reminders with a date of their own | The due dates of tasks |
+| The reminder | `#reminder` | `#due` |
+| Its dates | `#startDate`, `#startTime`, `#endDate`, `#endTime` | `#dueDate`, `#dueTime` |
+| Its repetition rule | `#recurrence` | `#taskRecurrence` |
+| Its options | `#reminder:notifyBeforeStart` and the other `reminder:` labels | `#due:notifyBeforeStart`, `#due:priority`, `#due:snooze`, `#due:askForReschedule` and `#due:description` |
 
-当提醒的日期与某个集合（例如[日历](https://docs.triliumnotes.org/user-guide/collections/calendar)的事件）共享时，建议使用长写法。此时日历和提醒读取相同的标签。当用户在日历中移动事件时，提醒随之移动，而在*忽略*时给出的新日期也会移动事件。
+On this page, _reminder_ stands for both classes, unless the text names a class. A due date differs from the other reminders in these points:
 
-对于用户显式创建、且不得更改集合的提醒，建议使用简写法。日历不读取 `#reminder` 标签的值，因此不会显示该提醒。在*忽略*时给出的新日期只更改此标签，即使是在事件的笔记上也是如此。
+*   A due date has no end, so it has no notification about the end. An arrow in the value of a `#due` label is an error.
+*   The first date of a repeating due date is always an occurrence, and counts towards `COUNT`. For the class `reminder`, the first date is an occurrence only if the rule matches it. For example, 25 December 2026 is a Friday. With this first date and the rule `RRULE:FREQ=WEEKLY;BYDAY=MO`, the first occurrence of a due date is on 25 December, and the first occurrence of another reminder is on Monday, 28 December.
+*   The `#recurrenceException` and `#calendar:` labels have no effect on a due date.
 
-这两种语法应答关于会议的不同请求：
+## Longhand and shorthand
 
-*   "在会议前一天提醒我"是使用 `#reminder:notifyBeforeStart=1d` 的长写法。它随会议移动。
-*   "明天提醒我关于这个会议"是在会议笔记上使用明天日期的简写法。会议保持其日期。
+A note defines a reminder with one of two syntaxes:
 
-一个笔记可以同时具有两种语法。Trilium 为每个[键](#how-the-ids-are-computed)保留一个通知，并且优先读取长写法。关于开始的两个通知如果具有相同的开始时间、重复规则和提前时间，且没有 `anchorId=` 项，则它们具有相同的键。对于关于结束的通知，结束时间也必须相同。当简写法的通知具有长写法通知的键时，Trilium 保留长写法的通知（包括其描述、优先级和稍后提醒），并忽略简写法的通知。如果简写法的另一个通知的键不同，它仍然有效。例如，在一个从 09:00 到 10:00 的事件的长写法旁边，一个从 09:00 到 11:00 的简写法会保留其关于结束的通知，但不保留关于开始的通知。要保留简写法的所有通知，请给它其他提前时间，或给它一个 `anchorId=` 项，例如 `anchorId=call`，这会改变其键。
+*   The _longhand_ is a `#reminder` label without a value, on a calendar event: a note with the `#startDate` label. The reminder takes its dates from the labels of the event: `#startDate`, `#startTime`, `#endDate`, `#endTime` and `#recurrence`, and skips the dates of its `#recurrenceException` labels (`YYYY-MM-DD`, one per date). A skipped date still counts towards `COUNT`, and the exceptions are not part of the key, so skipping a date keeps the states of the other occurrences. Its options are labels of their own, such as `#reminder:notifyBeforeStart=1d`. The note can also inherit these labels, for example a `#reminder` that a calendar gives to all its events.
+*   The _shorthand_ is a `#reminder` label with a value, such as `#reminder="2027-03-16 14:30 | Call the dentist"`. The value has the dates and the options of the reminder. Only the note that owns the label has this reminder.
 
-更多信息请参阅用户指南中的[编写提醒](https://docs.triliumnotes.org/user-guide/concepts/notifications/reminders#writing-a-reminder)和[日历事件的提醒](https://docs.triliumnotes.org/user-guide/concepts/notifications/reminders#reminders-for-calendar-events)。
+The class `due` has the same two syntaxes: a `#due` label without a value, on a note with the `#dueDate` label, and a `#due` label with a value, such as `#due="2026-12-25 | Pay the invoice"`. A Task List that the user creates in Trilium has an inheritable `#due` label, so a task that a program adds to it notifies as soon as it has a `#dueDate` label. A Task List that a program creates doesn't get this label.
 
-## Trilium 如何发出提醒
+It is recommended to use the longhand when the date of the reminder is shared with a collection, such as an event of a [calendar](https://docs.triliumnotes.org/user-guide/collections/calendar). The calendar and the reminder then read the same labels. When the user moves the event in the calendar, the reminder moves with it, and a new date given at a _Dismiss_ moves the event.
 
-每个 Trilium 实例都运行一个*提醒服务*：服务器安装、每个桌面应用、移动应用，以及在浏览器中运行的独立版本。打开服务器的浏览器不运行提醒服务。它显示服务器的通知。
+For a reminder that the user creates explicitly, and that must not change a collection, the shorthand is recommended. The calendar doesn't read the value of a `#reminder` label, so it doesn't show the reminder. A new date given at a _Dismiss_ changes only this label, also on the note of an event.
 
-提醒服务读取笔记的提醒标签。它按照提醒设置的时区计算每个提醒何时到期。当提醒到期时，服务发出一个*卡片*：一个带有*稍后提醒*和*忽略*按钮的通知。应答之后，一个不带按钮的*条目*会取代卡片。
+The two syntaxes answer different requests about a meeting:
 
-标签和提醒设置是同步的，因此每个实例计算出的卡片相同，具有相同的 `id`。除非设备之间的时区规则不同，否则它还会计算出相同的 `raisedAt`。每个实例在自己的数据库中发出卡片。然后同步像交换任何其他通知一样交换卡片：
+*   "Remind me a day before the meeting" is the longhand with `#reminder:notifyBeforeStart=1d`. It moves with the meeting.
+*   "Remind me tomorrow about the meeting" is a shorthand with the date of tomorrow, on the note of the meeting. The meeting keeps its date.
+
+A note can have both syntaxes. Trilium keeps one notification for each [key](#how-the-ids-are-computed), and it reads the longhand first. Two notifications about the start have the same key if they have the same class, start, repetition rule and lead time, and no `anchorId=` item. For notifications about the end, the end must be the same too. When a notification of a shorthand has the key of a notification of the longhand, Trilium keeps the notification of the longhand, with its description, priority and snooze, and ignores the notification of the shorthand. The other notification of the shorthand still counts if its key differs. For example, next to the longhand of an event from 09:00 to 10:00, a shorthand from 09:00 to 11:00 keeps its notification about the end, but not the one about the start. To keep all the notifications of a shorthand, give it other lead times, or an `anchorId=` item, such as `anchorId=call`, which changes its keys.
+
+For more information, see [Writing a reminder](https://docs.triliumnotes.org/user-guide/concepts/notifications/reminders#writing-a-reminder) and [Reminders for calendar events](https://docs.triliumnotes.org/user-guide/concepts/notifications/reminders#reminders-for-calendar-events) in the User Guide.
+
+## How Trilium raises reminders
+
+Each instance of Trilium runs a _reminder service_: a server installation, each desktop app, the mobile app, and the standalone version that runs in a browser. A browser that opens a server runs no reminder service. It shows the notifications of the server.
+
+The reminder service reads the reminder labels of the notes. It computes when each reminder is due, in the time zone of the reminder settings. When a reminder is due, the service raises a _card_: a notification with the _Snooze_ and _Dismiss_ buttons. After an answer, an _entry_ without buttons takes the place of the card.
+
+The labels and the reminder settings are synchronized, so every instance computes the same card, with the same `id`. It also computes the same `raisedAt`, unless the rules of the time zone differ between the devices. Each instance raises the card in its own database. The sync then exchanges the card like any other notification:
 
 ```mermaid
 flowchart TD
@@ -60,44 +79,81 @@ flowchart TD
     Others -- "Sync: the same card, with the same<br/>notificationId if the rules of<br/>the time zone are the same" --> Stored
 ```
 
-这些规则使卡片的各个副本保持一致：
+These rules keep the copies of a card together:
 
-*   **所有副本共用一行。** Trilium 根据 `id` 和 `raisedAt` 计算一个代的键 `notificationId`。因此卡片的所有副本具有相同的键，同步将它们存储为一行。这些副本还具有相同的日期，即卡片的 `raisedAt`。如果两个实例在同步之前都发出了卡片，同步带来的行会替换本地行，因为本地行描述的是同一张卡片。
-*   **时区规则不同时产生两个代。** 设备使用其运行时（如 Node.js 或浏览器）的时区数据转换到期时间。如果该数据比另一设备上的更旧或更新（例如某国更改了规则之后），两个设备可能会相差一小时发出同一个发生实例。两个副本具有相同的 `id`，但 `raisedAt` 值不同，因此它们是两个代，其条目的键也不同。同步之后，每个设备保留较晚的代。对任一代的*忽略*都会在所有设备上覆盖该发生实例。稍后提醒只有在稍后提醒结束时间晚于另一代的发出时间时，才会覆盖另一代。
-*   **不会第二次发出。** 在发出卡片之前，服务读取其 `id` 已存储的各个代。如果卡片已存储（例如因为同步带来了它），或者已存储了较晚的代，则服务不发出任何内容。
-*   **所有副本共用一个应答。** 应答会在笔记上写入标签 `reminder:state`。同步会合并此标签的值，而不是比较它们的日期，因此每个实例保留相同的应答。然后每个实例用自己的条目替换其卡片，条目比卡片晚一毫秒。所有副本的条目也具有相同的键。
-*   **同步不完整时不发出。** 对于同步更改过的笔记，实例在同步完成之前不发出任何内容。启动之后或计算机唤醒时，带有同步服务器的实例最多等待一分钟进行同步。在此之前，它不会发出超过一分钟前到期的提醒，因为另一设备可能已经应答了它。
-*   **检查之前不发出警报。** 当实例的提醒服务尚未确认卡片时（例如同步在服务读取其笔记之前带来的卡片），该卡片处于*暂挂*状态。实例会在列表中列出暂挂的卡片，但不显示 toast、不播放声音，也不将卡片发送到通知渠道。
+*   **One row for all the copies.** Trilium computes the key of a generation, `notificationId`, from `id` and `raisedAt`. All the copies of a card therefore have the same key, and the sync stores them as one row. The copies also have the same date, the `raisedAt` of the card. If two instances raised the card before they synchronized, the row that the sync brings replaces the local one, which describes the same card.
+*   **Two generations when the rules of the time zone differ.** A device converts the due time with the time-zone data of its runtime, such as Node.js or the browser. If that data is older or newer than on another device, for example after a country changed its rules, the two devices can raise the same occurrence an hour apart. Both copies have the same `id`, but different `raisedAt` values, so they are two generations, and their entries have different keys too. After a sync, every device keeps the later generation. A _Dismiss_ of either generation covers the occurrence on all of them. A snooze covers the other generation only if the snooze ends after that generation was raised.
+*   **No second raise.** Before it raises a card, the service reads the stored generations of its `id`. If the card is already stored, for example because a sync brought it, or if a later generation is stored, the service raises nothing. The one exception is a later generation of an earlier date. A repeating task can move to a date whose due time passed while the card of the date before it was snoozed. The new card then follows that generation by one or two milliseconds, and a card that comes back from a snooze at the next whole second.
+*   **One answer for all the copies.** An answer writes the label `reminder:state` on the note. The sync merges the values of this label instead of comparing their dates, so every instance keeps the same answer. Each instance then replaces its own card with an entry, one millisecond after the card. The entries of all the copies have the same key too.
+*   **No raise from an incomplete sync.** An instance raises nothing for a note that a sync changed, until the sync is complete. After a start, or when the computer wakes up, an instance with a sync server waits up to one minute for a sync. Until then, it doesn't raise a reminder that came due more than a minute ago, because another device might have answered it.
+*   **No alert before a check.** A card is _held_ while the reminder service of the instance hasn't confirmed it, for example a card that a sync brought before the service read its note. The instance lists a held card, but shows no toast, plays no sound, and doesn't send the card to the notification channels.
 
-通过 ETAPI 或内部 API 与某个实例通信的程序，看到的是该实例的卡片。通过同步协议，程序从同步服务器接收卡片（作为 `notifications` 表的行）以及应答的标签。更多信息请参阅<a class="reference-link" href="../Concepts/Synchronisation/Reminders%20in%20the%20sync%20protocol.md">同步协议中的提醒</a>。
+A program that talks to one instance, through ETAPI or the internal API, sees the cards of that instance. Through the sync protocol, a program receives the cards from the sync server, as rows of the `notifications` table, and the labels of the answers. For more information, see <a class="reference-link" href="../Concepts/Synchronisation/Reminders%20in%20the%20sync%20protocol.md">Reminders in the sync protocol</a>.
 
-## 识别提醒通知
+## Closed tasks
 
-提醒的卡片和条目通过 ETAPI、内部 API 以及数据库中具有以下字段：
+A note is a _closed_ task while its `#taskState` label has the state `cancelled`, or a state that counts as completed. The note can own this label or inherit it. The states are described in [Customizing to-do task states](https://docs.triliumnotes.org/user-guide/advanced-usage/customizing-to-do-task-states), in the User Guide.
 
-| 字段 | 值 |
+While a task is closed, Trilium raises no occurrence of its reminders of the class `reminder`. For a due date, closing the task completes only the occurrences up to the latest of these three:
+
+*   The first occurrence. A due date that doesn't repeat has no other occurrence.
+*   The last occurrence on or before the day on which the task was closed, in the reminder time zone.
+*   The last occurrence whose due time had passed when the task was closed. With a lead time, the date of this occurrence can be later than that day.
+
+Trilium raises the later occurrences as usual, even if the task is still closed. For example, a task is due every Friday from 25 December 2026, without a time and without a lead time:
+
+| The task is closed | The next card is due |
+| --- | --- |
+| On Wednesday, 23 December | On 1 January, at 09:00 |
+| On Monday, 28 December | On 1 January, at 09:00 |
+| On Friday, 1 January, at 08:00 | On 8 January, at 09:00 |
+
+When the user opens the task again, Trilium doesn't raise the occurrences that it left out and that ended in the meantime.
+
+A closed task also affects the cards of the occurrences that Trilium leaves out:
+
+*   Trilium erases the card that waits for an answer, and writes no entry in its place. It doesn't raise this card again, even if the user opens the task again.
+*   A snoozed card comes back only if the task is open when the snooze ends.
+
+Trilium doesn't close a repeating task that the user completes or cancels in the Task List or [from the card of its due date](#setting-the-state-of-a-task), as long as the task has a next date. Instead, it writes this date to the `#dueDate` label. Trilium then erases the card of an earlier date in the same way. The due date keeps its key and its `id`, as described in [Tasks that move to their next date](#tasks-that-move-to-their-next-date).
+
+## Recognizing a reminder notification
+
+The cards and the entries of reminders have these fields, through ETAPI, through the internal API and in the database:
+
+| Field | Value |
 | --- | --- |
 | `producer` | `trilium:reminders` |
-| `id` | `trilium:reminders:` 后跟 20 个字母和数字。参见[通知 ID](#the-notification-id)。 |
-| `tag` | 提醒及其发生实例。参见[卡片的代](#generations-of-a-card)。 |
+| `id` | `trilium:reminders:` followed by 20 letters and digits. See [The notification ID](#the-notification-id). |
+| `tag` | The reminder and its occurrence. See [Generations of a card](#generations-of-a-card). |
 | `category` | `reminder` |
-| `noteId` | 其标签定义提醒的笔记。 |
-| `type` | 卡片为 `persistent`，条目为 `standard`。 |
-| `attentionLevel` | 对于卡片，为提醒的优先级：`low`、`medium`（默认）或 `high`。对于条目，为 `low`。 |
-| `handler`、`actions` | 对于卡片，处理程序为 `trilium:reminders`，动作为 `snooze` 和 `dismiss`。条目两者都没有。 |
+| `noteId` | The note whose labels define the reminder. |
+| `type` | `persistent` for a card, `standard` for an entry. |
+| `attentionLevel` | For a card, the priority of the reminder: `low`, `medium` (the default) or `high`. For an entry, `low`. |
+| `handler`, `actions` | For a card, the handler of its class and its buttons. An entry has neither. |
 
-生产者 `trilium:reminders` 还会发出两种通知，它们没有 `tag`：
+There are three kinds of cards:
 
-| `id` | Trilium 发出它的时机 |
+| Card | `handler` | `actions` |
+| --- | --- | --- |
+| A reminder of the class `reminder` | `trilium:reminders` | `snooze`, `dismiss` |
+| A due date that a `#due` label defines in its value | `trilium:reminders:due` | `snooze`, `dismiss` |
+| The due date of a task, which the `#dueDate` label of the note defines | `trilium:reminders:due` | `snooze`, `dismiss`, `mark` |
+
+A program that looks for cards tests whether the `handler` starts with `trilium:reminders`. The action `mark` [sets the state of the task](#setting-the-state-of-a-task).
+
+The producer `trilium:reminders` also raises two notices, which have no `tag`:
+
+| `id` | Trilium raises it when |
 | --- | --- |
-| `trilium:reminders:fault:` 后跟 20 个字母和数字 | 笔记的某个提醒标签无法读取，或者它使用了提醒不支持的重复规则。Trilium 仅对最近十分钟内保存的标签发出它。 |
-| `trilium:reminders:more` | 到期的提醒数量超过了可同时等待应答的 100 个。 |
+| `trilium:reminders:fault:` followed by 20 letters and digits | A reminder label of the note can't be read, or it uses a repetition rule that reminders don't support. Trilium raises it only for a label saved in the last ten minutes. |
+| `trilium:reminders:more` | More reminders are due than the 100 that can wait for an answer at the same time. |
 
-这两种通知都是 `standard` 和 `low`。生产者 `trilium:reminders` 的一个代只有在它的 `tag` 具有[卡片的代](#generations-of-a-card)中所述格式时，才是卡片或条目。
+Both notices are `standard` and `low`. A generation of the producer `trilium:reminders` is a card or an entry only if its `tag` has the format described in [Generations of a card](#generations-of-a-card).
 
-通知渠道会转发级别为 `high` 的通知，以及类别为 `reminder` 的任意级别的 `persistent` 通知。因此它们会转发每张卡片（无论其提醒的优先级如何），但不转发条目和通知。在 `reminder` 类别中发出自己的 `persistent` 通知的程序，其通知也会以相同方式被转发。
+The notification channels forward a notification of the level `high`, and a `persistent` notification of the category `reminder` at any level. They therefore forward every card, whatever the priority of its reminder, but no entry and no notice. A program that raises its own `persistent` notifications in the category `reminder` has them forwarded the same way.
 
-这张卡片在布加勒斯特时间 21:38 到期，内部 API 列出如下：
+This card was due at 21:38 in Bucharest, as the internal API lists it:
 
 ```json
 {
@@ -122,34 +178,35 @@ flowchart TD
 }
 ```
 
-*   ETAPI 列出相同的字段，但不含 `notificationId` 和 `revision`。
-*   卡片没有 `title`，因为其笔记没有 `#notificationGroup`。参见[卡片的内容](#the-content-of-a-card)。
+*   ETAPI lists the same fields, without `notificationId` and `revision`.
+*   The card has no `title`, because its note has no `#notificationGroup`. See [The content of a card](#the-content-of-a-card).
+*   The `handler` depends on the class of the reminder. The requests that read a card, described in [Answering a card](#answering-a-card), also return the `class`.
 
-## 通知 ID
+## The notification ID
 
-提醒的每个通知都有一个 `id`。它的所有发生实例以及它们的所有代都共享此 `id`。例如，每日提醒昨天的条目和今天的卡片具有相同的 `id`，今天的卡片会替换列表中昨天的条目。
+Each notification of a reminder has one `id`. All of its occurrences, and all of their generations, share this `id`. For example, yesterday's entry of a daily reminder and today's card have the same `id`, and today's card replaces yesterday's entry in the list.
 
-一个既通知事件开始又通知事件结束的提醒有两个 `id`，每个通知一个。
+A reminder that notifies about the start and about the end of an event has two `id`s, one for each of its notifications.
 
-每个实例都根据相同的同步值计算 `id`，因此所有实例计算出相同的 `id`。以下值会改变它：
+Every instance computes the `id` from the same synchronized values, so all the instances compute the same `id`. These values change it:
 
-*   笔记。
-*   提醒的开始时间、其重复规则，以及其提前时间 `notifyBeforeStart` 或 `notifyBeforeEnd`。
-*   `#reminder` 标签的 `anchorId=` 项（如果标签有的话）。
-*   对于关于结束的通知，事件的结束时间。
-*   提醒的时区，以及对于没有时间的提醒，全天提醒的时间。两者都在设置的*提醒*卡片中。
+*   The note, and the class of the reminder.
+*   The start of the reminder, its repetition rule, and its lead time, `notifyBeforeStart` or `notifyBeforeEnd`.
+*   The `anchorId=` item of a `#reminder` label, if the label has one.
+*   For the notification about the end, the end of the event.
+*   The time zone of the reminders, and, for a reminder without a time, the time of the all-day reminders. Both are in the _Reminders_ card of the settings.
 
-描述、优先级、稍后提醒时长、分组和 `askForReschedule` 选项不会改变 `id`。
+The description, the priority, the snooze duration, the group and the `askForReschedule` option don't change the `id`.
 
-当 `id` 改变时，Trilium 会将旧 `id` 中仍在等待应答的卡片替换为一个写着*此提醒已更改*的条目。键的改变也会启动一个新提醒，不保留旧提醒的应答。时区或全天时间的改变会保留键，因此提醒的应答仍然有效。
+When the `id` changes, Trilium replaces a card of the old `id` that still waits for an answer with an entry that says _This reminder changed_. A change of the key also starts a new reminder, without the answers of the old one. A change of the time zone or of the all-day time keeps the key, so the answers of the reminder still count.
 
-关于 Trilium 如何计算 `id`，参见[ID 如何计算](#how-the-ids-are-computed)。
+For how Trilium computes the `id`, see [How the IDs are computed](#how-the-ids-are-computed).
 
-## 卡片的代
+## Generations of a card
 
-每当通知发生变化时，Trilium 都会写入该通知的一个新代，具有相同的 `id`，如[通知的代](https://docs.triliumnotes.org/developer-guide/notifications-at-the-database-level#generations-of-a-notification)中所述。对于提醒，Trilium 在发出卡片时、用户应答时、稍后提醒结束时以及提醒更改时写入新代。列表显示每个 `id` 的最新代，如[查找当前代](https://docs.triliumnotes.org/developer-guide/notifications-at-the-database-level#finding-the-current-generations)中所述。
+Trilium writes a new generation of a notification each time the notification changes, with the same `id`, as described in [Generations of a notification](https://docs.triliumnotes.org/developer-guide/notifications-at-the-database-level#generations-of-a-notification). For a reminder, Trilium writes a new generation when it raises a card, when the user answers it, when a snooze ends, and when the reminder changes. A list shows the newest generation of each `id`, as described in [Finding the current generations](https://docs.triliumnotes.org/developer-guide/notifications-at-the-database-level#finding-the-current-generations).
 
-一个代的 `tag` 说明该代是什么：
+The `tag` of a generation tells what the generation is:
 
 ```
 card      = "trilium:reminders:" key ":" occurrence
@@ -161,166 +218,241 @@ dismissed = card ":dismissed:" at
 withdrawn = card [ ":" at ] ":withdrawn:" line [ ":seen" | ":read" ]
 ```
 
-| 部分 | 内容 |
+| Part | Content |
 | --- | --- |
-| `key` | 12 个字母和数字，用于在其笔记中标识该提醒。参见[ID 如何计算](#how-the-ids-are-computed)。 |
-| `occurrence` | 发生实例的开始时间，按提醒时区的时钟：`YYYYMMDD`，或对于带时间的提醒为 `YYYYMMDDTHHmm`。关于事件结束的通知在此处也包含事件的开始时间。 |
-| `at` | 用户应答的时间。在 `return` 标签中，以及在包含它的 `back` 或 `withdrawn` 标签中，为用户对卡片执行稍后提醒的时间。 |
-| `until` | 稍后提醒结束的时间。 |
-| `line` | 最先被撤回的卡片的 `raisedAt`。重新出现的卡片保留它。 |
+| `key` | 12 letters and digits that identify the reminder in its note. See [How the IDs are computed](#how-the-ids-are-computed). |
+| `occurrence` | The start of the occurrence, on the clock of the reminder time zone: `YYYYMMDD`, or `YYYYMMDDTHHmm` for a reminder with a time. The notification about the end of an event also has the start of the event here. |
+| `at` | When the user answered. In a `return` tag, and in a `back` or `withdrawn` tag that has it, when the user snoozed the card. |
+| `until` | When the snooze ends. |
+| `line` | The `raisedAt` of the card that was withdrawn first. A card that comes back keeps it. |
 
-`at`、`until` 和 `line` 是采用 `notificationId` 末尾格式的时间：自 1970 年以来的毫秒数，以 36 进制表示，前面补零至 9 个字符。
+`at`, `until` and `line` are times in the format of the end of a `notificationId`: the milliseconds since 1970, in base 36, with zeros in front up to 9 characters.
 
-| 形式 | 是 | `raisedAt` | Trilium 写入它的时机 |
+| Form | Is | `raisedAt` | Trilium writes it when |
 | --- | --- | --- | --- |
-| `due` | 卡片 | 发生实例的到期时间。 | 发生实例到期。 |
-| `return` | 卡片 | `until` | 稍后提醒结束。 |
-| `back` | 卡片 | `withdrawn` 条目之后一毫秒。 | 被撤回的卡片再次有效，例如因为用户将其日期改回。 |
-| `snoozed` | 条目 | 卡片之后一毫秒。 | 卡片被稍后提醒。 |
-| `dismissed` | 条目 | 卡片之后一毫秒。 | 卡片被忽略。 |
-| `withdrawn` | 条目 | 卡片之后一毫秒。 | 等待中的卡片的提醒已更改或被移除，`#recurrenceException` 跳过了卡片的日期，提醒设置已更改，或者 Trilium 在没有其提醒的情况下暂挂了卡片至少一小时。`seen` 或 `read` 保留卡片的标记。 |
+| `due` | a card | The due time of the occurrence, or a time right after a later generation of an earlier date. | The occurrence is due. |
+| `return` | a card | `until`, or the next whole second after a later generation of an earlier date. | A snooze ends. |
+| `back` | a card | One millisecond after the `withdrawn` entry. | A withdrawn card is valid again, for example because the user set its date back. |
+| `snoozed` | an entry | One millisecond after the card. | The card is snoozed. |
+| `dismissed` | an entry | One millisecond after the card. | The card is dismissed. |
+| `withdrawn` | an entry | One millisecond after the card. | The reminder of a waiting card changed or was removed, a `#recurrenceException` skips the date of the card, an _Undo_ took the date of the card from a repeating task, the reminder settings changed, or Trilium held the card without its reminder for at least an hour. `seen` or `read` keeps the mark of the card. |
 
-*   只有卡片等待应答。条目没有按钮，Trilium 将其标记为已读。
-*   条目的标签重复了应答，因此程序无需读取应答标签即可读取应答。
-*   当同步带来另一设备给出的应答时，实例也会写入 `snoozed` 或 `dismissed` 条目。每个实例都在其卡片之后一毫秒写入其条目，因此卡片各副本的条目具有相同的键。
+*   Only a card waits for an answer. An entry has no buttons, and Trilium marks it as read.
+*   When the task of a card is closed or moves to its next date, Trilium erases the card instead of writing an entry. See [Closed tasks](#closed-tasks).
+*   The tag of an entry repeats the answer, so a program can read the answer without reading the label of the answer.
+*   An instance also writes a `snoozed` or `dismissed` entry when a sync brings an answer that another device gave. Every instance writes its entry one millisecond after its card, so the entries of the copies of a card have the same key.
 
-一个 21:40 的提醒（提前时间为 5 分钟）的卡片经历了以下代：
+A card of a reminder of 21:40, with a lead time of 5 minutes, went through these generations:
 
-| 事件 | `raisedAt` | `tag` |
+| Event | `raisedAt` | `tag` |
 | --- | --- | --- |
-| 卡片到期。 | `2026-12-09 19:35:00.000Z` | `trilium:reminders:1lJsrbW1KHOK:20261209T2140` |
-| 用户在 19:36:03.051 UTC 将其稍后提醒一分钟。 | `2026-12-09 19:35:00.001Z` | `trilium:reminders:1lJsrbW1KHOK:20261209T2140:snoozed:0mxgj4tts:0mxgj3isr` |
-| 稍后提醒结束。 | `2026-12-09 19:37:04.000Z` | `trilium:reminders:1lJsrbW1KHOK:20261209T2140:0mxgj3isr` |
-| 用户忽略卡片。 | `2026-12-09 19:37:04.001Z` | `trilium:reminders:1lJsrbW1KHOK:20261209T2140:dismissed:0mxgj6bjn` |
+| The card is due. | `2026-12-09 19:35:00.000Z` | `trilium:reminders:1lJsrbW1KHOK:20261209T2140` |
+| The user snoozes it for a minute, at 19:36:03.051 UTC. | `2026-12-09 19:35:00.001Z` | `trilium:reminders:1lJsrbW1KHOK:20261209T2140:snoozed:0mxgj4tts:0mxgj3isr` |
+| The snooze ends. | `2026-12-09 19:37:04.000Z` | `trilium:reminders:1lJsrbW1KHOK:20261209T2140:0mxgj3isr` |
+| The user dismisses the card. | `2026-12-09 19:37:04.001Z` | `trilium:reminders:1lJsrbW1KHOK:20261209T2140:dismissed:0mxgj6bjn` |
 
-`0mxgj4tts` 是 19:37:04 UTC，`0mxgj3isr` 是 19:36:03.051 UTC。Trilium 将稍后提醒的结束时间向上取整到整秒。
+`0mxgj4tts` is 19:37:04 UTC, and `0mxgj3isr` is 19:36:03.051 UTC. Trilium rounded the end of the snooze up to a whole second.
 
-## 卡片的内容
+## The content of a card
 
-| 字段 | 内容 |
+| Field | Content |
 | --- | --- |
-| `title` | 有 `#notificationGroup` 标签时，为分组和笔记的标题，例如 `Work: Team meeting`。没有分组时，卡片没有标题，Trilium 改为显示笔记的标题。建议程序也这样做。 |
-| `description` | 提醒的描述。没有描述时，为包含事件日期的句子，例如*计划于 2026 年 12 月 9 日 21:43*。对于同时通知结束的提醒，此句子总是排在最前，例如*开始于……*或*结束于……*，后跟换行后的描述。 |
+| `title` | With a `#notificationGroup` label, the group and the title of the note, such as `Work: Team meeting`. Without a group, the card has no title, and Trilium shows the title of the note instead. It is recommended that a program does the same. |
+| `description` | The description of the reminder. Without one, a sentence with the date of the event, such as _Scheduled for Dec 9, 2026, 09:43 PM._ For a reminder that also notifies about the end, this sentence always comes first, such as _Starts at …_ or _Ends at …_, followed by the description on a new line. For a due date, the sentence _Due on Dec 25, 2026._ comes first in the same way. |
 
-条目的描述为*稍后提醒至*加上提醒时区中的时间、*已忽略*或*此提醒已更改*。
+The description of an entry is _Snoozed until_ and the time in the reminder time zone, _Dismissed_, or _This reminder changed_.
 
-*   发出卡片的实例使用 `locale` 选项的语言写入标题和描述，日期按 `formattingLocale` 格式化。建议不要从描述中读取日期。日期在 `tag` 中。
-*   Trilium 将提醒的描述截断为 500 个字符，分组截断为 100 个字符，笔记标题截断为 200 个字符。
-*   对于[受保护的笔记](https://docs.triliumnotes.org/user-guide/concepts/notes/protected-notes)，笔记标题和提醒描述是私密的。公开的 `title` 只有分组，公开的 `description` 只有带日期的文本。其他文本在 `protectedTitle` 和 `protectedDescription` 中，ETAPI 从不返回它们。提醒的标签未加密，因此分组和日期仍可到达通知渠道。更多信息请参阅[敏感通知](https://docs.triliumnotes.org/developer-guide/notifications-at-the-database-level#sensitive-notifications)。
-*   [搜索](#searching-for-reminders)读取标签，因此对于受保护的笔记，它返回提醒的描述，而公开卡片省略了该描述。显示公开卡片的程序（例如手表上的应用）显示卡片中的文本，而不从搜索中补全它。
+*   The instance that raises a card writes the title and the description in the language of the `locale` option, with the dates formatted for `formattingLocale`. It is recommended not to read dates from the description. The dates are in the `tag`.
+*   Trilium cuts the description of the reminder to 500 characters, the group to 100 characters and the title of the note to 200 characters.
+*   For a [protected note](https://docs.triliumnotes.org/user-guide/concepts/notes/protected-notes), the title of the note and the description of the reminder are private. The public `title` has only the group, and the public `description` only the text with the date. The other text is in `protectedTitle` and `protectedDescription`, which ETAPI never returns. The labels of the reminder aren't encrypted, so the group and the date can still reach the notification channels. For more information, see [Sensitive notifications](https://docs.triliumnotes.org/developer-guide/notifications-at-the-database-level#sensitive-notifications).
+*   A [search](#searching-for-reminders) reads the labels, so for a protected note it returns the description of the reminder, which the public card leaves out. A program that shows the public card, such as an app on a watch, shows the text of the card, and doesn't complete it from a search.
 
-## 应答卡片
+## Answering a card
 
-要应答卡片，程序需指明其代，即其 `id` 和 `raisedAt`，与接收应答的实例列出它们时一致。程序计算出的或在另一设备上读取的 `raisedAt` 可能指向另一个代。此时 Trilium 在一个事务中写入：
+To answer a card, a program names its generation, with its `id` and its `raisedAt`, as the instance that receives the answer lists them. A `raisedAt` that the program computed, or read on another device, can name another generation. Trilium then writes, in one transaction:
 
-1.  应答，写入笔记的标签 `reminder:state`。
-2.  一个条目取代卡片，比卡片晚一毫秒，标记为已读。
-3.  对于带新日期的*忽略*，写入提醒的新日期。Trilium 在写入任何内容之前会检查新日期。
+1.  The answer, in the label `reminder:state` of the note.
+2.  An entry in place of the card, one millisecond after it, marked as read.
+3.  For a _Dismiss_ with a new date, the new date of the reminder. Trilium checks the new date before it writes anything.
 
-被拒绝的新日期不会应答任何内容：卡片保持原样，提醒保留其旧日期。因此，Trilium 自己的客户端在 `date-passed` 或 `date-unwritable` 之后保持其对话框打开，以便用户选择其他日期。通过 `/api/` 请求，对于不再等待的卡片执行带新日期的*忽略*会以 `stale` 失败：另一个应答替换了卡片，或者提醒已更改。然后程序再次读取卡片和提醒。
+A refused new date answers nothing: the card stays as it was, and the reminder keeps its old date. For this reason, Trilium's own client keeps its dialog open after `date-passed` or `date-unwritable`, so that the user can choose other dates. Through the `/api/` requests, a _Dismiss_ with a new date for a card that no longer waits fails with `stale`: another answer replaced the card, or the reminder changed. The program then reads the card and the reminder again.
 
-`GET /api/reminders/notification/{id}` 给出提醒的 `start`，例如 `2026-12-16 14:30`，对于有结束时间的提醒，还给出其 `end`，写法与 `#reminder` 标签的箭头之后相同：`15:00`、`2026-12-18` 或 `2026-12-18 09:00`。`POST /api/reminders/dismiss` 以相同形式接受新日期，且 `end` 只能与 `start` 一起使用。没有 `end` 时，结束时间移动与开始时间相同的量，与通过 ETAPI 时相同。新的开始时间不得已过。保持开始时间而只更改结束时间的请求，需要一个新的尚未过去的结束时间。
+`GET /api/reminders/notification/{id}` gives the `class` of the reminder, `reminder` or `due`. The `class` is `null` while the instance doesn't have the reminder of the card, for example because the user removed it. The answer also has the `start` of the reminder, such as `2026-12-16 14:30`, and for a reminder with an end, its `end`, written as after the arrow of a `#reminder` label: `15:00`, `2026-12-18` or `2026-12-18 09:00`. `POST /api/reminders/dismiss` takes its new dates in the same forms, and `end` only with `start`. Without `end`, the end moves by as much as the start, as through ETAPI. The new start must not have passed. A request that keeps the start and changes only the end needs a new end that has not passed. For a due date, a request with an `end` fails with `invalid-input`.
 
-应答在所有实例上生效，与按下按钮相同。如果用户关闭了*提醒*类别，Trilium 会移除卡片而不是替换它。如果提醒在最近一分钟内已写入 30 个通知，通过 `/api/` 请求的应答也会移除卡片。在这两种情况下，应答仍然有效。如果提醒在最近一分钟内已写入 30 个通知，ETAPI 会拒绝应答，此时 Trilium 不写入任何内容。
+The answer applies on every instance, the same as pressing the buttons. Trilium removes the card instead of replacing it if the user turned off the _Reminders_ category. An answer through the `/api/` requests also removes the card if the reminders already wrote 30 notifications in the last minute. In both cases, the answer still counts. ETAPI refuses an answer while the reminders have written 30 notifications in the last minute, and Trilium then writes nothing.
 
-稍后提醒在给定时长后结束。其天数按提醒时区的日历日计算，其小时和分钟按实际时间计算。Trilium 将结束时间向上取整到整秒。稍后提醒的时长从一分钟到 366 天。
+A snooze ends after the given duration. Its days are calendar days in the reminder time zone, and its hours and minutes are real time. Trilium rounds the end up to a whole second. A snooze lasts from one minute to 366 days. The card doesn't come back if the reminder has lost its date by then, for example because a `#recurrenceException` skips it, or because an _Undo_ took it from a repeating task.
 
-以下请求应答卡片：
+These requests answer a card:
 
-| 请求 | 请求体 | 应答 |
+| Request | Body | Answer |
 | --- | --- | --- |
-| `GET /etapi/notifications/{id}/reminder` |  | 卡片的按钮会做什么。 |
-| `POST /etapi/notifications/{id}/snooze` | `raisedAt`，以及可选的 `duration` | `{ "answer": "snoozed", "occurrence", "until" }` |
-| `POST /etapi/notifications/{id}/dismiss` | `raisedAt`，以及可选的 `start` | `{ "answer": "dismissed", "occurrence" }`，以及提醒移动时的 `start` |
-| `GET /api/reminders/notification/{id}` |  | `{ "snooze", "asksForReschedule", "isEntryDate" }`，以及提醒的 `start` 和 `end` |
-| `POST /api/reminders/snooze` | `id`、`raisedAt` 和 `duration` | 状态 204。 |
-| `POST /api/reminders/dismiss` | `id` 和 `raisedAt`，以及可选的 `start` 和 `end` | 状态 204。 |
+| `GET /etapi/notifications/{id}/reminder` |  | What the buttons of the card would do. |
+| `POST /etapi/notifications/{id}/snooze` | `raisedAt`, and optionally `duration` | `{ "answer": "snoozed", "occurrence", "until" }` |
+| `POST /etapi/notifications/{id}/dismiss` | `raisedAt`, and optionally `start` | `{ "answer": "dismissed", "occurrence" }`, and `start` when the reminder moved |
+| `GET /api/reminders/notification/{id}` |  | `{ "class", "snooze", "asksForReschedule", "isEntryDate" }`, and the `start` and the `end` of the reminder. With the `raisedAt` of the card in the query, also `mark`, for a card that takes a state. |
+| `POST /api/reminders/snooze` | `id`, `raisedAt` and `duration` | Status 204. |
+| `POST /api/reminders/dismiss` | `id` and `raisedAt`, and optionally `start` and `end` | Status 204. |
+| `POST /api/reminders/mark` | `id`, `raisedAt`, the states, the labels and their changes. See [Setting the state of a task](#setting-the-state-of-a-task). | `{ "undo" }` |
+| `POST /api/reminders/mark/undo` | The `undo` of that answer | Status 204. |
 
-ETAPI 请求在用户指南的[应答提醒](https://docs.triliumnotes.org/user-guide/advanced-usage/etapi/notifications#answering-reminders)中描述。应答需要令牌的两个通知权限：`notifications:read` 和 `notifications:write`。没有 `notifications:read` 时，应答会得到 404 `REMINDER_NOT_FOUND`，即使对于等待中的卡片也是如此。没有 `notifications:write` 时，会得到 403 `PERMISSION_DENIED`。
+The ETAPI requests are described in [Answering reminders](https://docs.triliumnotes.org/user-guide/advanced-usage/etapi/notifications#answering-reminders), in the User Guide. An answer needs both notification permissions of the token, `notifications:read` and `notifications:write`. Without `notifications:read`, an answer gets 404 `REMINDER_NOT_FOUND`, even for a card that waits. Without `notifications:write`, it gets 403 `PERMISSION_DENIED`.
 
-`/api/` 请求是 Trilium 自己客户端的请求。它们需要已登录用户的会话和 CSRF 令牌，如[内部 API 参考](https://docs.triliumnotes.org/user-guide/advanced-usage/internal-api/api-reference)中所述。
+The `/api/` requests are those of Trilium's own client. They need the session of a signed-in user and a CSRF token, as described in the [Internal API reference](https://docs.triliumnotes.org/user-guide/advanced-usage/internal-api/api-reference).
 
-这两类请求的应答方式不同：
+The two kinds of requests answer differently:
 
-| 情况 | ETAPI | `/api/` |
+| Case | ETAPI | `/api/` |
 | --- | --- | --- |
-| 列表在此 `id` 下没有显示提醒的任何代。 | 404 `REMINDER_NOT_FOUND` | 状态 204，或对于带新日期的*忽略*为 409 `stale`。不应答任何内容。 |
-| 列表显示了另一个代或一个条目。 | 409 `REMINDER_NOT_WAITING` | 状态 204，或对于带新日期的*忽略*为 409 `stale`。不应答任何内容。 |
-| 同步带来了对此卡片的应答，而实例尚未替换卡片。 | 409 `REMINDER_NOT_WAITING` | 卡片被应答。两个应答中较晚的一个有效。 |
-| 限制 | 所有程序合计每分钟 10 次应答。如果提醒在最近一分钟内已写入 30 个通知，则不应答。超过限制时为 429 `REMINDER_BUDGET`，且不应答任何内容。 | 无。 |
-| 稍后提醒的 `duration` | 可选。没有时，使用*稍后提醒*按钮建议的时长。 | 必需。 |
-| 新日期 | *忽略*请求中的 `start`。 | *忽略*请求中的 `start`，以及可选的新 `end`。 |
+| The list shows no generation of a reminder under this `id`. | 404 `REMINDER_NOT_FOUND` | Status 204, or 409 `stale` for `mark` and for a _Dismiss_ with a new date. Nothing is answered. |
+| The list shows another generation, or an entry. | 409 `REMINDER_NOT_WAITING` | Status 204, or 409 `stale` for `mark` and for a _Dismiss_ with a new date. Nothing is answered. |
+| A sync brought an answer to this card, and the instance hasn't replaced the card yet. | 409 `REMINDER_NOT_WAITING` | 409 `stale` for `mark`. A snooze or a _Dismiss_ answers the card. Of the two answers, the later one counts. |
+| The task of the card was closed or moved to its next date, or the reminder lost the date of the card, and the instance hasn't removed the card yet. | 409 `REMINDER_NOT_WAITING` | 409 `stale` for a snooze, for `mark` and for a _Dismiss_ with a new date. Nothing is answered. A _Dismiss_ without a new date answers the card. |
+| Limit | 10 answers per minute, for all the programs together. No answer while the reminders have written 30 notifications in the last minute. Over a limit, 429 `REMINDER_BUDGET`, and nothing is answered. | None. |
+| `duration` of a snooze | Optional. Without it, the `snooze` duration of the reminder, or 10 minutes. | Required. |
+| A new date | `start` in the request of _Dismiss_. | `start` in the request of _Dismiss_, and optionally a new `end`. |
 
-`/api/` 请求不会告知它们是否应答成功。例如，服务器对此请求返回了 `204`，因为它指明的卡片是在 19:35:00.000 发出的，而不是在 19:34:00.000。卡片保持原样：
+Status 200 of `POST /api/reminders/mark` means that Trilium set the state and answered the card. A snooze or a _Dismiss_ through `/api/` doesn't tell whether it answered, except for `stale`. For example, a server answered `204` to this request, because the card that it names was raised at 19:35:00.000, not at 19:34:00.000. The card stayed as it was:
 
 ```
 POST /api/reminders/snooze
 {"id":"trilium:reminders:te2m5S0sMV2N10UrNXn5","raisedAt":"2026-12-09 19:34:00.000Z","duration":"1m"}
 ```
 
-在 `/api/` 请求之后读取列表显示的是当前状态（所有设备共享），而不是该请求的结果。另一设备可能在此期间应答了卡片，此时列表中的条目就是它的应答。当*提醒*类别关闭或提醒在最近一分钟内已写入 30 个通知时，应答也可能在没有条目的情况下移除卡片。因此，在 `/api/` 请求之后，程序并不总能判断自己的应答是否有效。通过 ETAPI，请求的状态会给出结果。
+A read of the list after such a request shows the current state, which all the devices share, not the outcome of the request. Another device might have answered the card in the meantime, and the entry in the list is then its answer. An answer can also remove the card without an entry, when the _Reminders_ category is off or the reminders already wrote 30 notifications in the last minute. So a program can't always tell whether its own answer counted. Through ETAPI, the status of the request gives the outcome.
 
-建议程序按以下步骤应答卡片：
+It is recommended that a program answers a card in these steps:
 
-1.  找到卡片。对于用户在程序显示的卡片上给出的应答，就是该卡片：保留其 `id` 和 `raisedAt`，即使程序稍后再次发送应答也是如此。对于尚未绑定到卡片的闹钟，按[查找搜索结果的卡片](#finding-the-card-of-a-search-result)中所述找到当前卡片。
-2.  通过 ETAPI，先读取 `GET /etapi/notifications/{id}/reminder`。仅当 `isWaiting` 为 `true` 且 `raisedAt` 是程序找到的那个代时才应答。同步可能在实例替换卡片之前带来覆盖卡片的应答，而卡片的标签不会显示这一点。对于自动应答（例如对本地闹钟的应答），还要检查 `isHeld` 为 `false`，且响应包含 `start` 和 `notifyBefore`。只有当实例拥有此 `id` 的提醒时，响应才包含它们。否则，稍后再检查。`/api/` 视图没有这些字段，因此通过 `/api/` 请求时，只对程序使用实例当前选项计算出的 `id` 进行自动应答。
-3.  用其 `id` 和 `raisedAt` 应答卡片。
-4.  检查结果。通过 ETAPI，状态 200 表示应答有效，409 `REMINDER_NOT_WAITING` 表示卡片已在别处被应答或已更改。429 `REMINDER_BUDGET` 表示未应答任何内容。等待，按第 2 步再次检查卡片，并用相同的 `raisedAt` 再次发送相同的应答。通过 `/api/` 请求，结果可能保持未知。
-5.  如果卡片已在别处被应答，放弃程序自己的应答。另一个应答在所有设备上有效。如果列表显示相同 `id` 的较新卡片（例如稍后提醒返回的卡片），则改为显示它，并让用户应答它。
+1.  Find the card. For an answer that the user gave on a card that the program shows, it is that card: keep its `id` and its `raisedAt`, also when the program sends the answer again later. For an alarm that isn't bound to a card yet, find the current card as described in [Finding the card of a search result](#finding-the-card-of-a-search-result).
+2.  Through ETAPI, read `GET /etapi/notifications/{id}/reminder` first. Answer only if `isWaiting` is `true` and `raisedAt` is the generation that the program found. A sync can bring an answer that covers a card before the instance replaces the card, and the tag of the card doesn't show it. For an automatic answer, such as the answer to a local alarm, also check that `isHeld` is `false` and that the response has `start` and `notifyBefore`. It has them only while the instance has the reminder of this `id`. Otherwise, check again later. The `/api/` view has no such fields, so through the `/api/` requests, answer automatically only an `id` that the program computed with the current options of the instance.
+3.  Answer the card with its `id` and its `raisedAt`.
+4.  Check the outcome. Through ETAPI, status 200 means that the answer counted, and 409 `REMINDER_NOT_WAITING` that the card was answered elsewhere or changed. 429 `REMINDER_BUDGET` means that nothing was answered. Wait, check the card again as in step 2, and send the same answer again, with the same `raisedAt`. Through the `/api/` requests, the outcome of a snooze or a _Dismiss_ can stay unknown.
+5.  If the card was answered elsewhere, drop the program's own answer. The other answer counts on every device. If the list shows a newer card of the same `id`, such as a card back from a snooze, show it instead, and let the user answer it.
 
-### 其他请求
+### Setting the state of a task
 
-*   **标记。** ETAPI 不标记 Trilium 自己的通知。Trilium 的客户端使用 `POST /api/notifications/state` 将卡片标记为已见或已读，与任何通知相同。标记不会应答卡片，卡片保留其按钮。
-*   **移除。** ETAPI 不移除 Trilium 自己的通知。`POST /api/notifications/dismiss` 在理由为 `user` 时移除条目，但拒绝卡片（卡片是持久的）。在理由为 `handler` 或 `force` 时，它移除卡片而不应答。此时没有实例会再次发出该代，也不会存储应答。建议改为应答卡片。
-*   **写入应答标签。** 只有 Trilium 写入标签 `reminder:state`、`reminder:activated` 和 `reminder:mark`。ETAPI 以 400 `ATTRIBUTE_RESERVED_NAME` 拒绝它们，属性的 `/api/` 路由也拒绝它们，属性编辑器也会省略它们。要读取它们，参见<a class="reference-link" href="../Concepts/Synchronisation/Reminders%20in%20the%20sync%20protocol.md">同步协议中的提醒</a>。
+The action `mark` is the _Mark as…_ button of Trilium, on the card of the due date of a task. It sets the state of the task and dismisses the card in one transaction. A state that closes the task moves a repeating task to its next date instead, as long as it has one.
 
-## 暂挂的卡片
+ETAPI doesn't run this action. A program that uses ETAPI dismisses the card, and then sets the `#taskState` label of the note. The order matters, because a card doesn't wait for an answer after its task was closed: ETAPI then refuses the dismissal with 409 `REMINDER_NOT_WAITING`. For a repeating task, the program writes the next date to the `#dueDate` label, as described in [Tasks that move to their next date](#tasks-that-move-to-their-next-date).
 
-当实例的提醒服务尚未确认卡片时，实例会暂挂该卡片：
+Through the `/api/` requests, the client plans the new labels, and Trilium writes them only if the task is still as the client read it:
 
-*   更改卡片笔记的同步尚未完成。
-*   卡片通过同步到达，而服务尚未读取其笔记。
-*   同步移除了卡片的提醒。同步的其余部分可能带回提醒，因此 Trilium 暂挂卡片。它在一小时后撤回卡片，或者在带有同步服务器的设备上，在该小时后的第一次完整同步时撤回。
+1.  `GET /api/reminders/notification/{id}?raisedAt={raisedAt}` returns `mark` if the card takes a state.
+2.  The client reads the labels of the task, plans the changes for the chosen state, and sends both with `POST /api/reminders/mark`.
+3.  Trilium compares what the client sent with the task, the states and the cards. If something is different, it writes nothing and answers with 409 `stale`. The client then starts again from step 1, and the user chooses again.
+4.  Otherwise, Trilium writes the answers and the labels, and returns `undo`. `POST /api/reminders/mark/undo` with this value restores the labels, unless they changed in the meantime. The card stays dismissed.
 
-实例在其列表中显示暂挂的卡片，但不显示 toast 或声音，其通知渠道也不转发它。ETAPI 在 `GET /etapi/notifications/{id}/reminder` 的 `isHeld` 字段中返回此状态。条目始终具有 `"isHeld": true`，因为服务只确认卡片。`/api/` 列表没有此字段。
+`mark` has these fields:
 
-建议向用户发出警报的程序（例如手机或手表上的应用）跳过暂挂的卡片，稍后再检查它们。
-
-## 搜索提醒
-
-搜索返回在某个日期范围内有发生实例的提醒，且发生在 Trilium 发出其卡片之前。Trilium 仅根据标签计算结果。结果说明提醒何时通知，而不是 Trilium 是否会发出卡片。
-
-标签未加密，因此即使在受保护的笔记上，结果也包含提醒的描述：在 `description` 中，以及在 `#reminder` 标签的 `definition` 中。该笔记的公开卡片省略此文本，如[卡片的内容](#the-content-of-a-card)中所述。
-
-| 请求 | 参数 | 应答 |
-| --- | --- | --- |
-| `GET /etapi/reminders` | 在查询字符串中。 | `{ "results": [...] }` |
-| `POST /api/reminders/search` | `range`，以及 `params` 中的其他参数。 | 结果数组。 |
-| 脚本中的 `api.searchForReminders(range, params)` |  | 结果数组。 |
-
-这三个请求运行相同的搜索，因此其结果相同。参数为：
-
-| 参数 | 描述 |
+| Field | Content |
 | --- | --- |
-| `range` | 必需。日期，写法与[按提醒日期搜索](https://docs.triliumnotes.org/user-guide/concepts/navigation/search#search-by-reminder-date)中相同，例如 `2026-12-09 -> 2026-12-15`。 |
-| `includeDismissed` | `true` 也会返回被最后一个应答覆盖的发生实例。 |
-| `includeAdvanceNotification` | `true` 也会按通知时间查找发生实例，而不仅按事件时间。 |
-| `startsAfter` | 对每个提醒，返回在此日期或时间的最后一分钟之后开始的第一个发生实例。 |
-| `ancestorNoteId`、`ancestorDepth` | 将搜索限制到子树，与搜索笔记时相同。 |
-| `orderBy`、`orderDirection` | 按笔记的属性对结果排序，而不是按其发生实例排序。 |
-| `limit` | 结果的最大数量。它计算的是结果数，而不是笔记数。`0` 表示无限制。 |
+| `day` | The current day in the reminder time zone. The next date of a repeating task is after this day, and after the date of the card. |
+| `otherCards` | The other cards of the due date of the task that wait for an answer, with their `id`, `raisedAt` and `occurrence`. |
+| `nextAt` | The time when the date of the card notifies again if the task stays open: a later notification time, or the end of a snooze. It is missing if there is none. |
 
-以下规则决定搜索返回什么：
+This request marks a task as done that is due every day and has three repetitions left. The `labels` are shortened here to one of four:
 
-*   **提醒的每个通知一个结果。** 结果包含范围内最早的有效发生实例。每日提醒在一周的范围内出现一次。要查找其后续发生实例，请再次搜索，并将 `startsAfter` 设置为上一个结果中的发生实例。
-*   **与范围重叠的事件。** 如果发生实例的事件与范围重叠，则该发生实例在范围内。事件从其开始持续到其结束（不含结束本身），且至少一分钟。范围包含其两端。因此结果可能开始于范围之前：搜索 3 月 16 日和 17 日会返回从 3 月 10 日到 20 日的旅行，其发生实例为 3 月 10 日。其通知时间也在范围之前，因此安排闹钟的程序会将 `notifyDate` 和 `notifyTime` 与其自己的窗口进行比较。
-*   **一个事件的两个通知。** 既通知事件开始又通知事件结束的提醒，每个通知各有一个结果，`notifyBefore` 设置为 `start` 或 `end`。每个通知有自己的应答，并找到自己最早的发生实例，因此两个结果可能具有不同的发生实例，其中一个可能缺失。例如，用户忽略了 3 月 16 日每日会议关于开始的通知。搜索 3 月 16 日和 17 日会返回 3 月 16 日的结束和 3 月 17 日的开始。将事件的两个结果配对的程序会比较它们的 `occurrence`。
-*   **实例的时钟。** `TODAY` 和 `NOW` 遵循运行搜索的实例的时钟，而不是提醒时区。位于其他时区的程序应改用日期，例如 `2026-12-09 -> 2026-12-22`。
-*   **应答。** 没有 `includeDismissed` 时，如果提醒的最后一个应答覆盖了某个发生实例（被忽略的发生实例及其之前的，或稍后提醒的发生实例之前的），则该发生实例不计入。被稍后提醒的发生实例仍然计入。
-*   **顺序。** 结果按其发生实例的开始时间排序，没有时间的提醒在其当天排在最前。开始时间相同的结果按笔记排序，然后按定义排序，然后关于开始的通知在前，然后按提前时间排序。
-*   **没有提醒的笔记。** 已归档的笔记、模板以及在所有路径上都隐藏的笔记没有提醒，因此搜索从不返回它们。
+```json
+{
+    "id": "trilium:reminders:7UhEbKJN70VaHLIn8MYr",
+    "raisedAt": "2026-12-24 21:00:00.000Z",
+    "from": { "id": "_taskStateNone", "name": "none", "isCompleted": false },
+    "to": { "id": "_taskStateDone", "name": "done", "isCompleted": true },
+    "otherCards": [],
+    "labels": [
+        {
+            "attributeId": "PTJuWCniZ7Oy",
+            "name": "dueDate",
+            "value": "2026-12-25",
+            "position": 10,
+            "isInheritable": false,
+            "isOwned": true
+        }
+    ],
+    "changes": [
+        { "name": "dueDate", "value": "2026-12-26" },
+        { "name": "taskRecurrence", "value": "RRULE:FREQ=DAILY;COUNT=2" },
+        {
+            "name": "taskSeries",
+            "value": "2026-12-25T11:00 RRULE:FREQ=DAILY;COUNT=3 2026-12-26T11:00 RRULE:FREQ=DAILY;COUNT=2"
+        },
+        { "name": "taskCompletedDate", "value": null },
+        { "name": "taskState", "value": null }
+    ],
+    "day": "2026-12-25"
+}
+```
 
-在 12 月 9 日至 10 日之间的一次搜索于布加勒斯特时间 21:28 运行。其结果中有以下两个，对应一个从 21:38 到 21:48 的会议，它在开始时以及结束前 5 分钟通知：
+| Field | Content |
+| --- | --- |
+| `from`, `to` | The state that the task has, and the chosen one. `id` is the note that defines the state, or `null` if no note defines it. |
+| `otherCards` | The `id` and the `raisedAt` of the `otherCards` of `mark`. |
+| `nextAt` | The `nextAt` of `mark`, or `null` without one. Only for a state that leaves the task open. |
+| `labels` | All the labels `dueDate`, `dueTime`, `taskRecurrence`, `taskSeries`, `reminder`, `due`, `taskCompletedDate` and `taskState` that the note owns or inherits, in the order in which Trilium reads the labels of a reminder. |
+| `changes` | The labels to write, each name once, in this order: `dueDate`, `taskRecurrence`, `taskSeries`, `reminder`, `taskCompletedDate`, `taskState`. The value `null` removes the labels of this name that the note owns. A change of `reminder` can name one of several labels with its `attributeId`. If the task keeps its state, the list leaves out `taskState` and `taskCompletedDate`, and is usually empty. |
+| `day` | The `day` of `mark`. Only with a change of `dueDate`. |
+
+The request also dismisses the `otherCards` that the state answers:
+
+*   A state that leaves the task open dismisses the cards about the same date.
+*   A move to a next date, which leaves the task open, dismisses the cards about every earlier date.
+*   A state that closes the task dismisses all of them. If the recurrence rule ends at a later date than `#dueDate`, the client also writes this last date to `#dueDate`. Otherwise, the closed task could still notify about the dates that are left.
+
+### Other requests
+
+*   **Marking.** ETAPI doesn't mark Trilium's own notifications. Trilium's client marks a card as seen or read with `POST /api/notifications/state`, as for any notification. A mark doesn't answer the card, which keeps its buttons.
+*   **Removing.** ETAPI doesn't remove Trilium's own notifications. `POST /api/notifications/dismiss` with the reason `user` removes entries, but it refuses cards, which are persistent. With the reason `handler` or `force`, it removes a card without an answer. No instance then raises that generation again, and no answer is stored. It is recommended to answer a card instead.
+*   **Writing the labels of answers.** Only Trilium writes the labels `reminder:state`, `reminder:activated` and `reminder:mark`. ETAPI refuses them with 400 `ATTRIBUTE_RESERVED_NAME`, the `/api/` routes of attributes refuse them too, and the editor of attributes leaves them out. To read them, see <a class="reference-link" href="../Concepts/Synchronisation/Reminders%20in%20the%20sync%20protocol.md">Reminders in the sync protocol</a>.
+
+## Held cards
+
+An instance holds a card while its reminder service hasn't confirmed it:
+
+*   A sync that changed the note of the card isn't complete yet.
+*   The card came by sync, and the service hasn't read its note yet.
+*   A sync removed the reminder of the card. The rest of the sync might bring the reminder back, so Trilium holds the card. It withdraws the card after an hour, or, on a device with a sync server, at the first complete sync after that hour.
+
+The instance shows a held card in its list, but without a toast or a sound, and its notification channels don't forward it. ETAPI returns this state in the `isHeld` field of `GET /etapi/notifications/{id}/reminder`. An entry always has `"isHeld": true`, because the service confirms only cards. The `/api/` list has no such field.
+
+It is recommended that a program which alerts the user, such as an app on a phone or a watch, skips the held cards and checks them again later.
+
+## Searching for reminders
+
+A search returns the reminders that have an occurrence in a range of dates, before Trilium raises their cards. Trilium computes the results from the labels alone. A result tells when a reminder notifies, not whether Trilium will raise a card.
+
+Labels aren't encrypted, so a result has the description of a reminder even on a protected note: in `description`, and in the `definition` of a `#reminder` label. The public card of that note leaves this text out, as described in [The content of a card](#the-content-of-a-card).
+
+| Request | Parameters | Answer |
+| --- | --- | --- |
+| `GET /etapi/reminders` | In the query string. | `{ "results": [...] }` |
+| `POST /api/reminders/search` | `range`, and the others in `params`. | An array of results. |
+| `api.searchForReminders(range, params)` in a script |  | An array of results. |
+
+The three requests run the same search, so their results are the same. The parameters are:
+
+| Parameter | Description |
+| --- | --- |
+| `range` | Required. The dates, written as the value of a [search function](https://docs.triliumnotes.org/user-guide/concepts/navigation/search#search-functions), such as `2026-12-09 -> 2026-12-15`. |
+| `class` | `reminder` or `due`: returns only the reminders of this class. Without it, the search returns both. |
+| `includeDismissed` | `true` also returns an occurrence that the last answer covers. |
+| `includeAdvanceNotification` | `true` also finds an occurrence by the time of its notification, not only by the time of its event. |
+| `startsAfter` | Returns, for each reminder, the first occurrence that starts after the last minute of this date or time. |
+| `ancestorNoteId`, `ancestorDepth` | Limit the search to a subtree, as in the search for notes. |
+| `orderBy`, `orderDirection` | Order the results by a property of their notes, instead of by their occurrences. |
+| `limit` | The largest number of results. It counts results, not notes. `0` means no limit. |
+
+These rules decide what a search returns:
+
+*   **One result for each notification of a reminder.** A result has the earliest occurrence in the range that counts. A daily reminder appears once in a range of a week. To find its next occurrences, search again, with `startsAfter` set to the occurrence that the previous result has.
+*   **Events that overlap the range.** An occurrence is in the range if its event overlaps the range. The event lasts from its start to its end, without the end itself, and at least one minute. The range includes both of its ends. A result can therefore start before the range: a search of 16 and 17 March returns a trip from 10 to 20 March, with its occurrence of 10 March. Its notification time is before the range too, so a program that schedules alarms compares `notifyDate` and `notifyTime` with its own window.
+*   **Two notifications of one event.** A reminder that notifies about the start and about the end of an event has a result for each notification, with `notifyBefore` set to `start` or `end`. Each notification has its own answers and finds its own earliest occurrence, so the two results can have different occurrences, and one of them can be missing. For example, the user dismissed the notification about the start of a daily meeting on 16 March. A search of 16 and 17 March then returns the end of 16 March and the start of 17 March. A program that pairs the two results of an event compares their `occurrence`.
+*   **The clock of the instance.** `TODAY` and `NOW` follow the clock of the instance that runs the search, not the reminder time zone. A program in another time zone uses dates instead, such as `2026-12-09 -> 2026-12-22`.
+*   **Answers.** Without `includeDismissed`, an occurrence doesn't count if the last answer of the reminder covers it: the dismissed occurrence and the earlier ones, or the occurrences before a snoozed one. A snoozed occurrence still counts. However, a snooze that ended while the task was [closed](#closed-tasks) covers its occurrence as a _Dismiss_ does.
+*   **Due dates.** The search returns the due dates of the notes with a `#due` label. The search function [`note.isDueOn()`](https://docs.triliumnotes.org/user-guide/concepts/navigation/search#search-by-due-date) also finds the tasks that have only a `#dueDate` label.
+*   **The order.** The results are ordered by the start of their occurrence, and a reminder without a time comes first on its day. Results with the same start are ordered by note, then by definition, then with the notification about the start first, and then by lead time.
+*   **Notes without reminders.** An archived note, a template and a note that is hidden on every path have no reminders, so the search never returns them.
+
+A search between 9 and 10 December ran at 21:28 in Bucharest. Among its results were these two, for a meeting from 21:38 to 21:48 that notifies at the start and 5 minutes before the end:
 
 ```json
 {
@@ -364,7 +496,7 @@ POST /api/reminders/snooze
 }
 ```
 
-同一次搜索还返回了一个 08:00 的每日提醒，其发生实例为 12 月 9 日。Trilium 没有为该发生实例发出卡片，因为该提醒是当天晚些时候添加的。对于 12 月 10 日的发生实例，搜索需要 `startsAfter`：
+The same search also returned a daily reminder at 08:00, with its occurrence of 9 December. Trilium raised no card for that occurrence, because the reminder was added later that day. For the occurrence of 10 December, the search needed `startsAfter`:
 
 ```json
 "occurrence": {
@@ -376,143 +508,245 @@ POST /api/reminders/snooze
 }
 ```
 
-### 结果的字段
+### The fields of a result
 
-| 字段 | 描述 |
+| Field | Description |
 | --- | --- |
-| `noteId` | 提醒的笔记。 |
-| `notifyBefore` | `start` 或 `end`：结果所涉及的通知。 |
-| `definition` | 定义提醒的标签：长写法为 `reminder:<noteId>`，具有该值的简写法标签为 `reminder:<noteId>@<value>`。提醒的两个通知具有相同的 `definition`。它会在标签更改时改变，因此建议不要存储它。 |
-| `startDate`、`startTime`、`endDate`、`endTime` | 提醒的日期，与其标签所写一致。对于重复提醒，`startDate` 是系列的第一个日期。 |
-| `recurrence` | 重复规则，带有 `RRULE:` 前缀。 |
-| `description` | 提醒的描述。 |
-| `notifyBeforeStartMinutes`、`notifyBeforeEndMinutes` | 每个通知的提前时间，以分钟为单位，每天为 1,440 分钟。`false` 表示通知关闭。没有该字段时，关于开始的通知在开始时发出，且没有关于结束的通知。长写法的结果只有其自身通知的提前时间：另一个通知的字段缺失或为 `false`。 |
-| `priority` | `low` 或 `high`。没有该字段时为 `medium`。 |
-| `snoozeMinutes`、`askForReschedule`、`trackOngoingProgress` | 提醒的其他选项（如果有）。 |
-| `occurrence.date`、`occurrence.time` | 搜索找到的发生实例的开始时间。没有时间的提醒没有 `time`。 |
-| `occurrence.notifyDate`、`occurrence.notifyTime` | *通知时间*：开始时间，或对于关于结束的通知为结束时间，减去提前时间。 |
-| `occurrence.isDismissed` | 如果提醒的最后一个应答覆盖了该发生实例，则为 `true`。 |
+| `noteId` | The note of the reminder. |
+| `notifyBefore` | `start` or `end`: the notification that the result is about. |
+| `class` | `due` for a due date. Without the field, `reminder`. |
+| `definition` | The labels that define the reminder: `reminder:<noteId>` for the longhand, and `reminder:<noteId>@<value>` for the shorthand labels with that value. For a due date, `due:<noteId>` and `due:<noteId>@<value>`. Both notifications of a reminder have the same `definition`. It changes when the label changes, so it is recommended not to store it. |
+| `startDate`, `startTime`, `endDate`, `endTime` | The dates of the reminder as its labels write them. For a repeating reminder, `startDate` is the first date of the series. |
+| `recurrence` | The repetition rule, with its `RRULE:` prefix. |
+| `description` | The description of the reminder. |
+| `notifyBeforeStartMinutes`, `notifyBeforeEndMinutes` | The lead time of each notification, in minutes, with 1,440 minutes for each day. `false` means that the notification is off. Without the field, the notification about the start comes at the start, and there is no notification about the end. A result of the longhand has only the lead time of its own notification: the field of the other notification is missing, or `false`. |
+| `priority` | `low` or `high`. Without the field, `medium`. |
+| `snoozeMinutes`, `askForReschedule`, `trackOngoingProgress` | The other options of the reminder, when it has them. |
+| `isSuppressed` | `true` if the task is [closed](#closed-tasks) and the reminder has no occurrence left that Trilium raises. The field is missing otherwise. |
+| `occurrence.date`, `occurrence.time` | The start of the occurrence that the search found. A reminder without a time has no `time`. |
+| `occurrence.notifyDate`, `occurrence.notifyTime` | The _notification time_: the start, or the end for the notification about the end, minus the lead time. |
+| `occurrence.isDismissed` | `true` if the last answer of the reminder covers the occurrence. |
 
-结果没有字段表示 Trilium 为其发出的卡片的 `id`。要找到该卡片，参见[查找搜索结果的卡片](#finding-the-card-of-a-search-result)。
+A result has no field for the `id` of the card that Trilium raises for it. To find that card, see [Finding the card of a search result](#finding-the-card-of-a-search-result).
 
-### 结果不保证什么
+### What a result doesn't promise
 
-搜索只读取标签和应答。Trilium 仍可能不发出卡片，或稍后发出：
+The search reads only the labels and the answers. Trilium can still raise no card, or raise it later:
 
-*   Trilium 从不发出在提醒生效之前（例如在标签添加之前）就已结束的发生实例，如上面的每日提醒。在其通知时间之后添加的提醒仍会出现，只要其事件尚未开始，或者如果它有结束时间，则尚未结束。
-*   未设置提醒时区时，或*提醒*类别关闭时，Trilium 不发出任何内容。
-*   卡片可能延迟到达，例如在同步之后、超过 100 个提醒等待时，或 Trilium 在一分钟内发出超过 20 张卡片时。
+*   Trilium never raises an occurrence that ended before the reminder applied, for example before the label was added, as with the daily reminder above. A reminder added after its notification time still appears, as long as its event hasn't started, or hasn't ended if it has an end.
+*   Trilium raises no card for the occurrences that a [closed task](#closed-tasks) leaves out. For a due date that repeats, the result of such an occurrence has no `isSuppressed`, because later occurrences are still raised.
+*   Trilium raises nothing while no reminder time zone is set, or while the _Reminders_ category is off.
+*   A card can come late, after a sync or when more than 100 reminders wait, or when Trilium raises more than 20 cards in a minute.
 
-## 时间
+## Listing reminders
 
-提醒的所有日期都按提醒时区的时钟，即 `reminderTimeZone` 选项，例如 `Europe/Bucharest`。Trilium 从用户首次打开 Trilium 的设备上获取它，用户可以在设置的*提醒*卡片中更改它。每个设备都使用它。发生实例、搜索结果的通知时间以及标签中的发生实例都按此钟写入。
+`POST /api/reminders/list` returns the reminders of the list that Trilium shows on its _Reminders_ page, in the order of their notifications, a page at a time. Unlike a search, the list tells what Trilium does with each notification: whether it is ahead, waits for an answer or was dismissed, and which card waits. The route only reads, so it also answers on a read-only database. Every field of the body is optional:
 
-没有时间的提醒在全部天提醒的时间通知，即 `reminderAllDayTime` 选项，默认为 09:00。其关于结束的通知在事件最后一天的该时间发出。
+| Field | Description |
+| --- | --- |
+| `statuses` | The statuses to list, among `upcoming`, `overdue`, `dismissed` and `off`. Without it, all four. An empty array lists nothing, but still counts. |
+| `search` | Words that must each occur in the title of the note or in the description of the reminder. The case and the accents are ignored. At most 10 distinct words and 1,000 characters. |
+| `ancestorNoteId` | The subtree to list. Without it, the list reads the hoisted note, as the search does. |
+| `ignoreHoistedNote` | `true` lists the whole tree when `ancestorNoteId` is missing. |
+| `direction` | `forward`, the default, lists the later entries; `backward` lists the earlier ones. |
+| `cursor` | The `time` and the `id` of an entry. The page begins after this entry, or before it for `backward`. |
+| `anchor` | Where a page without a cursor begins: a UTC time such as `2027-03-16 07:00:00.000Z`, or a day, a month or a year in the format of `period`, which stands for its start. Without it, the clock of the instance. A forward page takes the entries at or after the anchor, and a backward page the entries before it. |
+| `anchorId` | With an `anchor` in UTC, the `id` of an entry at that time. A forward page then begins with this entry, and a backward page ends just before it. |
+| `period` | A day (`2027-03-16`), a month (`2027-03`) or a year (`2027`) on the clock of the reminder time zone. The list then has only the entries whose `time` is in it. To count them without reading them, also send an empty `statuses`. |
+| `limit` | The largest number of entries, from 1 to 500. Without it, 100. |
 
-有两个时间描述通知何时到来：
+The answer has these fields:
 
-*   *通知时间*是搜索结果的 `notifyDate` 和 `notifyTime`。它是开始时间，或对于关于结束的通知为结束时间，减去提前时间，按提醒时区的钟。对于没有时间的提醒，开始时间是其第一天的全天时间，结束时间是其最后一天的全天时间。
-*   *到期时间*是 Trilium 发出卡片的时刻，即其 `due` 代的 `raisedAt`。Trilium 按提醒时区的钟减去提前时间的天数。然后将其转换为 UTC，并按实际时间减去提前时间的小时和分钟。
+| Field | Description |
+| --- | --- |
+| `entries` | The entries of the page, from the earliest. |
+| `hasMore` | `true` if more entries follow the page in its direction. |
+| `anchor` | The anchor of the page. A page in the other direction from the same anchor continues it, with no entry in both pages or in neither. |
+| `counts` | The number of entries of each status in the subtree, the search and the period, whatever `statuses` selects. |
+| `revision` | Changes each time the answer to the same request can change. Join two pages only if they have the same `revision`; otherwise, read both again. |
+| `validUntil` | When the clock alone can change the answer, in UTC. Without it, only a change of the data can. |
+| `evaluatedAt` | The clock of the instance when it read the page, in UTC. |
+| `zone` | The reminder time zone. While none is set, the field is missing and the list is empty. |
+| `isCategoryOff` | `true` while the _Reminders_ category is off. The list still shows the reminders. |
 
-这两个时间相等，除非提醒时区的钟在它们之间发生变化。例如，在布加勒斯特，钟在 2027 年 3 月 28 日从 03:00 移到 04:00。一个从 04:30 到 05:30、在结束前 3 小时通知的会议，其通知时间为 02:30。到期时间是 05:30 之前 3 个实际小时，即布加勒斯特钟的 01:30，`2027-03-27 23:30:00.000Z`。
+Each entry is one notification of a reminder:
 
-*   钟上出现两次的时间（钟向后移动时）取第一次。不存在的时间（钟向前移动时）按间隙长度向后推。
-*   结果以分钟给出提前时间，因此 `1d` 和 `24h` 的提前时间都给出 1,440。然而，`1d` 是日历日，`24h` 是 24 个实际小时，因此在钟变化时它们的到期时间相差一小时。仅凭结果无法区分它们。结果的 `definition` 显示 `#reminder` 标签按原样书写的值。
+| Field | Description |
+| --- | --- |
+| `id` | The `id` of the notification, as its cards have it. A reminder whose two notifications are off has `off:` followed by its `definition`. |
+| `noteId` | The note of the reminder. |
+| `status` | `upcoming`, `overdue`, `dismissed` or `off`, described below. |
+| `time` | The time of the entry, in UTC, described below. |
+| `occurrence` | The occurrence that the notification is about: `YYYY-MM-DD`, or `YYYY-MM-DDTHH:mm` for a reminder with a time, on the clock of the reminder time zone. |
+| `snoozedUntil` | The end of a snooze, when it is the time of the entry. |
+| `card` | The `id` and the `raisedAt` of the card that waits for an answer, only for an `overdue` entry. To answer it, see [Answering a card](#answering-a-card). |
+| `attributeId` | The `#reminder` or `#due` label of a shorthand. Missing for the longhand. |
+| `group` | The `#notificationGroup` of the reminder. |
+| `hasBothNotifications` | `true` if the reminder notifies about the start and about the end of its event. |
+| `otherEdge` | The `id`, the `time` and the `status` of the entry about the other end of the same reminder, which can be about another occurrence. |
+| `reminder` | The reminder, with the fields of a search result, without `occurrence`. |
 
-## 查找搜索结果的卡片
+The status of an entry and its time:
 
-结果没有其卡片的 `id`。在程序为结果应答卡片或保留其 `id` 之前，它必须确定地识别卡片。笔记、发生实例和到期时间缩小了候选范围，但并不总是只剩一个：
+*   `upcoming`: the notification is ahead. Its time is the due time of the next occurrence, or the end of a snooze that comes first, with `snoozedUntil`.
+*   `overdue`: the notification came and has no answer. Its time is the `raisedAt` of its card. The entry stays overdue until the user answers it or a later occurrence replaces it.
+*   `dismissed`: the last notification was dismissed and nothing is ahead. Its time is the `raisedAt` of the dismissed card.
+*   `off`: both notifications of the reminder are off. Its time is the start of its current occurrence, at the time of the all-day reminders for a reminder without a time. The labels of one value give one entry.
 
-*   笔记的两个 `#reminder` 标签可能仅因 `anchorId=` 项而不同，例如 `2027-03-16 10:00 anchorId=a1` 和 `2027-03-16 10:00 anchorId=a2`。它们的结果具有相同的发生实例、相同的通知时间和相同的 `notifyBefore`。只有它们的键不同：`BWrgXJlYsIgG` 和 `hJGs8el0seZ1`。
-*   事件关于开始和关于结束的通知在其标签中具有相同的发生实例。它们的到期时间也可能相等，例如从 10:00 到 11:00 的会议在开始时通知，以及在其结束前一小时通知。
-*   长写法的两个提前时间可能给出相同的分钟数，例如 `#reminder:notifyBeforeStart=1d` 和 `#reminder:notifyBeforeStart=24h`。它们的结果在每个字段上都相等，但它们的键不同。
-*   提醒时区或全天提醒时间更改后，提醒的 `id` 会改变，但其键和发生实例保持不变。在 Trilium 撤回它之前，旧 `id` 的卡片可能留在列表中，处于暂挂状态，具有与结果相同的键和发生实例。对该卡片的应答对新 `id` 也有效，因为 Trilium 按提醒的键存储应答。
+The list leaves out a reminder of a [closed task](#closed-tasks) that has no occurrence left that Trilium raises.
 
-有两样东西可以确定地识别卡片：
+The entries are ordered by their time, then by `id`. A cursor or an anchor with an `anchorId` is a place in this order, so a page continues exactly where the previous one stopped, even when many entries share one time.
 
-*   **其 `id`，由其键计算得出。** 键在 `tag` 中，位于 `trilium:reminders:` 之后。对于简写法的结果，`definition` 包含其标签的值。按[编写提醒](https://docs.triliumnotes.org/user-guide/concepts/notifications/reminders#writing-a-reminder)中所述读取此值，可得到 Trilium 计算键所用的值，如[ID 如何计算](#how-the-ids-are-computed)中所述。结果的其他字段不够：它们没有 `anchorId`，且其以分钟计的提前时间无法区分 `1d` 和 `24h`，而这两者给出不同的键。长写法的 `definition` 中没有值，因此其键来自事件的标签。只有当事件的其他通知不给出相等结果时，结果才能确定地具有这些键之一。程序根据键，使用接收应答的实例的 `reminderTimeZone` 和 `reminderAllDayTime` 选项计算 `id`。
-*   **程序先前识别出的 `id`**，无论是通过计算还是因为用户选择了卡片。只要提醒和实例的两个选项不变，`id` 在通知的所有代中保持不变。
+To read the list around a time, send two requests with the same `anchor`, one `forward` and one `backward`, and join them if their `revision` is the same. After `validUntil`, read the pages again. A request can wait while Trilium builds the list after its start, so it is recommended to allow it a few minutes.
 
-要找到结果的卡片：
+A refused request answers 400 `invalid-input`, 404 `note-not-found` for an `ancestorNoteId` that doesn't exist, or 409 `not-initialized`. Whenever the list can change, the instance sends a message such as `{ "type": "reminder-list-changed", "revision": "Zr8KpQ2x.41" }` to the WebSocket of every client. A program that shows the list then reads it again, unless the pages that it shows have this `revision` already.
 
-1.  取生产者 `trilium:reminders` 中 `noteId` 为结果的 `noteId` 的各个代。
-2.  保留 `tag` 具有结果的发生实例（其 `date` 和 `time`，不含 `-` 和 `:`）的各个代。例如，`2026-12-09` 和 `21:38` 给出 `20261209T2138`。
-3.  保留 `id` 为结果的 `id`（由其键计算或先前识别）的各个代。
-4.  如果只剩一个代且它是卡片（`due`、`return` 或 `back`），按[应答卡片](#answering-a-card)中所述检查它是否在等待，并用其 `raisedAt` 应答它。从那时起，闹钟绑定到此卡片，重试会发送相同的 `raisedAt`。如果它是条目，则该发生实例已被应答，或提醒已更改。
-5.  如果程序没有结果的 `id`，或者剩下多个代，则不要自动应答。向用户显示卡片以供选择，或让闹钟保持未应答。计算笔记的键并不总是足够。对于长写法的提前时间 `1d` 和 `24h`，程序会计算两个键，但无法判断结果具有哪一个。
-6.  如果没有代剩下，则列表在此次读取时没有匹配项。Trilium 可能稍后发出卡片，例如在同步之后。它也可能永不发出：该发生实例可能因在提醒生效之前结束而被跳过，可能在没有应答的情况下被移除，或者被较晚的代或较晚的发生实例替换。
+## Times
 
-不要在卡片存在之前应答它。ETAPI 以 404 `REMINDER_NOT_FOUND` 拒绝应答，`/api/` 请求则忽略它。
+All the dates of reminders are on the clock of the reminder time zone, the `reminderTimeZone` option, such as `Europe/Bucharest`. Trilium takes it from the first device on which the user opens Trilium, and the user can change it in the _Reminders_ card of the settings. Every device uses it. The occurrences, the notification times of the search results and the occurrences of the tags are written on this clock.
 
-对于[搜索提醒](#searching-for-reminders)中会议的两个结果，`definition` 的值为 `2026-12-09 21:38 -> 2026-12-09 21:48 notifyBeforeEnd=5m | Weekly planning`。关于开始的通知的键为 `["v1","","2026-12-09T21:38","","0m"]`，即 `5xoGSdjpyw4u`。关于结束的通知的键为 `["v1","","2026-12-09T21:38","","5m","end","2026-12-09T21:48"]`，即 `Q068ABu6PyJn`。在时区 `Europe/Bucharest` 下，第一个的 `id` 是 `["v1","a67axFRB64BQ","5xoGSdjpyw4u","Europe/Bucharest",""]` 的哈希，同样的方法给出第二个的 `id`。服务器发出了这两张卡片：
+A reminder without a time notifies at the time of the all-day reminders, the `reminderAllDayTime` option, 09:00 by default. Its notification about the end comes at that time on the last day of the event.
+
+Two times describe when a notification comes:
+
+*   The _notification time_ is `notifyDate` and `notifyTime` of a search result. It is the start, or the end for the notification about the end, minus the lead time, on the clock of the reminder time zone. For a reminder without a time, the start is the all-day time of its first day, and the end the all-day time of its last day.
+*   The _due time_ is the moment at which the reminder is due. It is the `raisedAt` of the `due` generation, except [after a later generation of an earlier date](#generations-of-a-card). Trilium subtracts the days of the lead time on the clock of the reminder time zone. It then converts this time to UTC, and subtracts the hours and minutes of the lead time as real time.
+
+The two times are equal, except when the clock of the reminder time zone changes between them. For example, in Bucharest the clock moves from 03:00 to 04:00 on 28 March 2027. A meeting from 04:30 to 05:30 that notifies 3 hours before its end has the notification time 02:30. The due time is 3 real hours before 05:30, which is 01:30 on the clock of Bucharest, `2027-03-27 23:30:00.000Z`.
+
+*   A time on the clock that exists twice, when the clock moves back, counts the first time. A time that doesn't exist, when the clock moves forward, counts later by the length of the gap.
+*   A result gives a lead time in minutes, so a lead time of `1d` and one of `24h` both give 1,440. However, `1d` is a calendar day and `24h` is 24 real hours, so across a change of the clock their due times differ by an hour. The result alone can't tell them apart. The `definition` of a result shows the value of a `#reminder` label as written.
+
+## Finding the card of a search result
+
+A result has no `id` of its card. Before a program answers a card for a result, or keeps its `id`, it must identify the card with certainty. The note, the occurrence and the due time narrow the candidates, but they don't always leave one:
+
+*   Two `#reminder` labels of a note can differ only by their `anchorId=` item, such as `2027-03-16 10:00 anchorId=a1` and `2027-03-16 10:00 anchorId=a2`. Their results have the same occurrence, the same notification time and the same `notifyBefore`. Only their keys differ: `BWrgXJlYsIgG` and `hJGs8el0seZ1`.
+*   The notifications about the start and about the end of an event have the same occurrence in their tags. Their due times can be equal too, for example for the notification at the start of a meeting from 10:00 to 11:00, and the one an hour before its end.
+*   A reminder and a due date of the same note can have the same occurrence and the same due time. Only the `class` of their results and the keys of their cards differ.
+*   Two lead times of the longhand can give the same number of minutes, such as `#reminder:notifyBeforeStart=1d` and `#reminder:notifyBeforeStart=24h`. Their results are equal in every field, but their keys differ.
+*   After a change of the reminder time zone, or of the time of the all-day reminders, the `id` of a reminder changes, but its key and its occurrences stay the same. Until Trilium withdraws it, a card of the old `id` can stay in the list, held, with the same key and occurrence as the result. An answer to that card counts for the new `id` too, because Trilium stores the answers of a reminder by its key.
+
+Two things identify a card with certainty:
+
+*   **Its `id`, computed from its key.** The key is in the `tag`, after `trilium:reminders:`. For a result of a shorthand, the `definition` has the value of its label. Reading this value as described in [Writing a reminder](https://docs.triliumnotes.org/user-guide/concepts/notifications/reminders#writing-a-reminder) gives the values from which Trilium computes the key, as described in [How the IDs are computed](#how-the-ids-are-computed). The other fields of a result aren't enough: they have no `anchorId`, and their lead time in minutes doesn't tell `1d` from `24h`, which give different keys. The longhand has no value in its `definition`, so its keys come from the labels of the event or of the task. A result has one of these keys with certainty only if no other notification of the event gives an equal result. From the key, the program computes the `id` with the `reminderTimeZone` and `reminderAllDayTime` options of the instance that receives the answer.
+*   **An `id` that the program identified earlier**, by computing it or because the user chose the card. The `id` stays the same for all the generations of a notification, as long as the reminder and the two options of the instance don't change.
+
+To find the card of a result:
+
+1.  Take the generations of the producer `trilium:reminders` whose `noteId` is the `noteId` of the result.
+2.  Keep the generations whose `tag` has the occurrence of the result: its `date` and its `time`, without `-` and `:`. For example, `2026-12-09` and `21:38` give `20261209T2138`.
+3.  Keep the generations whose `id` is the `id` of the result, computed from its key or identified earlier.
+4.  If one generation is left and it is a card, `due`, `return` or `back`, check that it waits, as described in [Answering a card](#answering-a-card), and answer it with its `raisedAt`. From then on, the alarm is bound to this card, and a retry sends the same `raisedAt`. If it is an entry, the occurrence was answered, or the reminder changed.
+5.  If the program has no `id` for the result, or if several generations are left, don't answer automatically. Show the cards to the user to choose one, or leave the alarm unanswered. Computing the keys of a note isn't always enough. For the lead times `1d` and `24h` of the longhand, the program computes both keys, but can't tell which one a result has.
+6.  If no generation is left, the list shows no match at this read. Trilium might raise the card later, for example after a sync. It might also never raise it: the occurrence might have been skipped because it ended before the reminder applied, removed without an answer, or replaced by a later generation or a later occurrence.
+
+Don't answer a card before it exists. ETAPI refuses the answer with 404 `REMINDER_NOT_FOUND`, and the `/api/` requests ignore it.
+
+For the two results of the meeting in [Searching for reminders](#searching-for-reminders), the `definition` has the value `2026-12-09 21:38 -> 2026-12-09 21:48 notifyBeforeEnd=5m | Weekly planning`. The notification about the start has the key of `["v1","","2026-12-09T21:38","","0m"]`, `5xoGSdjpyw4u`. The notification about the end has the key of `["v1","","2026-12-09T21:38","","5m","end","2026-12-09T21:48"]`, `Q068ABu6PyJn`. With the time zone `Europe/Bucharest`, the `id` of the first is the hash of `["v1","a67axFRB64BQ","5xoGSdjpyw4u","Europe/Bucharest",""]`, and the same recipe gives the `id` of the second. The server raised these two cards:
 
 | `notifyBefore` | `id` | `raisedAt` | `tag` |
 | --- | --- | --- | --- |
 | `start` | `trilium:reminders:BLV3KNthUpAgyXYHh3mX` | `2026-12-09 19:38:00.000Z` | `trilium:reminders:5xoGSdjpyw4u:20261209T2138` |
 | `end` | `trilium:reminders:ktdSKvmnRbxriIUO319j` | `2026-12-09 19:43:00.000Z` | `trilium:reminders:Q068ABu6PyJn:20261209T2138` |
 
-## 参考
+## Reference
 
-### ID 如何计算
+### How the IDs are computed
 
-Trilium 使用相同的哈希计算提醒的键及其通知的 `id`。要计算一组值的哈希：
+Trilium computes the key of a reminder and the `id` of its notification with the same hash. To compute the hash of a list of values:
 
-1.  将列表写成不带空格的 JSON 数组，与 JavaScript 中 `JSON.stringify()` 的写法相同。例如，`["v1","","2026-12-09T21:40","","5m"]`。
-2.  计算此文本（以 UTF-8 书写）的 SHA-512 哈希。
-3.  将哈希的前 15 个字节编码为 Base64。
-4.  将 `+` 替换为 `X`，将 `/` 替换为 `Y`。结果有 20 个字符。
+1.  Write the list as a JSON array without spaces, as `JSON.stringify()` writes it in JavaScript. For example, `["v1","","2026-12-09T21:40","","5m"]`.
+2.  Compute the SHA-512 hash of this text, written in UTF-8.
+3.  Encode the first 15 bytes of the hash in Base64.
+4.  Replace `+` with `X` and `/` with `Y`. The result has 20 characters.
 
-这些是代的键的前几步，如[键如何计算](https://docs.triliumnotes.org/developer-guide/notifications-at-the-database-level#how-the-key-is-computed)中所述。根据此哈希：
+These are the first steps of the key of a generation, described in [How the key is computed](https://docs.triliumnotes.org/developer-guide/notifications-at-the-database-level#how-the-key-is-computed). From this hash:
 
 ```
 key   = first 12 characters of hash([ "v1", anchorId, start, rule, leadTime ])
         for the notification about the start
 key   = first 12 characters of hash([ "v1", anchorId, start, rule, leadTime, "end", end ])
         for the notification about the end
+key   = first 12 characters of hash([ "v1", anchorId, start, rule, leadTime, "class", "due" ])
+        for a due date
 id    = "trilium:reminders:" + hash([ "v1", noteId, key, zone, allDayTime ])
 ```
 
-| 值 | 格式 |
+| Value | Format |
 | --- | --- |
-| `anchorId` | `#reminder` 标签的 `anchorId=` 项，没有时为 `""`。 |
-| `start` | 提醒的开始时间，`2026-12-09` 或 `2026-12-09T21:40`，小时为两位数。对于重复提醒，为其第一个日期。 |
-| `rule` | 带有 `RRULE:` 前缀的重复规则，周围无空格且为大写，没有时为 `""`。 |
-| `leadTime` | 以天和分钟表示的提前时间，按 Trilium 的写法：在开始或结束时为 `0m`，`5m`，`1h30m` 为 `90m`，`1d`，`1d30m`。 |
-| `end` | 对于关于结束的通知，为第一个发生实例的结束时间：带时间的提醒为 `2027-03-16T11:30`，不带时间的提醒为最后一天，例如 `2027-03-18`。 |
-| `noteId` | 提醒的笔记。 |
-| `zone` | `reminderTimeZone` 选项，按存储值。 |
-| `allDayTime` | 对于没有时间的提醒，为 `reminderAllDayTime` 选项，按存储值。对于带时间的提醒，为 `""`。 |
+| `anchorId` | The `anchorId=` item of a `#reminder` or `#due` label, or `""` without one. |
+| `start` | The start of the reminder, `2026-12-09` or `2026-12-09T21:40`, with two digits for the hour. For a repeating reminder, its first date. |
+| `rule` | The repetition rule with its `RRULE:` prefix, without spaces around it and in uppercase, or `""` without one. |
+| `leadTime` | The lead time in days and minutes, as Trilium writes it: `0m` at the start or at the end, `5m`, `90m` for `1h30m`, `1d`, `1d30m`. |
+| `end` | For the notification about the end, the end of the first occurrence: `2027-03-16T11:30` for a reminder with a time, and the last day, such as `2027-03-18`, for a reminder without a time. |
+| `noteId` | The note of the reminder. |
+| `zone` | The `reminderTimeZone` option, as stored. |
+| `allDayTime` | For a reminder without a time, the `reminderAllDayTime` option, as stored. For a reminder with a time, `""`. |
 
-Trilium 在应用提醒规则（例如继承和日历的标签）之后从标签读取这些值。本页不描述这些规则，因此从标签计算键的程序必须遵循相同的规则。
+Trilium reads these values from the labels, after it applies the rules of reminders, such as inheritance and the labels of calendars. This page doesn't describe those rules, so a program that computes a key from the labels must follow the same rules.
 
-### 测试值
+### Tasks that move to their next date
 
-| 值 | 结果 |
+When the user completes or cancels a repeating task in the Task List or from the card of its due date, Trilium writes the next date to the `#dueDate` label. The start is a part of the key, so with the new date alone, the due date would have a new key, and the answers to its earlier cards would no longer count. For this reason, if the due date notifies, Trilium also writes a `#taskSeries` label, which keeps the dates that the key was computed from:
+
+```
+taskSeries = first " " current
+first      = start " " rule
+current    = start " " rule
+```
+
+| Part | Content |
 | --- | --- |
-| `hash(["v1","","2026-12-14T09:00","RRULE:FREQ=WEEKLY","1d"])` | `Ti1BW4YRgX2k1X69oUVQ`，因此键为 `Ti1BW4YRgX2k`。 |
-| `hash(["v1","johnSmith001","Ti1BW4YRgX2k","Europe/Bucharest",""])` | `LqsYCpX8a1kYYuwOgOao`，因此 `id` 为 `trilium:reminders:LqsYCpX8a1kYYuwOgOao`。 |
+| `first` | The start and the rule that the task had before it moved for the first time. The key is computed from these values. |
+| `current` | The start and the rule after the last move. |
+| `start`, `rule` | The same formats as in the key. |
+
+For example, a task that is due every Monday was completed twice. Its due date has the key of 21 December:
+
+```
+#dueDate=2027-01-04
+#taskRecurrence="RRULE:FREQ=WEEKLY"
+#taskSeries="2026-12-21 RRULE:FREQ=WEEKLY 2027-01-04 RRULE:FREQ=WEEKLY"
+```
+
+*   The label counts only if `current` is equal to the start and the rule that the other labels of the task give. After any other change of the date, the time or the rule, the due date has the key of its new values, like any other reminder.
+*   Only a `#taskSeries` label that the task owns counts. If several labels match, the first one counts, by the order of their positions.
+*   The label applies only to the longhand. Trilium ignores a shorthand of the class `due` that has the same key as the longhand, or the key of its current values.
+*   It is recommended that a program which moves a repeating task to its next date writes this label in the same way. Otherwise, a card that the user already answered can appear again.
+
+### Test values
+
+| Values | Result |
+| --- | --- |
+| `hash(["v1","","2026-12-14T09:00","RRULE:FREQ=WEEKLY","1d"])` | `Ti1BW4YRgX2k1X69oUVQ`, so the key is `Ti1BW4YRgX2k`. |
+| `hash(["v1","johnSmith001","Ti1BW4YRgX2k","Europe/Bucharest",""])` | `LqsYCpX8a1kYYuwOgOao`, so the `id` is `trilium:reminders:LqsYCpX8a1kYYuwOgOao`. |
 | `hash(["v1","johnSmith001","Ti1BW4YRgX2k","Europe/Bucharest","09:00"])` | `9Q0Bszs1Ibp6oKWmpdgj` |
-| `hash(["v1","","2027-03-16T10:00","","0m","end","2027-03-16T11:30"])` | `9MjwJ3tk1lDCBvWNu9k6`，因此关于结束的通知的键为 `9MjwJ3tk1lDC`。 |
-| `hash(["v1","","2026-12-09T21:40","","5m"])` | `1lJsrbW1KHOKyNMMNsv9`，因此[卡片的代](#generations-of-a-card)中卡片的键为 `1lJsrbW1KHOK`。 |
-| `hash(["v1","U6SdJmLKsbXd","1lJsrbW1KHOK","Europe/Bucharest",""])` | `te2m5S0sMV2N10UrNXn5`，即该卡片的 `id`。 |
+| `hash(["v1","","2027-03-16T10:00","","0m","end","2027-03-16T11:30"])` | `9MjwJ3tk1lDCBvWNu9k6`, so the key of the notification about the end is `9MjwJ3tk1lDC`. |
+| `hash(["v1","","2026-12-09T21:40","","5m"])` | `1lJsrbW1KHOKyNMMNsv9`, so the key of the card in [Generations of a card](#generations-of-a-card) is `1lJsrbW1KHOK`. |
+| `hash(["v1","U6SdJmLKsbXd","1lJsrbW1KHOK","Europe/Bucharest",""])` | `te2m5S0sMV2N10UrNXn5`, the `id` of that card. |
+| `hash(["v1","","2026-12-25","","0m","class","due"])` | `gevispsAxOGpp0YaN7BK`, so the key of this due date is `gevispsAxOGp`. |
+| `hash(["v1","johnSmith001","gevispsAxOGp","Europe/Bucharest","09:00"])` | `wJ2ssVlOgPNxlhhUbODE`, so the `id` of this due date is `trilium:reminders:wJ2ssVlOgPNxlhhUbODE`. |
+| `hash(["v1","","2026-12-21","RRULE:FREQ=WEEKLY","0m","class","due"])` | `1ZjEpTxn5eYGp4GJqykQ`, so the key of the task in [Tasks that move to their next date](#tasks-that-move-to-their-next-date) is `1ZjEpTxn5eYG`. |
 
-### `/api/` 请求的代码
+### Codes of the `/api/` requests
 
-被拒绝的提醒 `/api/` 请求只返回一个 `code`，例如 `{"code":"read-only"}`：
+A refused `/api/` request of reminders answers with a `code` alone, such as `{"code":"read-only"}`:
 
-| 状态 | `code` | 含义 |
+| Status | `code` | Meaning |
 | --- | --- | --- |
-| 400 | `invalid-input` | 缺少字段，或字段的类型或格式错误。 |
-| 400 | `date-passed` | 提醒的新日期已过。 |
-| 400 | `date-unwritable` | 提醒无法移动到该日期。 |
-| 409 | `not-initialized` | 数据库尚未就绪。 |
-| 409 | `read-only` | 数据库为只读，因此应答会丢失。 |
-| 409 | `stale` | 带新日期的*忽略*的卡片不再等待：另一个应答替换了它，或提醒已更改。 |
-| 409 | `no-reschedule` | 提醒不接受新日期。 |
-| 500 |  | 其他错误，Trilium 会将其写入日志。 |
+| 400 | `invalid-input` | A field is missing, or it has a wrong type or format. |
+| 400 | `date-passed` | The new date of a reminder has passed. |
+| 400 | `date-unwritable` | The reminder can't be moved to this date. |
+| 404 | `note-not-found` | The `ancestorNoteId` of a list doesn't exist. |
+| 409 | `not-initialized` | The database isn't ready yet. |
+| 409 | `read-only` | The database is read-only, so an answer would be lost. |
+| 409 | `stale` | The card of a _Dismiss_ with a new date no longer waits: another answer replaced it, or the reminder changed. For a snooze, the task of the card was closed or moved to its next date, or the reminder lost the date of the card. For `mark`, the card takes no state, or the task, the states or the cards changed after the client read them. For `mark/undo`, the labels of the task changed. |
+| 409 | `no-reschedule` | The reminder doesn't take a new date. |
+| 500 |  | Another error, which Trilium writes to its log. |
 
-## 另请参阅
+## See also
 
-*   用户指南中的[提醒](https://docs.triliumnotes.org/user-guide/concepts/notifications/reminders)和[通过 ETAPI 发送通知](https://docs.triliumnotes.org/user-guide/advanced-usage/etapi/notifications)。
-*   <a class="reference-link" href="Interacting%20with%20notifications%20at%20the%20database%20level.md">在数据库层面与通知交互</a>，了解通知的表和代。
-*   <a class="reference-link" href="../Concepts/Synchronisation/Reminders%20in%20the%20sync%20protocol.md">同步协议中的提醒</a>，了解应答标签以及同步如何合并它们。
+*   [Reminders](https://docs.triliumnotes.org/user-guide/concepts/notifications/reminders) and [Notifications through ETAPI](https://docs.triliumnotes.org/user-guide/advanced-usage/etapi/notifications), in the User Guide.
+*   <a class="reference-link" href="Interacting%20with%20notifications%20at%20the%20database%20level.md">Interacting with notifications at the database level</a>, for the tables and the generations of notifications.
+*   <a class="reference-link" href="../Concepts/Synchronisation/Reminders%20in%20the%20sync%20protocol.md">Reminders in the sync protocol</a>, for the labels of answers and how the sync merges them.
