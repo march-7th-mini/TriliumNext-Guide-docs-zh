@@ -629,7 +629,8 @@
     "title": "带有扩展任务状态的导出内容",
     "title_hash": "9d101c0fbf328f68a6e117bd0f770b50c69adc001b27b2ebb8415f8c15dee973",
     "status": "done",
-    "hash": "1536acaae4ea63884f3cccf1cbdb0051d23aaaf200102986158222e0d3d1d68d"
+    "hash": "b65f3ec9984032a6641bfb32caf772b189fce5ce3e60c752d16364aae3529d62",
+    "output_hash": "da8308238f16db897ba36889ff613e33a6b5c7a7c22ac32c4337c6b7970640d7"
   },
   "Release Notes/Release Notes/v0.104.1.md": {
     "id": "_zh_i4MUnzE4",
@@ -3508,8 +3509,8 @@
     "title": "Markdown 引用",
     "title_hash": "cb74f3a54180447bb820d67844a82b794a6a5b2eeecb08e23577ecb8a3e3d98f",
     "status": "done",
-    "hash": "5b64cd893f7202edf87671e3c5480ccaac2226bda22897b1f7824216524f0314",
-    "output_hash": "c71f351e658d5d8787627900472b76797524f183fbb67fc2cf0a4592402ee63a"
+    "hash": "095d3942accf56a2a986b24e15c824bf1bb9cc8dabb04e239c081643a81a3428",
+    "output_hash": "4e7d9efda6a07d71cf5777dfef2c263f49e41b5ad8e297437bed863172c4b14c"
   },
   "User Guide/User Guide/Note Types/Text/Aside blocks.md": {
     "id": "_zh_YZPGqBb8",
@@ -3750,5 +3751,149 @@
     "status": "done",
     "hash": "6f59ece83071581f2f175abf3e112c33fd97179134497785faa9ce9dded8b62a",
     "output_hash": "2c4b45926f78c98d42e2a165cc2bdfa0d4fcb76d11cd20dd5a1f184c6800c8b7"
+  },
+  "Developer Guide/Developer Guide/Interoperability/Trilium ZIP export format.md": {
+    "id": "_zh_3kkWa1us",
+    "title": "Trilium ZIP 导出格式",
+    "title_hash": "b74b4abfcd98d8f6294ee873c569d2b5ddeea529c5dffffaa6bfc3fc748d1b27",
+    "status": "done",
+    "hash": "f825f33484d3e4cacf5604d5ba2a42672e22b2e9fa06f6c95f86beac556244b3",
+    "output_hash": "3adb271617f961ca271ecc6368b0beff87250881c279158f76858f22a09bf12f"
+  },
+  "Developer Guide/Developer Guide/Interoperability/Trilium ZIP export format/Archive layout.md": {
+    "id": "_zh_HsZEHfbW",
+    "title": "归档布局",
+    "title_hash": "628bebf98d01370429b3a882cd13fbc231600d9bcbdbf4fe1954d14f3e77bd6e",
+    "status": "done",
+    "hash": "cee5fd78a1ca8eb4b0416df7577828f5b897d86b90ec52ef843d04caca282f59",
+    "output_hash": "f69c4509ca3c2a3535e4a81c091a96c98e8b4c86e10dd0cc45ee7df890dc8b32"
+  },
+  "Developer Guide/Developer Guide/Interoperability/Trilium ZIP export format/Importing an archive.md": {
+    "id": "_zh_NYwBXEp0",
+    "title": "导入归档",
+    "title_hash": "42e0ade1178341d3d76636cb7fb3c25626ae8a281b5b7b20dadda5b158d3d14a",
+    "status": "done",
+    "hash": "334221227f57a780a994e08ce8cd761848c95295626dbc58bd5d31c553627ebb",
+    "output_hash": "14d616978949bad8b48d1a37adc191d0cb91b0cb89a88cf3d3be02611401e69e"
+  },
+  "Developer Guide/Developer Guide/Interoperability/Trilium ZIP export format/JSON Schemas.md": {
+    "id": "_zh_HLHpjg4d",
+    "title": "JSON Schema",
+    "title_hash": "57ee2ba081876ea8a3f835bef1b1892a1e0a11dc03d7cc4ad974a5f6d3efc966",
+    "status": "done",
+    "hash": "8c2f247880a5e1646ce757937c18b0be08b4eb2d6a403554db1d3b8604b89801",
+    "output_hash": "e8aaf56352780825c9c38c85f2c09db566fcb9ed47ab5a381ab1bc01055eeb5c"
+  },
+  "Developer Guide/Developer Guide/Interoperability/Trilium ZIP export format/JSON Schemas/AI chats.md": {
+    "id": "_zh_1gBZnVdO",
+    "title": "AI 对话",
+    "title_hash": "27cb25c0952a972f1a5e9d3585d317a18ebb0480543ae51335aa6929a0c4d997",
+    "status": "done",
+    "hash": "47907f38aa183345f71f63cfb73baf16983001fc3701ae16a428a63d9bd8e920",
+    "output_hash": "a7ff03714a45df0146e40a70039bb6bd944a896f9955d9a748f4592387ff1e67"
+  },
+  "Developer Guide/Developer Guide/Interoperability/Trilium ZIP export format/JSON Schemas/Canvas.md": {
+    "id": "_zh_mhBfL6Qn",
+    "title": "画布",
+    "title_hash": "3824a9f4dafe92c6f1b80b40656a59784c03a824c27d58125d7d0ace753e2df2",
+    "status": "done",
+    "hash": "fa35247713f96cbee1c4ba3ba1c3d83310427a7840770f67b2a9c28cc11c51ec",
+    "output_hash": "ca0555525315c5cfeb1dc2e09dc359543f33d0711a66bd10af6ab0f983717723"
+  },
+  "Developer Guide/Developer Guide/Interoperability/Trilium ZIP export format/JSON Schemas/Collections.md": {
+    "id": "_zh_QoKjzAWm",
+    "title": "集合",
+    "title_hash": "9f9feade761d22f340a4de9c586f222aa74658351faadc8365335bc3c548ba71",
+    "status": "done",
+    "hash": "c1e078fe5dd248075cd9be096281a6f2d5e84cf4a3c9fa9124451c17610998be",
+    "output_hash": "dddbddc94ce5dddbda824090ce8514e9b2e37bd5083f0811134d1325fcbf3539"
+  },
+  "Developer Guide/Developer Guide/Interoperability/Trilium ZIP export format/JSON Schemas/Handwriting notes.md": {
+    "id": "_zh_E6D88DcY",
+    "title": "手写笔记",
+    "title_hash": "918e61f9697c2ff419a7200587b13f6617bcf0176a3f16cf71b33d46e5262b93",
+    "status": "done",
+    "hash": "09f80f85156abcb9b7967606ecf8ec86acc64467a7e5f8868039741c83b635a8",
+    "output_hash": "aeb5b17caf73b33bf7d0fae472c5969f3ded0433f0f530931bbe1b70b87bdb04"
+  },
+  "Developer Guide/Developer Guide/Interoperability/Trilium ZIP export format/JSON Schemas/Mind maps.md": {
+    "id": "_zh_5JkYiYx8",
+    "title": "思维导图",
+    "title_hash": "e8a4823596368fdc1892d548b21509dd0f80617c2f06ac7dbcb1d830bc463ff3",
+    "status": "done",
+    "hash": "3260f587c61844d4aa0915219e8c1130ec100a72c4679ffb385a1ec025996246",
+    "output_hash": "fbe09952a683042647343f7226b6e8e535e5ee18a625a4732939d524c7113a01"
+  },
+  "Developer Guide/Developer Guide/Interoperability/Trilium ZIP export format/JSON Schemas/Relation maps.md": {
+    "id": "_zh_5Xnf3W4G",
+    "title": "关系图",
+    "title_hash": "bb87d7faa70947e43c25c7f20b7f0afb8bb91fd8b5202464ce506e772d05bf27",
+    "status": "done",
+    "hash": "9e78c9d5153a5aaab6963e428080c3da291cfbc841e361a3409ade0a4a9f00da",
+    "output_hash": "ddf90dd3699c2c5acd6a863dd8973665993c9f67d329d73ce71ace0b573c0bc8"
+  },
+  "Developer Guide/Developer Guide/Interoperability/Trilium ZIP export format/JSON Schemas/Spreadsheets.md": {
+    "id": "_zh_rEjPRClI",
+    "title": "电子表格",
+    "title_hash": "fdae6602c2bebdcc277f82edeb2c3d448d5695dc2fc6650fe58dcabc3f179ad9",
+    "status": "done",
+    "hash": "13839e4789915157867db3f3f108f7f216aa6f3649849a3870b9831edecc3e33",
+    "output_hash": "afc4c3193ba3a15e56d0832cd127bc8a19e70232005767921be03ec3610a00d7"
+  },
+  "Developer Guide/Developer Guide/Interoperability/Trilium ZIP export format/JSON Schemas/Transcripts and icon packs.md": {
+    "id": "_zh_20nsBOkU",
+    "title": "转录文本与图标包",
+    "title_hash": "f41236d5bffe4d54c05582eb339bdf61e2f18efc103da2a59b1d6f4c5f8744c1",
+    "status": "done",
+    "hash": "e2d1462cc8ff158cf2d690249e5f60914b0daafc87e627d9f3469ca9671babf7",
+    "output_hash": "b1f7d2cba3f17a9f26d9cd8947c44722a8430833afb36f2ee6b65a4f04e8d17a"
+  },
+  "Developer Guide/Developer Guide/Interoperability/Trilium ZIP export format/Links in an archive.md": {
+    "id": "_zh_5QxDhSBG",
+    "title": "归档中的链接",
+    "title_hash": "a3f2148d43aed521456aea6cc4bb182ac347d19d347e5f4f003c7eaf67c209db",
+    "status": "done",
+    "hash": "fafa7f0cc5baba9e17d0c2e07f4a1e81032dd03b3cfdacdd3099b63d5c8fb346",
+    "output_hash": "addf4200d302448eb4531f0ad12bc2da01b44951f73af075412181b41c0bdf4d"
+  },
+  "Developer Guide/Developer Guide/Interoperability/Trilium ZIP export format/Metadata file.md": {
+    "id": "_zh_1uBLWKdr",
+    "title": "元数据文件",
+    "title_hash": "c5a13b031a189015d271faf94cb1cadeb55945bc9f069a18c4673f5a503f4b24",
+    "status": "done",
+    "hash": "8f47e26fe682291d959b4d16f654e501f4c39f8ea5ea06077fb6133346b50874",
+    "output_hash": "af54bf5c00cadb4f97b4c3f44d7fe6d756439b5097ca486cdbaad25931854ff4"
+  },
+  "Developer Guide/Developer Guide/Interoperability/Trilium ZIP export format/Note content.md": {
+    "id": "_zh_I4KAvyWe",
+    "title": "笔记内容",
+    "title_hash": "d29b2363524511f438fc66f38d24a85161ac9dcf39c42128b270bce8f0d43ae0",
+    "status": "done",
+    "hash": "aab9bb65d358edde47cbe1c8ab01fc2bb2fdf9ae2f50bdd5ab0f869dba0ae6bf",
+    "output_hash": "f9e86b23f0d53e50f186fecb9528ded5905d60acd326689deb28fca2fa336d04"
+  },
+  "Developer Guide/Developer Guide/Interoperability/Trilium ZIP export format/Reading an archive.md": {
+    "id": "_zh_EadTKkYV",
+    "title": "读取归档",
+    "title_hash": "456e09af1165cfa493f00009a0618ecc9ee07ff6e229448a63d15995119e2131",
+    "status": "done",
+    "hash": "d906663172143583754b91c69009d4f2a08202fca76bf554648b2bd25442125d",
+    "output_hash": "5b3f0d2dfc2ea95b7728c778623bf0559a041b18f6f6e6be26b69a01b0195e5c"
+  },
+  "Developer Guide/Developer Guide/Interoperability/Trilium ZIP export format/Static website.md": {
+    "id": "_zh_qnSOhGzc",
+    "title": "静态网站",
+    "title_hash": "17569231792eb574d25f3b1b44a43ef5ba37e7be8725d62671d06962dadd468b",
+    "status": "done",
+    "hash": "b2c1efbbfeaf0ac71a22c39f79309f1871a5542892edaefa4c08ac924adb9816",
+    "output_hash": "451e5a6a566bdea277044b422c068e0f6be7390808b0a31be3654246f1297252"
+  },
+  "Developer Guide/Developer Guide/Interoperability/Trilium ZIP export format/Writing an archive.md": {
+    "id": "_zh_Vvhbyznu",
+    "title": "编写归档",
+    "title_hash": "5b9f19ea69a5dbd8771190275c4455418101e9bd73c0a33181acfe6ecf15ddc7",
+    "status": "done",
+    "hash": "1dcb4faf688752cfb2532b9573825ba01810ecd46a4403de35256755c15c0e97",
+    "output_hash": "9af3d5ac1ba6b6c731401330d5388e6c2f15362df8a767d00d4c4040da2c208a"
   }
 }
