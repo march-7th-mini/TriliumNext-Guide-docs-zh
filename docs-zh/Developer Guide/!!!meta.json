@@ -4981,6 +4981,917 @@
               "dataFileName": "Trilium Backup Container (.tnbackup) file format.md",
               "attachments": [],
               "children": []
+            },
+            {
+              "isClone": false,
+              "noteId": "_zh_3kkWa1us",
+              "notePath": [
+                "jdjRLhLV3TtI",
+                "HMrVxa1lJBKv",
+                "uRuCJbBI8mV7"
+              ],
+              "title": "Trilium ZIP 导出格式",
+              "notePosition": 60,
+              "prefix": null,
+              "isExpanded": false,
+              "type": "text",
+              "mime": "text/html",
+              "attributes": [
+                {
+                  "type": "label",
+                  "name": "shareAlias",
+                  "value": "trilium-zip-export-format",
+                  "isInheritable": false,
+                  "position": 10
+                },
+                {
+                  "type": "label",
+                  "name": "iconClass",
+                  "value": "bx bxs-file-archive",
+                  "isInheritable": false,
+                  "position": 20
+                },
+                {
+                  "type": "label",
+                  "name": "originalHelpNoteId",
+                  "value": "_help_uRuCJbBI8mV7",
+                  "isInheritable": false,
+                  "position": 30
+                },
+                {
+                  "type": "label",
+                  "name": "helpDoc",
+                  "value": "zh",
+                  "isInheritable": false,
+                  "position": 40
+                }
+              ],
+              "format": "markdown",
+              "dataFileName": "Trilium ZIP export format.md",
+              "attachments": [],
+              "dirFileName": "Trilium ZIP export format",
+              "children": [
+                {
+                  "isClone": false,
+                  "noteId": "_zh_HsZEHfbW",
+                  "notePath": [
+                    "jdjRLhLV3TtI",
+                    "HMrVxa1lJBKv",
+                    "uRuCJbBI8mV7",
+                    "iRHbUDSHuvZH"
+                  ],
+                  "title": "归档布局",
+                  "notePosition": 10,
+                  "prefix": null,
+                  "isExpanded": false,
+                  "type": "text",
+                  "mime": "text/html",
+                  "attributes": [
+                    {
+                      "type": "label",
+                      "name": "shareAlias",
+                      "value": "archive-layout",
+                      "isInheritable": false,
+                      "position": 10
+                    },
+                    {
+                      "type": "label",
+                      "name": "iconClass",
+                      "value": "bx bx-folder-open",
+                      "isInheritable": false,
+                      "position": 20
+                    },
+                    {
+                      "type": "label",
+                      "name": "originalHelpNoteId",
+                      "value": "_help_iRHbUDSHuvZH",
+                      "isInheritable": false,
+                      "position": 30
+                    },
+                    {
+                      "type": "label",
+                      "name": "helpDoc",
+                      "value": "zh",
+                      "isInheritable": false,
+                      "position": 40
+                    }
+                  ],
+                  "format": "markdown",
+                  "dataFileName": "Archive layout.md",
+                  "attachments": [],
+                  "children": []
+                },
+                {
+                  "isClone": false,
+                  "noteId": "_zh_NYwBXEp0",
+                  "notePath": [
+                    "jdjRLhLV3TtI",
+                    "HMrVxa1lJBKv",
+                    "uRuCJbBI8mV7",
+                    "jGoH2N2r0KLM"
+                  ],
+                  "title": "导入归档",
+                  "notePosition": 20,
+                  "prefix": null,
+                  "isExpanded": false,
+                  "type": "text",
+                  "mime": "text/html",
+                  "attributes": [
+                    {
+                      "type": "label",
+                      "name": "shareAlias",
+                      "value": "importing-an-archive",
+                      "isInheritable": false,
+                      "position": 10
+                    },
+                    {
+                      "type": "label",
+                      "name": "iconClass",
+                      "value": "bx bx-import",
+                      "isInheritable": false,
+                      "position": 20
+                    },
+                    {
+                      "type": "label",
+                      "name": "originalHelpNoteId",
+                      "value": "_help_jGoH2N2r0KLM",
+                      "isInheritable": false,
+                      "position": 30
+                    },
+                    {
+                      "type": "label",
+                      "name": "helpDoc",
+                      "value": "zh",
+                      "isInheritable": false,
+                      "position": 40
+                    }
+                  ],
+                  "format": "markdown",
+                  "dataFileName": "Importing an archive.md",
+                  "attachments": [],
+                  "children": []
+                },
+                {
+                  "isClone": false,
+                  "noteId": "_zh_HLHpjg4d",
+                  "notePath": [
+                    "jdjRLhLV3TtI",
+                    "HMrVxa1lJBKv",
+                    "uRuCJbBI8mV7",
+                    "QsyTcIJZR6nZ"
+                  ],
+                  "title": "JSON Schema",
+                  "notePosition": 30,
+                  "prefix": null,
+                  "isExpanded": false,
+                  "type": "text",
+                  "mime": "text/html",
+                  "attributes": [
+                    {
+                      "type": "label",
+                      "name": "shareAlias",
+                      "value": "json-schemas",
+                      "isInheritable": false,
+                      "position": 10
+                    },
+                    {
+                      "type": "label",
+                      "name": "iconClass",
+                      "value": "bx bx-code-curly",
+                      "isInheritable": false,
+                      "position": 20
+                    },
+                    {
+                      "type": "label",
+                      "name": "originalHelpNoteId",
+                      "value": "_help_QsyTcIJZR6nZ",
+                      "isInheritable": false,
+                      "position": 30
+                    },
+                    {
+                      "type": "label",
+                      "name": "helpDoc",
+                      "value": "zh",
+                      "isInheritable": false,
+                      "position": 40
+                    }
+                  ],
+                  "format": "markdown",
+                  "dataFileName": "JSON Schemas.md",
+                  "attachments": [],
+                  "dirFileName": "JSON Schemas",
+                  "children": [
+                    {
+                      "isClone": false,
+                      "noteId": "_zh_1gBZnVdO",
+                      "notePath": [
+                        "jdjRLhLV3TtI",
+                        "HMrVxa1lJBKv",
+                        "uRuCJbBI8mV7",
+                        "QsyTcIJZR6nZ",
+                        "yx44AYt7J3aO"
+                      ],
+                      "title": "AI 对话",
+                      "notePosition": 10,
+                      "prefix": null,
+                      "isExpanded": false,
+                      "type": "text",
+                      "mime": "text/html",
+                      "attributes": [
+                        {
+                          "type": "label",
+                          "name": "shareAlias",
+                          "value": "ai-chats",
+                          "isInheritable": false,
+                          "position": 10
+                        },
+                        {
+                          "type": "label",
+                          "name": "iconClass",
+                          "value": "bx bx-bot",
+                          "isInheritable": false,
+                          "position": 20
+                        },
+                        {
+                          "type": "label",
+                          "name": "originalHelpNoteId",
+                          "value": "_help_yx44AYt7J3aO",
+                          "isInheritable": false,
+                          "position": 30
+                        },
+                        {
+                          "type": "label",
+                          "name": "helpDoc",
+                          "value": "zh",
+                          "isInheritable": false,
+                          "position": 40
+                        }
+                      ],
+                      "format": "markdown",
+                      "dataFileName": "AI chats.md",
+                      "attachments": [],
+                      "children": []
+                    },
+                    {
+                      "isClone": false,
+                      "noteId": "_zh_mhBfL6Qn",
+                      "notePath": [
+                        "jdjRLhLV3TtI",
+                        "HMrVxa1lJBKv",
+                        "uRuCJbBI8mV7",
+                        "QsyTcIJZR6nZ",
+                        "3ExOgPF20g8s"
+                      ],
+                      "title": "画布",
+                      "notePosition": 20,
+                      "prefix": null,
+                      "isExpanded": false,
+                      "type": "text",
+                      "mime": "text/html",
+                      "attributes": [
+                        {
+                          "type": "label",
+                          "name": "shareAlias",
+                          "value": "canvas",
+                          "isInheritable": false,
+                          "position": 10
+                        },
+                        {
+                          "type": "label",
+                          "name": "iconClass",
+                          "value": "bx bx-chalkboard",
+                          "isInheritable": false,
+                          "position": 20
+                        },
+                        {
+                          "type": "label",
+                          "name": "originalHelpNoteId",
+                          "value": "_help_3ExOgPF20g8s",
+                          "isInheritable": false,
+                          "position": 30
+                        },
+                        {
+                          "type": "label",
+                          "name": "helpDoc",
+                          "value": "zh",
+                          "isInheritable": false,
+                          "position": 40
+                        }
+                      ],
+                      "format": "markdown",
+                      "dataFileName": "Canvas.md",
+                      "attachments": [],
+                      "children": []
+                    },
+                    {
+                      "isClone": false,
+                      "noteId": "_zh_QoKjzAWm",
+                      "notePath": [
+                        "jdjRLhLV3TtI",
+                        "HMrVxa1lJBKv",
+                        "uRuCJbBI8mV7",
+                        "QsyTcIJZR6nZ",
+                        "2yNSS7210WBq"
+                      ],
+                      "title": "集合",
+                      "notePosition": 30,
+                      "prefix": null,
+                      "isExpanded": false,
+                      "type": "text",
+                      "mime": "text/html",
+                      "attributes": [
+                        {
+                          "type": "label",
+                          "name": "shareAlias",
+                          "value": "collections",
+                          "isInheritable": false,
+                          "position": 10
+                        },
+                        {
+                          "type": "label",
+                          "name": "iconClass",
+                          "value": "bx bx-book",
+                          "isInheritable": false,
+                          "position": 20
+                        },
+                        {
+                          "type": "label",
+                          "name": "originalHelpNoteId",
+                          "value": "_help_2yNSS7210WBq",
+                          "isInheritable": false,
+                          "position": 30
+                        },
+                        {
+                          "type": "label",
+                          "name": "helpDoc",
+                          "value": "zh",
+                          "isInheritable": false,
+                          "position": 40
+                        }
+                      ],
+                      "format": "markdown",
+                      "dataFileName": "Collections.md",
+                      "attachments": [],
+                      "children": []
+                    },
+                    {
+                      "isClone": false,
+                      "noteId": "_zh_E6D88DcY",
+                      "notePath": [
+                        "jdjRLhLV3TtI",
+                        "HMrVxa1lJBKv",
+                        "uRuCJbBI8mV7",
+                        "QsyTcIJZR6nZ",
+                        "tktn1sdCJGrR"
+                      ],
+                      "title": "手写笔记",
+                      "notePosition": 40,
+                      "prefix": null,
+                      "isExpanded": false,
+                      "type": "text",
+                      "mime": "text/html",
+                      "attributes": [
+                        {
+                          "type": "label",
+                          "name": "shareAlias",
+                          "value": "handwriting-notes",
+                          "isInheritable": false,
+                          "position": 10
+                        },
+                        {
+                          "type": "label",
+                          "name": "iconClass",
+                          "value": "bx bx-pencil",
+                          "isInheritable": false,
+                          "position": 20
+                        },
+                        {
+                          "type": "label",
+                          "name": "originalHelpNoteId",
+                          "value": "_help_tktn1sdCJGrR",
+                          "isInheritable": false,
+                          "position": 30
+                        },
+                        {
+                          "type": "label",
+                          "name": "helpDoc",
+                          "value": "zh",
+                          "isInheritable": false,
+                          "position": 40
+                        }
+                      ],
+                      "format": "markdown",
+                      "dataFileName": "Handwriting notes.md",
+                      "attachments": [],
+                      "children": []
+                    },
+                    {
+                      "isClone": false,
+                      "noteId": "_zh_5JkYiYx8",
+                      "notePath": [
+                        "jdjRLhLV3TtI",
+                        "HMrVxa1lJBKv",
+                        "uRuCJbBI8mV7",
+                        "QsyTcIJZR6nZ",
+                        "jAnBwzELO7fz"
+                      ],
+                      "title": "思维导图",
+                      "notePosition": 50,
+                      "prefix": null,
+                      "isExpanded": false,
+                      "type": "text",
+                      "mime": "text/html",
+                      "attributes": [
+                        {
+                          "type": "label",
+                          "name": "shareAlias",
+                          "value": "mind-maps",
+                          "isInheritable": false,
+                          "position": 10
+                        },
+                        {
+                          "type": "label",
+                          "name": "iconClass",
+                          "value": "bx bx-sitemap",
+                          "isInheritable": false,
+                          "position": 20
+                        },
+                        {
+                          "type": "label",
+                          "name": "originalHelpNoteId",
+                          "value": "_help_jAnBwzELO7fz",
+                          "isInheritable": false,
+                          "position": 30
+                        },
+                        {
+                          "type": "label",
+                          "name": "helpDoc",
+                          "value": "zh",
+                          "isInheritable": false,
+                          "position": 40
+                        }
+                      ],
+                      "format": "markdown",
+                      "dataFileName": "Mind maps.md",
+                      "attachments": [],
+                      "children": []
+                    },
+                    {
+                      "isClone": false,
+                      "noteId": "_zh_5Xnf3W4G",
+                      "notePath": [
+                        "jdjRLhLV3TtI",
+                        "HMrVxa1lJBKv",
+                        "uRuCJbBI8mV7",
+                        "QsyTcIJZR6nZ",
+                        "HBpGaM4Qg9yb"
+                      ],
+                      "title": "关系图",
+                      "notePosition": 60,
+                      "prefix": null,
+                      "isExpanded": false,
+                      "type": "text",
+                      "mime": "text/html",
+                      "attributes": [
+                        {
+                          "type": "label",
+                          "name": "shareAlias",
+                          "value": "relation-maps",
+                          "isInheritable": false,
+                          "position": 10
+                        },
+                        {
+                          "type": "label",
+                          "name": "iconClass",
+                          "value": "bx bx-shape-polygon",
+                          "isInheritable": false,
+                          "position": 20
+                        },
+                        {
+                          "type": "label",
+                          "name": "originalHelpNoteId",
+                          "value": "_help_HBpGaM4Qg9yb",
+                          "isInheritable": false,
+                          "position": 30
+                        },
+                        {
+                          "type": "label",
+                          "name": "helpDoc",
+                          "value": "zh",
+                          "isInheritable": false,
+                          "position": 40
+                        }
+                      ],
+                      "format": "markdown",
+                      "dataFileName": "Relation maps.md",
+                      "attachments": [],
+                      "children": []
+                    },
+                    {
+                      "isClone": false,
+                      "noteId": "_zh_rEjPRClI",
+                      "notePath": [
+                        "jdjRLhLV3TtI",
+                        "HMrVxa1lJBKv",
+                        "uRuCJbBI8mV7",
+                        "QsyTcIJZR6nZ",
+                        "6cEQvThmv8Os"
+                      ],
+                      "title": "电子表格",
+                      "notePosition": 70,
+                      "prefix": null,
+                      "isExpanded": false,
+                      "type": "text",
+                      "mime": "text/html",
+                      "attributes": [
+                        {
+                          "type": "label",
+                          "name": "shareAlias",
+                          "value": "spreadsheets",
+                          "isInheritable": false,
+                          "position": 10
+                        },
+                        {
+                          "type": "label",
+                          "name": "iconClass",
+                          "value": "bx bx-table",
+                          "isInheritable": false,
+                          "position": 20
+                        },
+                        {
+                          "type": "label",
+                          "name": "originalHelpNoteId",
+                          "value": "_help_6cEQvThmv8Os",
+                          "isInheritable": false,
+                          "position": 30
+                        },
+                        {
+                          "type": "label",
+                          "name": "helpDoc",
+                          "value": "zh",
+                          "isInheritable": false,
+                          "position": 40
+                        }
+                      ],
+                      "format": "markdown",
+                      "dataFileName": "Spreadsheets.md",
+                      "attachments": [],
+                      "children": []
+                    },
+                    {
+                      "isClone": false,
+                      "noteId": "_zh_20nsBOkU",
+                      "notePath": [
+                        "jdjRLhLV3TtI",
+                        "HMrVxa1lJBKv",
+                        "uRuCJbBI8mV7",
+                        "QsyTcIJZR6nZ",
+                        "Khv8HwqiKP6W"
+                      ],
+                      "title": "转录文本与图标包",
+                      "notePosition": 80,
+                      "prefix": null,
+                      "isExpanded": false,
+                      "type": "text",
+                      "mime": "text/html",
+                      "attributes": [
+                        {
+                          "type": "label",
+                          "name": "shareAlias",
+                          "value": "transcripts-and-icon-packs",
+                          "isInheritable": false,
+                          "position": 10
+                        },
+                        {
+                          "type": "label",
+                          "name": "iconClass",
+                          "value": "bx bx-microphone",
+                          "isInheritable": false,
+                          "position": 20
+                        },
+                        {
+                          "type": "label",
+                          "name": "originalHelpNoteId",
+                          "value": "_help_Khv8HwqiKP6W",
+                          "isInheritable": false,
+                          "position": 30
+                        },
+                        {
+                          "type": "label",
+                          "name": "helpDoc",
+                          "value": "zh",
+                          "isInheritable": false,
+                          "position": 40
+                        }
+                      ],
+                      "format": "markdown",
+                      "dataFileName": "Transcripts and icon packs.md",
+                      "attachments": [],
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "isClone": false,
+                  "noteId": "_zh_5QxDhSBG",
+                  "notePath": [
+                    "jdjRLhLV3TtI",
+                    "HMrVxa1lJBKv",
+                    "uRuCJbBI8mV7",
+                    "1BRFaJnNhCFK"
+                  ],
+                  "title": "归档中的链接",
+                  "notePosition": 40,
+                  "prefix": null,
+                  "isExpanded": false,
+                  "type": "text",
+                  "mime": "text/html",
+                  "attributes": [
+                    {
+                      "type": "label",
+                      "name": "shareAlias",
+                      "value": "links-in-an-archive",
+                      "isInheritable": false,
+                      "position": 10
+                    },
+                    {
+                      "type": "label",
+                      "name": "iconClass",
+                      "value": "bx bx-link",
+                      "isInheritable": false,
+                      "position": 20
+                    },
+                    {
+                      "type": "label",
+                      "name": "originalHelpNoteId",
+                      "value": "_help_1BRFaJnNhCFK",
+                      "isInheritable": false,
+                      "position": 30
+                    },
+                    {
+                      "type": "label",
+                      "name": "helpDoc",
+                      "value": "zh",
+                      "isInheritable": false,
+                      "position": 40
+                    }
+                  ],
+                  "format": "markdown",
+                  "dataFileName": "Links in an archive.md",
+                  "attachments": [],
+                  "children": []
+                },
+                {
+                  "isClone": false,
+                  "noteId": "_zh_1uBLWKdr",
+                  "notePath": [
+                    "jdjRLhLV3TtI",
+                    "HMrVxa1lJBKv",
+                    "uRuCJbBI8mV7",
+                    "nLNeiETaGfkt"
+                  ],
+                  "title": "元数据文件",
+                  "notePosition": 50,
+                  "prefix": null,
+                  "isExpanded": false,
+                  "type": "text",
+                  "mime": "text/html",
+                  "attributes": [
+                    {
+                      "type": "label",
+                      "name": "shareAlias",
+                      "value": "metadata-file",
+                      "isInheritable": false,
+                      "position": 10
+                    },
+                    {
+                      "type": "label",
+                      "name": "iconClass",
+                      "value": "bx bx-detail",
+                      "isInheritable": false,
+                      "position": 20
+                    },
+                    {
+                      "type": "label",
+                      "name": "originalHelpNoteId",
+                      "value": "_help_nLNeiETaGfkt",
+                      "isInheritable": false,
+                      "position": 30
+                    },
+                    {
+                      "type": "label",
+                      "name": "helpDoc",
+                      "value": "zh",
+                      "isInheritable": false,
+                      "position": 40
+                    }
+                  ],
+                  "format": "markdown",
+                  "dataFileName": "Metadata file.md",
+                  "attachments": [],
+                  "children": []
+                },
+                {
+                  "isClone": false,
+                  "noteId": "_zh_I4KAvyWe",
+                  "notePath": [
+                    "jdjRLhLV3TtI",
+                    "HMrVxa1lJBKv",
+                    "uRuCJbBI8mV7",
+                    "jV2My2ImYMWi"
+                  ],
+                  "title": "笔记内容",
+                  "notePosition": 60,
+                  "prefix": null,
+                  "isExpanded": false,
+                  "type": "text",
+                  "mime": "text/html",
+                  "attributes": [
+                    {
+                      "type": "label",
+                      "name": "shareAlias",
+                      "value": "note-content",
+                      "isInheritable": false,
+                      "position": 10
+                    },
+                    {
+                      "type": "label",
+                      "name": "iconClass",
+                      "value": "bx bx-note",
+                      "isInheritable": false,
+                      "position": 20
+                    },
+                    {
+                      "type": "label",
+                      "name": "originalHelpNoteId",
+                      "value": "_help_jV2My2ImYMWi",
+                      "isInheritable": false,
+                      "position": 30
+                    },
+                    {
+                      "type": "label",
+                      "name": "helpDoc",
+                      "value": "zh",
+                      "isInheritable": false,
+                      "position": 40
+                    }
+                  ],
+                  "format": "markdown",
+                  "dataFileName": "Note content.md",
+                  "attachments": [],
+                  "children": []
+                },
+                {
+                  "isClone": false,
+                  "noteId": "_zh_EadTKkYV",
+                  "notePath": [
+                    "jdjRLhLV3TtI",
+                    "HMrVxa1lJBKv",
+                    "uRuCJbBI8mV7",
+                    "FNbUA1NKGZD9"
+                  ],
+                  "title": "读取归档",
+                  "notePosition": 70,
+                  "prefix": null,
+                  "isExpanded": false,
+                  "type": "text",
+                  "mime": "text/html",
+                  "attributes": [
+                    {
+                      "type": "label",
+                      "name": "shareAlias",
+                      "value": "reading-an-archive",
+                      "isInheritable": false,
+                      "position": 10
+                    },
+                    {
+                      "type": "label",
+                      "name": "iconClass",
+                      "value": "bx bx-book-reader",
+                      "isInheritable": false,
+                      "position": 20
+                    },
+                    {
+                      "type": "label",
+                      "name": "originalHelpNoteId",
+                      "value": "_help_FNbUA1NKGZD9",
+                      "isInheritable": false,
+                      "position": 30
+                    },
+                    {
+                      "type": "label",
+                      "name": "helpDoc",
+                      "value": "zh",
+                      "isInheritable": false,
+                      "position": 40
+                    }
+                  ],
+                  "format": "markdown",
+                  "dataFileName": "Reading an archive.md",
+                  "attachments": [],
+                  "children": []
+                },
+                {
+                  "isClone": false,
+                  "noteId": "_zh_qnSOhGzc",
+                  "notePath": [
+                    "jdjRLhLV3TtI",
+                    "HMrVxa1lJBKv",
+                    "uRuCJbBI8mV7",
+                    "2vmTVBAspWpK"
+                  ],
+                  "title": "静态网站",
+                  "notePosition": 80,
+                  "prefix": null,
+                  "isExpanded": false,
+                  "type": "text",
+                  "mime": "text/html",
+                  "attributes": [
+                    {
+                      "type": "label",
+                      "name": "shareAlias",
+                      "value": "static-website",
+                      "isInheritable": false,
+                      "position": 10
+                    },
+                    {
+                      "type": "label",
+                      "name": "iconClass",
+                      "value": "bx bx-globe",
+                      "isInheritable": false,
+                      "position": 20
+                    },
+                    {
+                      "type": "label",
+                      "name": "originalHelpNoteId",
+                      "value": "_help_2vmTVBAspWpK",
+                      "isInheritable": false,
+                      "position": 30
+                    },
+                    {
+                      "type": "label",
+                      "name": "helpDoc",
+                      "value": "zh",
+                      "isInheritable": false,
+                      "position": 40
+                    }
+                  ],
+                  "format": "markdown",
+                  "dataFileName": "Static website.md",
+                  "attachments": [],
+                  "children": []
+                },
+                {
+                  "isClone": false,
+                  "noteId": "_zh_Vvhbyznu",
+                  "notePath": [
+                    "jdjRLhLV3TtI",
+                    "HMrVxa1lJBKv",
+                    "uRuCJbBI8mV7",
+                    "ia62SXQGXc7E"
+                  ],
+                  "title": "编写归档",
+                  "notePosition": 90,
+                  "prefix": null,
+                  "isExpanded": false,
+                  "type": "text",
+                  "mime": "text/html",
+                  "attributes": [
+                    {
+                      "type": "label",
+                      "name": "shareAlias",
+                      "value": "writing-an-archive",
+                      "isInheritable": false,
+                      "position": 10
+                    },
+                    {
+                      "type": "label",
+                      "name": "iconClass",
+                      "value": "bx bx-edit",
+                      "isInheritable": false,
+                      "position": 20
+                    },
+                    {
+                      "type": "label",
+                      "name": "originalHelpNoteId",
+                      "value": "_help_ia62SXQGXc7E",
+                      "isInheritable": false,
+                      "position": 30
+                    },
+                    {
+                      "type": "label",
+                      "name": "helpDoc",
+                      "value": "zh",
+                      "isInheritable": false,
+                      "position": 40
+                    }
+                  ],
+                  "format": "markdown",
+                  "dataFileName": "Writing an archive.md",
+                  "attachments": [],
+                  "children": []
+                }
+              ]
             }
           ]
         }
